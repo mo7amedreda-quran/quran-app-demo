@@ -1,40 +1,18 @@
 'use strict';
-/* الواجهة — تستخدم js/quran-static.js كعميل البيانات والبحث (quran-static v5) */
+/* الواجهة — عميل البيانات والبحث: js/quran-static.js (quran-static v5) */
 const $ = (s, r=document) => r.querySelector(s);
 const el = (t, cls, html) => { const e=document.createElement(t); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; };
 const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const main = $('#main');
 const norm = (s) => QuranStatic.normalize(s);
+const TASH = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+function strictNorm(s){
+  return String(s||'').replace(TASH,'').replace(/\u0671/g,'ا').replace(/ى/g,'ي')
+    .replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+}
 
 const client = QuranStatic.createClient({ baseUrl: 'data/' });
 const state = { manifest:null, surahs:null, config:null, lessons:null, route:'', chunkMap:null, catMap:null, reciters:null, hadithPages:null };
-
-/* ---------- audio (mp3quran.net) ---------- */
-async function ensureReciters(){
-  if(!state.reciters) state.reciters = await getJSON('audio/reciters.json');
-  return state.reciters;
-}
-function detectReciter(nq){
-  if(!state.reciters) return null;
-  let best = null;
-  for(const rec of state.reciters.reciters){
-    for(const a of (rec.aliases||[])){
-      const na = norm(a);
-      if(na && nq.includes(na) && (!best || na.length > best.len)) best = { rec, len: na.length };
-    }
-  }
-  return best ? best.rec : null;
-}
-function audioUrl(rec, surahId){ return rec.server + String(surahId).padStart(3,'0') + '.mp3'; }
-function playerCard(surah, rec){
-  return `<div class="card" style="margin-bottom:12px">
-    <div class="cont"><div><b>تلاوة سورة ${esc(surah.name_ar)}</b><div class="muted">${esc(rec.name)} · ${esc(rec.rewaya)}</div></div>
-    <button class="btn" id="playBtn" onclick="__playNow()">▶ تشغيل</button></div>
-    <audio id="player" controls preload="none" style="width:100%;margin-top:10px" src="${esc(audioUrl(rec, surah.id))}"></audio>
-  </div>`;
-}
-window.__playNow = ()=>{ const a = document.getElementById('player'); if(a){ a.play().catch(()=>{}); } };
-
 
 async function getJSON(rel){
   const r = await fetch('data/' + rel, { cache:'default' });
@@ -55,39 +33,54 @@ if(themeBtn){
   };
 }
 
+/* ---------- audio (mp3quran.net direct files) ---------- */
+async function ensureReciters(){
+  if(!state.reciters) state.reciters = await getJSON('audio/reciters.json');
+  return state.reciters;
+}
+function detectReciter(nq){
+  if(!state.reciters) return null;
+  let best = null;
+  for(const rec of state.reciters.reciters){
+    for(const a of (rec.aliases||[])){
+      const na = strictNorm(a);
+      if(na && nq.includes(na) && (!best || na.length > best.len)) best = { rec, len: na.length };
+    }
+  }
+  return best ? best.rec : null;
+}
+const audioUrl = (rec, surahId) => rec.server + String(surahId).padStart(3,'0') + '.mp3';
+function playerCard(surah, rec){
+  return `<div class="card" style="margin-bottom:12px">
+    <div class="cont"><div><b>تلاوة سورة ${esc(surah.name_ar)}</b><div class="muted">${esc(rec.name)} · ${esc(rec.rewaya)}</div></div>
+    <button class="btn" onclick="__playNow()">▶ تشغيل</button></div>
+    <audio id="player" controls preload="none" style="width:100%;margin-top:10px" src="${esc(audioUrl(rec, surah.id))}"></audio>
+  </div>`;
+}
+window.__playNow = ()=>{ const a=document.getElementById('player'); if(a) a.play().catch(()=>{}); };
+
 /* ---------- last read ---------- */
 const getLast = ()=>JSON.parse(localStorage.getItem('lastRead')||'null');
-function setLast(s,a,name){ localStorage.setItem('lastRead', JSON.stringify({s,a,name})); }
+const setLast = (s,a,name)=>localStorage.setItem('lastRead', JSON.stringify({s,a,name}));
 
 function toast(msg){
   const t = el('div','', esc(msg));
   t.style.cssText='position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;padding:8px 16px;border-radius:12px;font-size:13px;z-index:99;box-shadow:var(--shadow)';
   document.body.appendChild(t); setTimeout(()=>t.remove(), 1700);
 }
-function loading(msg, pct){
-  main.innerHTML = `<div class="loader"><span class="spin"></span>${esc(msg)}</div>` + (pct!=null?`<div class="progress"><i style="width:${pct}%"></i></div>`:'');
-}
+function loading(msg){ main.innerHTML = `<div class="loader"><span class="spin"></span>${esc(msg)}</div>`; }
 
 /* ---------- shared data ---------- */
-async function ensureManifest(){
-  if(!state.manifest) state.manifest = await getJSON('manifest.json');
-  return state.manifest;
-}
-async function ensureSurahs(){
-  if(!state.surahs) state.surahs = await client.getSurahs();
-  return state.surahs;
-}
-async function ensureConfig(){
-  if(!state.config) state.config = await getJSON('search-config.json');
-  return state.config;
-}
+async function ensureManifest(){ if(!state.manifest) state.manifest = await getJSON('manifest.json'); return state.manifest; }
+async function ensureSurahs(){ if(!state.surahs) state.surahs = await client.getSurahs(); return state.surahs; }
+async function ensureConfig(){ if(!state.config) state.config = await getJSON('search-config.json'); return state.config; }
 async function ensureHadithMap(){
   if(state.chunkMap && state.catMap) return;
   const m = await getJSON('search/parts/hd-map.json');
   state.chunkMap = m.chunks; state.catMap = m.cats; state.hadithPages = m.pages;
 }
 
-/* ---------- sharded index search ---------- */
+/* ---------- sharded index ---------- */
 const shardCache = new Map();
 function loadShard(file){
   if(!shardCache.has(file)) shardCache.set(file, getJSON('search/parts/' + file));
@@ -98,8 +91,7 @@ async function scanParts(group, onEntries, onProgress, stopWhen){
   const files = meta[group].parts;
   const BATCH = 4;
   for(let i=0;i<files.length;i+=BATCH){
-    const batch = files.slice(i, i+BATCH);
-    const loaded = await Promise.all(batch.map(loadShard));
+    const loaded = await Promise.all(files.slice(i,i+BATCH).map(loadShard));
     for(const part of loaded) onEntries(part.entries);
     if(onProgress) onProgress(Math.min(i+BATCH, files.length), files.length);
     if(stopWhen && stopWhen()) return;
@@ -107,9 +99,7 @@ async function scanParts(group, onEntries, onProgress, stopWhen){
 }
 
 /* ---------- cards ---------- */
-function surahCard(s){
-  return `<a class="surah" href="#/surah/${s.id}"><div class="num">${s.id}</div><div class="nm"><b>${esc(s.name_ar)}</b><span>${s.ayah_count} آية</span></div><div class="cnt">›</div></a>`;
-}
+const surahCard = (s)=>`<a class="surah" href="#/surah/${s.id}"><div class="num">${s.id}</div><div class="nm"><b>${esc(s.name_ar)}</b><span>${s.ayah_count} آية</span></div><div class="cnt">›</div></a>`;
 function hadithCard(h){
   const tags = [];
   if(h.grade) tags.push(`<span class="tag g">${esc(h.grade)}</span>`);
@@ -129,31 +119,27 @@ async function viewHome(){
   main.innerHTML = `
     <div class="card">
       <div class="cont">
-        <div>
-          <div style="font-size:13px;color:var(--muted)">أهلاً بك</div>
-          <div style="font-size:19px;font-weight:700">اقرأ وابحث في القرآن والأحاديث</div>
-        </div>
+        <div><div style="font-size:13px;color:var(--muted)">أهلاً بك</div>
+        <div style="font-size:19px;font-weight:700">اقرأ وابحث في القرآن والأحاديث</div></div>
         <div style="font-size:30px;color:var(--gold)">۞</div>
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><b id="stAyahs">${c.ayahs||6236}</b><span>آية</span></div>
-      <div class="stat"><b id="stHadith">${c.hadiths||3573}</b><span>حديث</span></div>
-      <div class="stat"><b>${c.surahs||114}</b><span>سورة</span></div>
+      <div class="stat"><b>${c.ayahs}</b><span>آية</span></div>
+      <div class="stat"><b>${c.hadiths}</b><span>حديث</span></div>
+      <div class="stat"><b>${c.surahs}</b><span>سورة</span></div>
     </div>
     <div id="contCard"></div>
     <div class="section-title"><h2>السور</h2><a href="#/quran">الكل</a></div>
     <div class="list surahs">${surahs.slice(0,6).map(surahCard).join('')}</div>
     <div class="section-title"><h2>المزيد</h2></div>
     <div class="grid2">
-      <a class="card" href="#/hadith"><div style="font-weight:700">الأحاديث</div><div class="muted">${c.hadiths||3573} حديث · ${c.hadith_categories||493} باب</div></a>
-      <a class="card" href="#/lessons"><div style="font-weight:700">الدروس</div><div class="muted">${c.lessons||27} درسًا</div></a>
+      <a class="card" href="#/hadith"><div style="font-weight:700">الأحاديث</div><div class="muted">${c.hadiths} حديث · ${c.hadith_categories} باب</div></a>
+      <a class="card" href="#/lessons"><div style="font-weight:700">الدروس</div><div class="muted">${c.lessons} درسًا</div></a>
     </div>
     <p class="note" style="margin-top:18px">المصادر: نص القرآن من Tanzil.net (رخصة CC BY 3.0)، والأحاديث من موسوعة الأحاديث النبوية المترجمة HadeethEnc.com — بدون أي تعديل على النصوص.</p>`;
   const l = getLast();
-  if(l){
-    $('#contCard').innerHTML = `<div class="card" style="margin-top:10px"><div class="cont"><div><div class="muted">متابعة القراءة</div><div style="font-weight:700">سورة ${esc(l.name)} — الآية ${l.a}</div></div><button class="btn" onclick="location.hash='#/surah/${l.s}?a=${l.a}'">افتح</button></div></div>`;
-  }
+  if(l) $('#contCard').innerHTML = `<div class="card" style="margin-top:10px"><div class="cont"><div><div class="muted">متابعة القراءة</div><div style="font-weight:700">سورة ${esc(l.name)} — الآية ${l.a}</div></div><button class="btn" onclick="location.hash='#/surah/${l.s}?a=${l.a}'">افتح</button></div></div>`;
 }
 
 /* ---------- quran list ---------- */
@@ -168,13 +154,13 @@ async function viewQuran(){
     </div>
     <div class="list surahs" id="surahsAll">${surahs.map(surahCard).join('')}</div>`;
   $('#surahFilter').oninput = e=>{
-    const q = norm(e.target.value);
-    const rows = surahs.filter(s=>!q || norm(s.name_ar).includes(q) || String(s.id)===q);
+    const q = strictNorm(e.target.value);
+    const rows = surahs.filter(s=>!q || strictNorm(s.name_ar).includes(q) || String(s.id)===q);
     $('#surahsAll').innerHTML = rows.length? rows.map(surahCard).join('') : '<div class="empty">لا توجد سورة بهذا الاسم</div>';
   };
 }
 
-/* ---------- surah view ---------- */
+/* ---------- surah view (progressive) ---------- */
 async function viewSurah(n, anchor){
   loading('جاري تحميل السورة…');
   const [s, recs] = await Promise.all([client.getSurah(n), ensureReciters()]);
@@ -183,6 +169,7 @@ async function viewSurah(n, anchor){
   window.__surah = s;
   const curRec = recs.reciters.find(r=>r.id===localStorage.getItem('reciter')) || recs.reciters.find(r=>r.id===recs.default) || recs.reciters[0];
   const showBasmala = s.surah_id!==1 && s.surah_id!==9 && s.basmala_heading;
+  let shown = anchor ? Math.max(20, Math.min(s.ayahs.length, anchor+10)) : 20;
   main.innerHTML = `
     <div class="crumb"><button onclick="location.hash='#/quran'">‹ السور</button><span>سورة ${esc(s.name_ar)}</span></div>
     <div class="card" style="text-align:center;margin-bottom:12px">
@@ -197,47 +184,73 @@ async function viewSurah(n, anchor){
         <button class="btn" onclick="__playNow()">▶ تشغيل</button>
       </div>
       <audio id="player" controls preload="none" style="width:100%;margin-top:10px" src="${esc(audioUrl(curRec, s.surah_id))}"></audio>
-      <div class="note" style="margin-top:6px">التلاوة من mp3quran.net (روابط مباشرة، مجانية).</div>
+      <div class="note" style="margin-top:6px">التلاوة من mp3quran.net — روابط مباشرة مجانية.</div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="cont" style="gap:8px">
+        <input id="gotoAyah" inputmode="numeric" placeholder="انتقل لآية رقم" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px">
+        <button class="btn ghost" id="gotoBtn">انتقال</button>
+      </div>
     </div>
     ${showBasmala?`<div class="basmala">${esc(s.basmala_heading)}</div>`:''}
-    <div class="card" id="ayahs">${s.ayahs.map(a=>`
-      <div class="ayah" id="a${a.ayah}">
+    <div class="card" id="ayahs"></div>
+    <div style="text-align:center;margin-top:12px"><button class="btn ghost" id="moreAyahs" style="display:none">عرض المزيد من الآيات</button></div>
+    <div class="cont" style="margin-top:14px">
+      ${s.surah_id>1?`<button class="btn ghost" onclick="location.hash='#/surah/${s.surah_id-1}'">‹ السابقة</button>`:'<span></span>'}
+      ${s.surah_id<114?`<button class="btn" onclick="location.hash='#/surah/${s.surah_id+1}'">التالية ›</button>`:'<span></span>'}
+    </div>`;
+  const ayahHTML = (a)=>`<div class="ayah" id="a${a.ayah}">
         <div class="ayah-top"><div class="ayah-no">${a.ayah}</div></div>
         <div class="ayah-txt">${esc(a.display_text||a.text)}</div>
         <div class="ayah-actions">
           <button class="mini" onclick="copyAyah(${s.surah_id},${a.ayah})">نسخ</button>
           <button class="mini" onclick="shareAyah(${s.surah_id},${a.ayah})">مشاركة</button>
         </div>
-      </div>`).join('')}</div>
-    <div class="cont" style="margin-top:14px">
-      ${s.surah_id>1?`<button class="btn ghost" onclick="location.hash='#/surah/${s.surah_id-1}'">‹ السابقة</button>`:'<span></span>'}
-      ${s.surah_id<114?`<button class="btn" onclick="location.hash='#/surah/${s.surah_id+1}'">التالية ›</button>`:'<span></span>'}
-    </div>`;
-  if(anchor) setTimeout(()=>{ const t=$('#a'+anchor); if(t) t.scrollIntoView({block:'center'}); },60);
-  const sel = $('#recSel');
-  if(sel) sel.onchange = ()=>{
-    const rec = recs.reciters.find(r=>r.id===sel.value);
-    localStorage.setItem('reciter', sel.value);
+      </div>`;
+  const draw = ()=>{
+    $('#ayahs').innerHTML = s.ayahs.slice(0, shown).map(ayahHTML).join('');
+    $('#moreAyahs').style.display = shown < s.ayahs.length ? 'inline-block' : 'none';
+  };
+  draw();
+  $('#moreAyahs').onclick = ()=>{ shown = Math.min(s.ayahs.length, shown+30); draw(); };
+  $('#gotoBtn').onclick = ()=>{
+    const v = +$('#gotoAyah').value;
+    if(!v || v<1 || v>s.ayahs.length){ toast('رقم آية غير صحيح'); return; }
+    shown = Math.max(shown, Math.min(s.ayahs.length, v+5));
+    draw();
+    setTimeout(()=>{ const t=$('#a'+v); if(t) t.scrollIntoView({block:'center'}); },50);
+  };
+  $('#recSel').onchange = ()=>{
+    const rec = recs.reciters.find(r=>r.id===$('#recSel').value);
+    localStorage.setItem('reciter', $('#recSel').value);
     const a = $('#player');
     if(a && rec){ a.src = audioUrl(rec, s.surah_id); a.play().catch(()=>{}); }
   };
+  if(anchor) setTimeout(()=>{ const t=$('#a'+anchor); if(t) t.scrollIntoView({block:'center'}); },60);
 }
 function ayahText(sn, an){
   const s = window.__surah && window.__surah.surah_id===sn ? window.__surah : null;
   const a = s ? s.ayahs.find(x=>x.ayah===an) : null;
-  if(!a) return null;
-  return { txt: (a.display_text||a.text), label: `[سورة ${s.name_ar} — الآية ${an}]` };
+  return a ? { txt:(a.display_text||a.text), label:`[سورة ${s.name_ar} — الآية ${an}]` } : null;
 }
 window.copyAyah = (sn,an)=>{ const t=ayahText(sn,an); if(!t) return; navigator.clipboard?.writeText(`${t.txt}\n\n${t.label}`); toast('تم النسخ'); };
 window.shareAyah = (sn,an)=>{ const t=ayahText(sn,an); if(!t) return; const txt=`${t.txt}\n\n${t.label}`;
   if(navigator.share) navigator.share({text:txt}).catch(()=>{}); else { navigator.clipboard?.writeText(txt); toast('تم النسخ للمشاركة'); } };
 
 /* ---------- search ---------- */
+const INTENT_WORDS = ['شغل','شغللي','اسمع','اسماعي','تلاوه','تلاوة','بصوت','صوت','الشيخ','سوره','سورة','ايه','آية','اية','حديث','احاديث','أحاديث','اقرا','اقرأ','هات','هاتلي','عايز','عاوز','وريني','دورلي','ابحث','بحث'];
+function cleanQuery(nq){
+  const toks = nq.split(' ').filter(Boolean);
+  const drop = new Set(INTENT_WORDS.map(strictNorm));
+  let out = toks.filter(t=>!drop.has(t));
+  if(out.length>2) out = out.filter(t=>!['عن','في','من'].includes(t));
+  return out.join(' ').trim();
+}
 function hl(text, words){
   if(!words || !words.length) return esc(text);
   const raw = String(text||'').split(/\s+/);
   return raw.map(w=>{
-    const nw = norm(w);
+    const nw = strictNorm(w);
     return words.some(t=> nw.includes(t)) ? `<mark>${esc(w)}</mark>` : esc(w);
   }).join(' ');
 }
@@ -245,119 +258,152 @@ function hl(text, words){
 async function viewSearch(q){
   q = (q||'').trim();
   main.innerHTML = `<div class="section-title"><h2>البحث</h2></div>
-    <div class="card"><div class="muted" style="margin-bottom:6px">اكتب كلمة أو جزء من آية أو حديث، أو جملة طبيعية زي «آية عن الصبر»</div>
-    <input id="sq" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:transparent;font:inherit" value="${esc(q)}" placeholder="مثال: الصبر، إنما الأعمال، آية الكرسي، سورة الكهف">
+    <div class="card"><div class="muted" style="margin-bottom:6px">كلمة، جزء من آية، جملة كاملة، أو «شغّل سورة الإخلاص بصوت المنشاوي»</div>
+    <input id="sq" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:transparent;font:inherit" value="${esc(q)}" placeholder="مثال: الصبر، الرحمن على العرش، آية الكرسي">
     <div class="chips" style="margin-top:10px">
       <button class="chip on" data-scope="all">الكل</button>
       <button class="chip" data-scope="quran">القرآن</button>
       <button class="chip" data-scope="hadith">الأحاديث</button>
     </div></div>
     <div id="sres" style="margin-top:14px"></div>`;
-  let scope = 'all', token = 0;
+  let scope='all', token=0, result=null, shownQ=15, shownH=12;
+
+  const paint = ()=>{
+    if(!result) return;
+    const r = result;
+    let out = '';
+    if(r.player) out += r.player;
+    if(r.surahs.length){
+      out += `<div class="section-title"><h2>السور</h2></div>` +
+        r.surahs.map(s=>`<a class="result" href="#/surah/${s.id}"><div class="src">سورة ${esc(s.name_ar)}</div><div class="tx">${s.ayah_count} آية</div></a>`).join('');
+    }
+    if(scope!=='hadith'){
+      out += `<div class="section-title"><h2>القرآن</h2><span class="muted">${r.quranTotal} نتيجة</span></div>`;
+      if(r.quran.length){
+        out += r.quran.slice(0, shownQ).map(x=>`<a class="result" href="#/surah/${x.surah_id}?a=${x.ayah}"><div class="src">سورة ${esc(x.surah_name_ar)} — الآية ${x.ayah}</div><div class="tx">${hl(x.display_text||x.text, r.words)}</div></a>`).join('');
+        if(r.quran.length > shownQ) out += `<div style="text-align:center;margin:10px 0"><button class="btn ghost" id="moreQ">عرض المزيد (${r.quran.length - shownQ} متبقية)</button></div>`;
+      } else out += '<div class="empty">لا نتائج في القرآن</div>';
+    }
+    if(scope!=='quran'){
+      out += `<div class="section-title"><h2>الأحاديث</h2><span class="muted">${r.hadithTotal} نتيجة</span></div>`;
+      if(r.hadith.length){
+        out += r.hadith.slice(0, shownH).map(h=>`<a class="result" href="#/hadith/${esc(h.provider_id)}"><div class="src">${esc(h.grade||'')}${h.attribution?' · '+esc(h.attribution):''}</div><div class="tx hadith-tx">${hl(h.text, r.words)}</div></a>`).join('');
+        if(r.hadith.length > shownH) out += `<div style="text-align:center;margin:10px 0"><button class="btn ghost" id="moreH">عرض المزيد (${r.hadith.length - shownH} متبقية)</button></div>`;
+      } else out += '<div class="empty">لا نتائج في الأحاديث</div>';
+    }
+    if(r.note) out += `<p class="note" style="margin-top:12px">${esc(r.note)}</p>`;
+    $('#sres').innerHTML = out;
+    const mq = $('#moreQ'); if(mq) mq.onclick = ()=>{ shownQ += 15; paint(); };
+    const mh = $('#moreH'); if(mh) mh.onclick = ()=>{ shownH += 12; paint(); };
+  };
 
   const run = async ()=>{
     const my = ++token;
     const term = $('#sq').value.trim();
-    if(term.length<2){ $('#sres').innerHTML='<div class="empty">اكتب حرفين على الأقل</div>'; return; }
+    if(history.replaceState) history.replaceState(null,'', term ? '#/search?q='+encodeURIComponent(term) : '#/search');
+    if(term.length<2){ $('#sres').innerHTML='<div class="empty">اكتب حرفين على الأقل</div>'; result=null; return; }
     $('#sres').innerHTML = '<div class="loader"><span class="spin"></span>جاري البحث…</div>';
     const cfg = await ensureConfig();
     const p = QuranStatic.parseQuery(term, cfg);
     const recs = await ensureReciters();
-    const rec = detectReciter(p.normalized) || recs.reciters.find(r=>r.id===recs.default);
-    const words = p.normalized.split(' ').filter(w=>w.length>2);
-    const quran = [], hadiths = [], surahsOut = [];
-    const seen = new Set();
-    let status = '';
+    const nq = strictNorm(term);
+    const rec = detectReciter(nq) || recs.reciters.find(r=>r.id===recs.default);
+    const phrase = cleanQuery(nq);
+    const words = phrase.split(' ').filter(w=>w.length>1);
+    const res = { quran:[], hadith:[], surahs:[], words, quranTotal:0, hadithTotal:0, player:null, note:'' };
 
-    const paint = ()=> {
-      if(my!==token) return;
-      let out = '';
-      if(p.intent==='play' && p.surah_id){
-        const s = (state.surahs||[]).find(x=>x.id===p.surah_id);
-        if(s) out += playerCard(s, rec);
-      }
-      if(p.intent==='hadith') out += `<div class="note" style="margin-bottom:8px">بحث في الأحاديث</div>`;
-      if(surahsOut.length){
-        out += `<div class="section-title"><h2>السور</h2></div>` + surahsOut.map(s=>`<a class="result" href="#/surah/${s.id}"><div class="src">سورة ${esc(s.name_ar)}</div><div class="tx">${s.ayah_count} آية</div></a>`).join('');
-      }
-      if(scope!=='hadith'){
-        out += `<div class="section-title"><h2>القرآن</h2><span class="muted">${quran.length} نتيجة</span></div>`;
-        out += quran.length ? quran.map(r=>`<a class="result" href="#/surah/${r.surah_id}?a=${r.ayah}"><div class="src">سورة ${esc(r.surah_name_ar)} — الآية ${r.ayah}</div><div class="tx">${hl(r.display_text||r.text, words)}</div></a>`).join('') : '<div class="empty">لا نتائج في القرآن</div>';
-      }
-      if(scope!=='quran'){
-        out += `<div class="section-title"><h2>الأحاديث</h2><span class="muted">${hadiths.length} نتيجة</span></div>`;
-        out += hadiths.length ? hadiths.map(h=>`<a class="result" href="#/hadith/${esc(h.provider_id)}"><div class="src">${esc(h.grade||'')}${h.attribution?' · '+esc(h.attribution):''}</div><div class="tx hadith-tx">${hl(h.text, words)}</div></a>`).join('') : '<div class="empty">لا نتائج في الأحاديث</div>';
-      }
-      out += status ? `<div class="note" style="text-align:center;margin-top:10px">${esc(status)}</div>` : '';
-      $('#sres').innerHTML = out;
-    };
-
-    const addAyah = async (ref, sn) => {
-      if(quran.length>=15 || seen.has(ref)) return;
-      seen.add(ref);
-      const a = await client.getAyah(ref);
-      if(a && quran.length<15) quran.push(a);
-    };
-
-    // 1) intent: ayah reference / surah
-    if(p.ayah_ref) await addAyah(p.ayah_ref, p.surah_id);
-    else if(p.surah_id && scope!=='hadith'){
+    // play intent
+    if((p.intent==='play' || rec) && p.surah_id){
       const s = (await ensureSurahs()).find(x=>x.id===p.surah_id);
-      if(s) surahsOut.push(s);
-    }    // 2) topics (الصبر، الرزق، الحزن، الطمأنينة…)
-    for(const t of p.topics){
-      for(const ref of (cfg.topics[t]||[])) await addAyah(ref);
-    }
-    paint();
-
-    // 3) hadith text search (sharded)
-    if(scope!=='quran'){
-      const hw = p.normalized.replace(/^(حديث|احاديث) /,'').split(' ').filter(w=>w.length>2);
-      if(hw.length){
-        const scored = [];
-        let strong = 0;
-        await scanParts('hadith', (entries)=>{
-          for(const e of entries){
-            let hits=0; for(const w of hw) if(e.n.includes(w)) hits++;
-            if(hits){ scored.push({hits, len:e.n.length, e}); if(hits===hw.length) strong++; }
-          }
-        }, (done,total)=>{ if(my===token){ status = `بنبحث في الأحاديث… ${done}/${total}`; paint(); } }, ()=> strong>=14);
-        scored.sort((a,b)=> b.hits-a.hits || a.len-b.len);
-        const top = scored.slice(0,12);
-        await ensureHadithMap();
-        const pages = [...new Set(top.map(t=>state.chunkMap[String(t.e.provider_id)]).filter(Boolean))];
-        const byId = new Map();
-        for(const pg of pages){
-          const data = await getJSON('search/parts/' + pg);
-          for(const h of data.hadiths) byId.set(String(h.provider_id), h);
-        }
-        for(const t of top){
-          const h = byId.get(String(t.e.provider_id));
-          if(h && h.complete!==false) hadiths.push(h);
-        }
-        status='';
-        paint();
-      }
+      if(s){ res.player = playerCard(s, rec); res.surahs.push(s); }
+    } else if(p.surah_id){
+      const s = (await ensureSurahs()).find(x=>x.id===p.surah_id);
+      if(s) res.surahs.push(s);
     }
 
-    // 4) quran text search (sharded) when nothing found by intent/topic
-    if(scope!=='hadith' && quran.length===0 && words.length){
-      const hits = [];
+    const seen = new Set();
+    const addAyah = async (ref)=>{
+      if(seen.has(ref)) return; seen.add(ref);
+      const a = await client.getAyah(ref);
+      if(a) res.quran.push(a);
+    };
+    if(p.ayah_ref) await addAyah(p.ayah_ref);
+    for(const t of p.topics) for(const ref of (cfg.topics[t]||[])) await addAyah(ref);
+
+    // quran text search over strict shards
+    if(scope!=='hadith' && words.length){
+      const matches = [];
       await scanParts('quran', (entries)=>{
         for(const e of entries){
-          if(hits.length>=15) continue;
-          const phrase = p.normalized;
-          if(e.n.includes(phrase) || words.every(w=>e.n.includes(w))) hits.push(e);
+          if(!e.n) continue;
+          if(phrase.includes(' ') ? e.n.includes(phrase) : e.n.includes(phrase)) matches.push(e);
         }
-      }, (done,total)=>{ if(my===token){ status = `بنبحث في القرآن… ${done}/${total}`; paint(); } });
-      for(const e of hits.slice(0,15)) await addAyah(e.ref);
-      status=''; paint();
+      }, (done,total)=>{ if(my===token) $('#sres').innerHTML = `<div class="loader"><span class="spin"></span>بنبحث في القرآن… ${done}/${total}</div>`; });
+      if(my!==token) return;
+      let final = matches;
+      if(!final.length && words.length>1){
+        const all = [];
+        await scanParts('quran', (entries)=>{
+          for(const e of entries){
+            if(!e.n) continue;
+            if(words.every(w=>e.n.includes(w))) all.push(e);
+          }
+        });
+        final = all;
+        if(final.length) res.note = 'مفيش مطابقة للجملة كاملة؛ النتائج دي فيها كل الكلمات.';
+      }
+      if(!final.length){
+        const loose = norm(term);
+        const all = [];
+        await scanParts('quran', (entries)=>{
+          for(const e of entries){ if(e.n && norm(e.n).includes(loose)) all.push(e); }
+        });
+        if(all.length){ final = all; res.note = 'مفيش مطابقة حرفية؛ النتائج دي بتتجاهل فروق الهمزات.'; }
+      }
+      res.quranTotal = final.length;
+      for(const e of final){ if(res.quran.length>=200) break; if(!seen.has(e.ref)) await addAyah(e.ref); }
+    }
+
+    // hadith search
+    if(scope!=='quran' && words.length){
+      const scored = [];
+      await scanParts('hadith', (entries)=>{
+        for(const e of entries){
+          if(!e.n) continue;
+          let hits=0; for(const w of words) if(e.n.includes(w)) hits++;
+          if(hits) scored.push({hits, len:e.n.length, e});
+        }
+      }, (done,total)=>{ if(my===token) $('#sres').innerHTML = `<div class="loader"><span class="spin"></span>بنبحث في الأحاديث… ${done}/${total}</div>`; });
+      if(my!==token) return;
+      let primary = scored.filter(x=>x.hits===words.length);
+      if(!primary.length){
+        const loose = norm(term);
+        primary = scored.filter(x=> norm(x.e.n).includes(loose.split(' ')[0]) );
+        if(primary.length) res.note = res.note || 'النتائج دي بتتجاهل فروق الهمزات.';
+      }
+      primary.sort((a,b)=> b.hits-a.hits || a.len-b.len);
+      res.hadithTotal = primary.length;
+      const top = primary.slice(0,120);
+      await ensureHadithMap();
+      const pages = [...new Set(top.map(t=>state.chunkMap[String(t.e.provider_id)]).filter(Boolean))];
+      const byId = new Map();
+      for(const pg of pages){
+        const data = await getJSON('search/parts/' + pg);
+        for(const h of data.hadiths) byId.set(String(h.provider_id), h);
+      }
+      for(const t of top){
+        const h = byId.get(String(t.e.provider_id));
+        if(h && h.complete!==false) res.hadith.push(h);
+      }
     }
 
     if(my!==token) return;
-    if(!quran.length && !hadiths.length && !surahsOut.length){
+    result = res; shownQ = 15; shownH = 12;
+    if(!res.quran.length && !res.hadith.length && !res.surahs.length && !res.player){
       $('#sres').innerHTML = `<div class="empty">مفيش نتائج لـ«${esc(term)}».<br>جرّب كلمة واحدة أو اسم سورة.</div>`;
+      return;
     }
+    paint();
   };
 
   document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{
@@ -365,7 +411,7 @@ async function viewSearch(q){
     document.querySelectorAll('[data-scope]').forEach(x=>x.classList.toggle('on', x===b));
     run();
   });
-  $('#sq').oninput = ()=>{ clearTimeout(window.__st); window.__st = setTimeout(run, 350); };
+  $('#sq').oninput = ()=>{ clearTimeout(window.__st); window.__st = setTimeout(run, 300); };
   run();
 }
 
@@ -375,7 +421,7 @@ async function viewHadith(){
   const [cats, man] = await Promise.all([client.hadithCategories(), ensureManifest()]);
   const top = cats.filter(c=>!c.parent_id).slice(0,12);
   main.innerHTML = `
-    <div class="section-title"><h2>الأحاديث</h2><span class="muted">${(man.counts||{}).hadiths||3573} حديث</span></div>
+    <div class="section-title"><h2>الأحاديث</h2><span class="muted">${man.counts.hadiths} حديث</span></div>
     <div class="searchbar" style="margin:0 0 10px;background:var(--card);border:1px solid var(--line)">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="hq" placeholder="ابحث في نص الأحاديث" autocomplete="off">
@@ -385,8 +431,8 @@ async function viewHadith(){
     <div style="text-align:center;margin-top:14px"><button class="btn ghost" id="more" style="display:none">المزيد</button></div>`;
   let pageIdx = 0, rows = [], cat = null, q = '', done = false;
   const render = ()=>{
-    $('#hlist').innerHTML = rows.length ? rows.slice(0,100).map(hadithCard).join('') : '<div class="empty">لا نتائج</div>';
-    $('#more').style.display = (!done && rows.length<=100) ? 'inline-block':'none';
+    $('#hlist').innerHTML = rows.length ? rows.slice(0,40).map(hadithCard).join('') : '<div class="empty">لا نتائج</div>';
+    $('#more').style.display = (!done && rows.length<=40) ? 'inline-block':'none';
   };
   const loadNext = async ()=>{
     if(done) return;
@@ -395,20 +441,19 @@ async function viewHadith(){
     while(pageIdx < pages.length){
       const data = await getJSON('search/parts/' + pages[pageIdx]);
       pageIdx++;
-      const add = data.hadiths.filter(h=>{
+      rows = rows.concat(data.hadiths.filter(h=>{
         if(h.complete===false) return false;
         if(cat && !(h.categories||[]).includes(String(cat))) return false;
-        if(q && !(norm(h.text).includes(q) || norm(h.title||'').includes(q))) return false;
+        if(q && !(strictNorm(h.text).includes(q) || strictNorm(h.title||'').includes(q))) return false;
         return true;
-      });
-      rows = rows.concat(add);
+      }));
       if(rows.length>=20 || pageIdx>=pages.length) break;
     }
     if(pageIdx>=pages.length) done = true;
     render();
   };
   $('#more').onclick = ()=>loadNext();
-  $('#hq').oninput = e=>{ q = norm(e.target.value); rows=[]; pageIdx=0; done=false; $('#hlist').innerHTML='<div class="loader"><span class="spin"></span>جاري البحث…</div>'; loadNext(); };
+  $('#hq').oninput = e=>{ q = strictNorm(e.target.value); rows=[]; pageIdx=0; done=false; $('#hlist').innerHTML='<div class="loader"><span class="spin"></span>جاري البحث…</div>'; loadNext(); };
   document.querySelectorAll('#hcats .chip').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('#hcats .chip').forEach(x=>x.classList.toggle('on',x===b));
     cat = b.dataset.cat || null; rows=[]; pageIdx=0; done=false; $('#hlist').innerHTML='<div class="loader"><span class="spin"></span>جاري التحميل…</div>'; loadNext();
@@ -437,9 +482,9 @@ async function viewHadithDetail(id){
       ${h.source_url?`<div class="block"><h4>المصدر</h4><p><a href="${esc(h.source_url)}" target="_blank" rel="noopener" style="color:var(--primary)">${esc(h.source_url)}</a></p></div>`:''}
     </div>
     <div class="cont" style="margin-top:12px">
-      <button class="btn ghost" onclick="copyHadith()">نسخ الحديث</button>
+      <button class="btn ghost" onclick="copyHadith()">نسخ</button>
       <button class="btn ghost" onclick="shareHadith()">مشاركة</button>
-      <button class="btn ghost" onclick="shareHadithImage()">مشاركة كصورة</button>
+      <button class="btn ghost" onclick="shareHadithImage()">كصورة</button>
     </div>`;
 }
 window.copyHadith = ()=>{ const h=window.__hadith; if(!h) return; navigator.clipboard?.writeText(`${h.text}\n\n[${h.grade||''}${h.attribution?' — '+h.attribution:''}]\n${h.reference||''}`); toast('تم النسخ'); };
@@ -451,10 +496,9 @@ async function viewLessons(){
   loading('جاري تحميل الدروس…');
   const data = state.lessons || await client.lessons();
   state.lessons = data;
-  const cats = data.categories || [];
   main.innerHTML = `
     <div class="section-title"><h2>الدروس</h2><span class="muted">${data.lessons.length} درسًا</span></div>
-    <div class="chips" id="lcats"><button class="chip on" data-c="">الكل</button>${cats.map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <div class="chips" id="lcats"><button class="chip on" data-c="">الكل</button>${(data.categories||[]).map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <div class="list" id="llist" style="margin-top:12px"></div>
     <p class="note" style="margin-top:14px">الفيديوهات تُعرض من يوتيوب الرسمي فقط، بدون استضافة أو تحميل.</p>`;
   const render = (cat)=>{
@@ -493,37 +537,6 @@ async function viewKhawatir(){
   main.innerHTML = `<div class="section-title"><h2>خواطر</h2><span class="muted">${data.khawatir.length}</span></div>
     ${data.khawatir.map(k=>`<div class="card" style="margin-bottom:10px"><p style="margin:0;font-size:15.5px;line-height:2">${esc(k.text)}</p></div>`).join('')}
     ${data.note?`<p class="note" style="margin-top:12px">${esc(data.note)}</p>`:''}`;
-}
-
-/* ---------- more ---------- */
-function viewMore(){
-  main.innerHTML = `
-    <div class="section-title"><h2>المزيد</h2></div>
-    <div class="grid2">
-      <a class="card" href="#/lessons"><div style="font-weight:700">الدروس</div><div class="muted">فيديوهات من يوتيوب الرسمي</div></a>
-      <a class="card" href="#/khawatir"><div style="font-weight:700">خواطر</div><div class="muted">كلمات قصيرة</div></a>
-      <a class="card" href="#/adhkar"><div style="font-weight:700">أذكار</div><div class="muted">أذكار قرآنية</div></a>
-      <a class="card" href="#/tasbih"><div style="font-weight:700">المسبحة</div><div class="muted">عدّاد تسبيح</div></a>
-    </div>
-    <div class="card" style="margin-top:10px">
-      <div class="cont"><div><b>الوضع الليلي</b><div class="muted">تبديل بين الفاتح والداكن</div></div><button class="btn ghost" onclick="document.getElementById('themeBtn').click()">تبديل</button></div>
-    </div>
-    <div class="card" style="margin-top:10px">
-      <h4 style="margin:0 0 8px;color:var(--gold)">المصادر والتراخيص</h4>
-      <p class="note">• نص القرآن الكريم من <b>Tanzil.net</b> — رخصة CC BY 3.0، يُستخدم كما هو دون تعديل.<br>
-      • الأحاديث وشرحها من <b>موسوعة الأحاديث النبوية المترجمة (HadeethEnc.com)</b> — مع الحكم والعزو والمرجع.<br>
-      • الدروس من قنوات أصحابها على يوتيوب (عرض رسمي فقط).<br>
-      • البيانات كلها ملفات ثابتة؛ البحث يعمل محليًا بدون إنترنت بعد فتح الموقع مرة.</p>
-    </div>
-    <div class="card" style="margin-top:10px">
-      <h4 style="margin:0 0 8px;color:var(--gold)">عن التطبيق</h4>
-      <p class="note">تطبيق لقراءة القرآن والبحث فيه، والاطلاع على الأحاديث النبوية مع أحكامها وشروحها ومراجعها، والدروس. لا يعرض نصًا دينيًا مولّدًا أو معدّلًا، وكل نص يُعرض بمرجعه.</p>
-    </div>
-    <p class="note" style="text-align:center;margin-top:16px" id="verLine">…</p>`;
-  ensureManifest().then(m=>{
-    const v = (window.QuranApp && window.QuranApp.versionCode) ? ` · نسخة التطبيق ${window.QuranApp.versionCode()}` : '';
-    $('#verLine').textContent = `بيانات: ${m.version||''} · ${(m.counts||{}).ayahs||6236} آية · ${(m.counts||{}).hadiths||3573} حديث${v}`;
-  }).catch(()=>{});
 }
 
 /* ---------- adhkar ---------- */
@@ -606,10 +619,10 @@ async function shareHadithImage(h){
     if(line) lines.push(line);
     return lines;
   };
-  const body = h.text || '';
-  const lines = wrap(body, W - pad*2, 40);
-  const footerLines = wrap(`${h.grade||''}${h.attribution?' — '+h.attribution:''}\n${h.reference||''}`, W - pad*2, 28);
-  const H = pad + 90 + lines.length*70 + 60 + footerLines.length*44 + pad;
+  const lines = wrap(h.text||'', W - pad*2, 40);
+  const footer = wrap(`${h.grade||''}${h.attribution?' — '+h.attribution:''}`, W - pad*2, 28);
+  const refLines = wrap(h.reference||'', W - pad*2, 24);
+  const H = pad + 90 + lines.length*70 + 60 + footer.length*44 + refLines.length*36 + pad;
   c.height = H;
   ctx.fillStyle = '#f5f1e8'; ctx.fillRect(0,0,W,H);
   ctx.fillStyle = '#0e5a3e'; ctx.fillRect(0,0,W,80);
@@ -620,9 +633,11 @@ async function shareHadithImage(h){
   for(const ln of lines){ ctx.fillText(ln, W-pad, y); y += 70; }
   y += 10;
   ctx.fillStyle = '#b1842b'; ctx.font = font(28);
-  for(const ln of footerLines){ ctx.fillText(ln, W-pad, y); y += 44; }
+  for(const ln of footer){ ctx.fillText(ln, W-pad, y); y += 44; }
+  ctx.fillStyle = '#6b7a72'; ctx.font = font(24);
+  for(const ln of refLines){ ctx.fillText(ln, W-pad, y); y += 36; }
   ctx.fillStyle = '#6b7a72'; ctx.font = font(22);
-  ctx.fillText('hadeethenc.com · mp3quran.net', W-pad, H-24);
+  ctx.fillText('hadeethenc.com', W-pad, H-24);
   const blob = await new Promise(r=>c.toBlob(r,'image/png'));
   if(!blob){ toast('تعذّر إنشاء الصورة'); return; }
   const file = new File([blob], 'hadith.png', {type:'image/png'});
@@ -635,6 +650,37 @@ async function shareHadithImage(h){
   toast('تم حفظ الصورة');
 }
 window.shareHadithImage = ()=>{ if(window.__hadith) shareHadithImage(window.__hadith); };
+
+/* ---------- more ---------- */
+function viewMore(){
+  main.innerHTML = `
+    <div class="section-title"><h2>المزيد</h2></div>
+    <div class="grid2">
+      <a class="card" href="#/lessons"><div style="font-weight:700">الدروس</div><div class="muted">فيديوهات من يوتيوب الرسمي</div></a>
+      <a class="card" href="#/khawatir"><div style="font-weight:700">خواطر</div><div class="muted">كلمات قصيرة</div></a>
+      <a class="card" href="#/adhkar"><div style="font-weight:700">أذكار</div><div class="muted">أذكار قرآنية</div></a>
+      <a class="card" href="#/tasbih"><div style="font-weight:700">المسبحة</div><div class="muted">عدّاد تسبيح</div></a>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <div class="cont"><div><b>الوضع الليلي</b><div class="muted">تبديل بين الفاتح والداكن</div></div><button class="btn ghost" onclick="document.getElementById('themeBtn').click()">تبديل</button></div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <h4 style="margin:0 0 8px;color:var(--gold)">المصادر والتراخيص</h4>
+      <p class="note">• نص القرآن الكريم من <b>Tanzil.net</b> — رخصة CC BY 3.0، يُستخدم كما هو دون تعديل.<br>
+      • الأحاديث وشرحها من <b>موسوعة الأحاديث النبوية المترجمة (HadeethEnc.com)</b> — مع الحكم والعزو والمرجع.<br>
+      • التلاوات من <b>mp3quran.net</b> (روابط مباشرة).<br>
+      • الدروس من قنوات أصحابها على يوتيوب (عرض رسمي فقط).</p>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <h4 style="margin:0 0 8px;color:var(--gold)">عن التطبيق</h4>
+      <p class="note">تطبيق لقراءة القرآن والبحث فيه، والاطلاع على الأحاديث النبوية مع أحكامها وشروحها ومراجعها، والدروس. لا يعرض نصًا دينيًا مولّدًا أو معدّلًا، وكل نص يُعرض بمرجعه.</p>
+    </div>
+    <p class="note" style="text-align:center;margin-top:16px" id="verLine">…</p>`;
+  ensureManifest().then(m=>{
+    const v = (window.QuranApp && window.QuranApp.versionCode) ? ` · نسخة التطبيق ${window.QuranApp.versionCode()}` : '';
+    $('#verLine').textContent = `بيانات: ${m.version||''} · ${m.counts.ayahs} آية · ${m.counts.hadiths} حديث${v}`;
+  }).catch(()=>{});
+}
 
 /* ---------- router ---------- */
 async function render(){
