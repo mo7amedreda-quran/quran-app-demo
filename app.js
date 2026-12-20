@@ -11,13 +11,31 @@ function strictNorm(s){
     .replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
 }
 
-const client = QuranStatic.createClient({ baseUrl: 'data/' });
+/* تحميل JSON مع إعادة محاولة — مفيش كاش للفشل */
+const jsonCache = new Map();
+async function loadJsonRetry(rel){
+  if(jsonCache.has(rel)) return jsonCache.get(rel);
+  const p = (async ()=>{
+    let lastErr;
+    for(let i=0;i<3;i++){
+      try{
+        const r = await fetch('data/' + rel, { cache: 'no-store' });
+        if(r.ok) return await r.json();
+        lastErr = new Error(rel + ' ' + r.status);
+      }catch(e){ lastErr = e; }
+      await new Promise(res=>setTimeout(res, 200*(i+1)));
+    }
+    throw lastErr;
+  })();
+  jsonCache.set(rel, p);
+  p.catch(()=>jsonCache.delete(rel));
+  return p;
+}
+const client = QuranStatic.createClient({ baseUrl: 'data/', loadJson: loadJsonRetry });
 const state = { manifest:null, surahs:null, config:null, lessons:null, route:'', chunkMap:null, catMap:null, reciters:null, hadithPages:null };
 
 async function getJSON(rel){
-  const r = await fetch('data/' + rel, { cache:'default' });
-  if(!r.ok) throw new Error(rel + ' ' + r.status);
-  return r.json();
+  return loadJsonRetry(rel);
 }
 
 /* ---------- theme ---------- */
