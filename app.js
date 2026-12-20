@@ -343,8 +343,9 @@ async function viewSearch(q){
     if(p.ayah_ref) await addAyah(p.ayah_ref);
     for(const t of p.topics) for(const ref of (cfg.topics[t]||[])) await addAyah(ref);
 
+    const playOnly = (p.intent==='play' && !!res.player);
     // quran text search over strict shards
-    if(scope!=='hadith' && words.length){
+    if(!playOnly && scope!=='hadith' && words.length){
       const matches = [];
       await scanParts('quran', (entries)=>{
         for(const e of entries){
@@ -378,7 +379,7 @@ async function viewSearch(q){
     }
 
     // hadith search
-    if(scope!=='quran' && words.length){
+    if(!playOnly && scope!=='quran' && words.length){
       const scored = [];
       await scanParts('hadith', (entries)=>{
         for(const e of entries){
