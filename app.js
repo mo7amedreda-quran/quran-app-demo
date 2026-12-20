@@ -71,7 +71,8 @@ const audioUrl = (rec, surahId) => rec.server + String(surahId).padStart(3,'0') 
 function playerCard(surah, rec){
   return `<div class="card" style="margin-bottom:12px">
     <div class="cont"><div><b>تلاوة سورة ${esc(surah.name_ar)}</b><div class="muted">${esc(rec.name)} · ${esc(rec.rewaya)}</div></div>
-    <button class="btn" onclick="startSurahAudio(${surah.id}, '${esc(surah.name_ar)}', '${esc(rec.id)}')">▶ تشغيل</button></div>
+    <div style="display:flex;gap:8px"><button class="btn" onclick="startSurahAudio(${surah.id}, '${esc(surah.name_ar)}', '${esc(rec.id)}')">▶ تشغيل</button>
+    <button class="btn ghost" onclick="downloadSurah(${surah.id}, '${esc(surah.name_ar)}', '${esc(rec.id)}')">تحميل</button></div></div>
   </div>`;
 }
 
@@ -374,6 +375,7 @@ async function viewSurah(n, anchor){
           ${recs.reciters.map(r=>`<option value="${esc(r.id)}"${r.id===curRec.id?' selected':''}>${esc(r.name)}</option>`).join('')}
         </select>
         <button class="btn" onclick="startSurahAudio(${s.surah_id}, '${esc(s.name_ar)}', '${esc(curRec.id)}')">▶ تشغيل</button>
+        <button class="btn ghost" id="dlBtn" onclick="downloadSurah(${s.surah_id}, '${esc(s.name_ar)}', '${esc(curRec.id)}')">تحميل</button>
       </div>
       <div class="note" style="margin-top:6px">التلاوة من mp3quran.net — الصوت بيكمل لو اتنقلت لصفحة تانية.</div>
     </div>
@@ -951,6 +953,71 @@ function viewMore(){
     }).catch(()=>{});
   }).catch(()=>{});
 }
+
+/* ---------- البحث بالصوت ---------- */
+window.startVoiceSearch = ()=>{
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    if(window.QuranNative && window.QuranNative.listen) { window.QuranNative.listen(); toast('اتكلم الآن…'); return; }
+    toast('البحث بالصوت مش متاح في المتصفح ده — استخدم كروم أو تطبيق الأندرويد');
+    return;
+  }
+  try{
+    const r = new SR();
+    r.lang = 'ar-EG'; r.interimResults = false; r.maxAlternatives = 1;
+    r.onresult = (e)=>{
+      const t = e.results[0][0].transcript;
+      const q = document.getElementById('q');
+      if(q){ q.value = t; q.dispatchEvent(new Event('input', {bubbles:true})); }
+      toast('سمعت: ' + t);
+    };
+    r.onerror = ()=>toast('مقدرتش أسمعك، جرّب تاني');
+    r.onstart = ()=>toast('اتكلم الآن…');
+    r.start();
+  }catch(e){ toast('تعذّر تشغيل الميكروفون'); }
+};
+window.__onVoiceResult = (text)=>{
+  const q = document.getElementById('q');
+  if(q){ q.value = text; q.dispatchEvent(new Event('input', {bubbles:true})); }
+  toast('سمعت: ' + text);
+};
+const micBtn = document.getElementById('micBtn');
+if(micBtn) micBtn.onclick = ()=> window.startVoiceSearch();
+
+/* ---------- تحميل التلاوة ---------- */
+window.downloadSurah = async (sid, nameAr, recId)=>{
+  const recs = await ensureReciters();
+  const rec = recs.reciters.find(r=>r.id===(recId||localStorage.getItem('reciter'))) || recs.reciters.find(r=>r.id===recs.default);
+  const url = audioUrl(rec, sid);
+  const btn = document.getElementById('dlBtn');
+  const setLabel = (t)=>{ if(btn) btn.textContent = t; };
+  try{
+    setLabel('تحميل… 0%');
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('http ' + res.status);
+    const total = +res.headers.get('content-length') || 0;
+    const reader = res.body.getReader();
+    const chunks = []; let got = 0;
+    while(true){
+      const { done, value } = await reader.read();
+      if(done) break;
+      chunks.push(value); got += value.length;
+      if(total) setLabel('تحميل… ' + Math.round(got/total*100) + '%');
+    }
+    const blob = new Blob(chunks, { type:'audio/mpeg' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'surah-' + String(sid).padStart(3,'0') + '-' + (rec.name||'reciter') + '.mp3';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 8000);
+    setLabel('تم التحميل ✓');
+    if(window.QuranNative && window.QuranNative.download) window.QuranNative.download(url, a.download);
+  }catch(e){
+    setLabel('تحميل');
+    toast('تعذّر التحميل — هيفتح في تاب جديد');
+    window.open(url, '_blank');
+  }
+};
 
 /* ---------- PWA: service worker + تثبيت ---------- */
 if('serviceWorker' in navigator){
