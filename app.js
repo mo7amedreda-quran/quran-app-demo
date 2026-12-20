@@ -225,7 +225,7 @@ async function quranMatches(phrase, words){
       const n = strictNorm(t);
       const okPhrase = re ? re.test(n) : false;
       const okWords = words.every(w=>wordRe(w).test(n));
-      if(okPhrase || (words.length>1 && okWords)) out.push({ surah_id:sid, ayah:e.ayah, surah_name_ar:surah.name_ar, text:t, phrase:okPhrase });
+      if(okPhrase || okWords) out.push({ surah_id:sid, ayah:e.ayah, surah_name_ar:surah.name_ar, text:t, phrase:okPhrase });
     }
   }
   out.sort((a,b)=> (b.phrase?1:0)-(a.phrase?1:0) || a.surah_id-b.surah_id || a.ayah-b.ayah);
