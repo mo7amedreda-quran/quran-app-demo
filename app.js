@@ -1029,12 +1029,10 @@ window.handleVoiceText = async (raw)=>{
 };
 
 window.startVoiceSearch = ()=>{
+  // في التطبيق: الميك الأصلي أولًا (بيطلب الصلاحية ويرجّع النص للصفحة)
+  if(window.QuranNative && window.QuranNative.listen){ try{ window.QuranNative.listen(); }catch(e){} return; }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){
-    if(window.QuranNative && window.QuranNative.listen) { window.QuranNative.listen(); toast('اتكلم الآن…'); return; }
-    toast('البحث بالصوت مش متاح في المتصفح ده — استخدم كروم أو تطبيق الأندرويد');
-    return;
-  }
+  if(!SR){ toast('البحث بالصوت مش متاح في المتصفح ده — استخدم كروم أو تطبيق الأندرويد'); return; }
   try{
     const r = new SR();
     r.lang = 'ar-EG'; r.interimResults = false; r.maxAlternatives = 1;
@@ -1056,6 +1054,11 @@ window.downloadSurah = async (sid, nameAr, recId)=>{
   const url = audioUrl(rec, sid);
   const btn = document.getElementById('dlBtn');
   const setLabel = (t)=>{ if(btn) btn.textContent = t; };
+  if(window.QuranNative && window.QuranNative.download){
+    try{ window.QuranNative.download(url, 'quran-' + String(sid).padStart(3,'0') + '-' + (rec?rec.id:'') + '.mp3'); toast('بيتحمّل في مجلد التنزيلات'); }
+    catch(e){ toast('تعذّر التحميل'); }
+    return;
+  }
   try{
     setLabel('تحميل… 0%');
     const res = await fetch(url);
