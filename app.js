@@ -280,7 +280,7 @@ async function viewSearch(q){
     if(scope!=='hadith'){
       out += `<div class="section-title"><h2>القرآن</h2><span class="muted">${r.quranTotal} نتيجة</span></div>`;
       if(r.quran.length){
-        out += r.quran.slice(0, shownQ).map(x=>`<a class="result" href="#/surah/${x.surah_id}?a=${x.ayah}"><div class="src">سورة ${esc(x.surah_name_ar)} — الآية ${x.ayah}</div><div class="tx">${hl(x.display_text||x.text, r.words)}</div></a>`).join('');
+        out += r.quran.slice(0, shownQ).map(x=>`<a class="result" href="#/surah/${x.surah_id}?a=${x.ayah}"><div class="src">سورة ${esc(x.surah_name_ar)} — الآية ${x.ayah}</div><div class="tx">${hl(x.text, r.words)}</div></a>`).join('');
         if(r.quran.length > shownQ) out += `<div style="text-align:center;margin:10px 0"><button class="btn ghost" id="moreQ">عرض المزيد (${r.quran.length - shownQ} متبقية)</button></div>`;
       } else out += '<div class="empty">لا نتائج في القرآن</div>';
     }
@@ -322,10 +322,11 @@ async function viewSearch(q){
     }
 
     const seen = new Set();
+    const surahNames = new Map((await ensureSurahs()).map(x=>[x.id, x.name_ar]));
     const addAyah = async (ref)=>{
       if(seen.has(ref)) return; seen.add(ref);
       const a = await client.getAyah(ref);
-      if(a) res.quran.push(a);
+      if(a) res.quran.push({surah_id:a.surah_id, ayah:a.ayah, surah_name_ar:a.surah_name_ar, text:(a.display_text||a.text)});
     };
     if(p.ayah_ref) await addAyah(p.ayah_ref);
     for(const t of p.topics) for(const ref of (cfg.topics[t]||[])) await addAyah(ref);
@@ -361,7 +362,7 @@ async function viewSearch(q){
         if(all.length){ final = all; res.note = 'مفيش مطابقة حرفية؛ النتائج دي بتتجاهل فروق الهمزات.'; }
       }
       res.quranTotal = final.length;
-      for(const e of final){ if(res.quran.length>=200) break; if(!seen.has(e.ref)) await addAyah(e.ref); }
+      for(const e of final){ if(seen.has(e.ref)) continue; seen.add(e.ref); res.quran.push({surah_id:e.surah_id, ayah:e.ayah, surah_name_ar:surahNames.get(e.surah_id)||'', text:e.t||''}); }
     }
 
     // hadith search
