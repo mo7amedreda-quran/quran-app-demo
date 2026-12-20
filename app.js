@@ -288,7 +288,7 @@ async function viewSearch(q){
       out += `<div class="section-title"><h2>السور</h2></div>` +
         r.surahs.map(s=>`<a class="result" href="#/surah/${s.id}"><div class="src">سورة ${esc(s.name_ar)}</div><div class="tx">${s.ayah_count} آية</div></a>`).join('');
     }
-    if(scope!=='hadith'){
+    if(scope!=='hadith' && !r.playOnly){
       if(r.player && r.quranTotal===0) out += `<div class="section-title"><h2>تلاوة جاهزة</h2><span class="muted">دوس تشغيل</span></div>`;
       else out += `<div class="section-title"><h2>القرآن</h2><span class="muted">${r.quranTotal} نتيجة</span></div>`;
       if(r.quran.length){
@@ -296,7 +296,7 @@ async function viewSearch(q){
         if(r.quran.length > shownQ) out += `<div style="text-align:center;margin:10px 0"><button class="btn ghost" id="moreQ">عرض المزيد (${r.quran.length - shownQ} متبقية)</button></div>`;
       } else if(!(r.player && r.quranTotal===0)) out += '<div class="empty">لا نتائج في القرآن</div>';
     }
-    if(scope!=='quran'){
+    if(scope!=='quran' && !r.playOnly){
       out += `<div class="section-title"><h2>الأحاديث</h2><span class="muted">${r.hadithTotal} نتيجة</span></div>`;
       if(r.hadith.length){
         out += r.hadith.slice(0, shownH).map(h=>`<a class="result" href="#/hadith/${esc(h.provider_id)}"><div class="src">${esc(h.grade||'')}${h.attribution?' · '+esc(h.attribution):''}</div><div class="tx hadith-tx">${hl(h.text, r.words)}</div></a>`).join('');
@@ -344,6 +344,7 @@ async function viewSearch(q){
     for(const t of p.topics) for(const ref of (cfg.topics[t]||[])) await addAyah(ref);
 
     const playOnly = (p.intent==='play' && !!res.player);
+    res.playOnly = playOnly;
     // quran text search over strict shards
     if(!playOnly && scope!=='hadith' && words.length){
       const matches = [];
