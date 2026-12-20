@@ -7,7 +7,33 @@ const main = $('#main');
 const norm = (s) => QuranStatic.normalize(s);
 
 const client = QuranStatic.createClient({ baseUrl: 'data/' });
-const state = { manifest:null, surahs:null, config:null, lessons:null, route:'', chunkMap:null, catMap:null };
+const state = { manifest:null, surahs:null, config:null, lessons:null, route:'', chunkMap:null, catMap:null, reciters:null, hadithPages:null };
+
+/* ---------- audio (mp3quran.net) ---------- */
+async function ensureReciters(){
+  if(!state.reciters) state.reciters = await getJSON('audio/reciters.json');
+  return state.reciters;
+}
+function detectReciter(nq){
+  if(!state.reciters) return null;
+  let best = null;
+  for(const rec of state.reciters.reciters){
+    for(const a of (rec.aliases||[])){
+      const na = norm(a);
+      if(na && nq.includes(na) && (!best || na.length > best.len)) best = { rec, len: na.length };
+    }
+  }
+  return best ? best.rec : null;
+}
+function audioUrl(rec, surahId){ return rec.server + String(surahId).padStart(3,'0') + '.mp3'; }
+function playerCard(surah, rec){
+  return `<div class="card" style="margin-bottom:12px">
+    <div class="cont"><div><b>تلاوة سورة ${esc(surah.name_ar)}</b><div class="muted">${esc(rec.name)} · ${esc(rec.rewaya)}</div></div>
+    <button class="btn" id="playBtn" onclick="__playNow()">▶ تشغيل</button></div>
+    <audio id="player" controls preload="none" style="width:100%;margin-top:10px" src="${esc(audioUrl(rec, surah.id))}"></audio>
+  </div>`;
+}
+window.__playNow = ()=>{ const a = document.getElementById('player'); if(a){ a.play().catch(()=>{}); } };
 
 
 async function getJSON(rel){
@@ -151,16 +177,27 @@ async function viewQuran(){
 /* ---------- surah view ---------- */
 async function viewSurah(n, anchor){
   loading('جاري تحميل السورة…');
-  const s = await client.getSurah(n);
+  const [s, recs] = await Promise.all([client.getSurah(n), ensureReciters()]);
   if(!s || !s.ayahs){ main.innerHTML='<div class="empty">السورة غير موجودة</div>'; return; }
   setLast(s.surah_id, anchor||1, s.name_ar);
   window.__surah = s;
+  const curRec = recs.reciters.find(r=>r.id===localStorage.getItem('reciter')) || recs.reciters.find(r=>r.id===recs.default) || recs.reciters[0];
   const showBasmala = s.surah_id!==1 && s.surah_id!==9 && s.basmala_heading;
   main.innerHTML = `
     <div class="crumb"><button onclick="location.hash='#/quran'">‹ السور</button><span>سورة ${esc(s.name_ar)}</span></div>
     <div class="card" style="text-align:center;margin-bottom:12px">
       <div style="font-size:22px;font-weight:700">سورة ${esc(s.name_ar)}</div>
       <div class="muted">${s.ayah_count} آية · ${esc(s.text_source||'tanzil')}</div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="cont" style="gap:8px">
+        <select id="recSel" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px">
+          ${recs.reciters.map(r=>`<option value="${esc(r.id)}"${r.id===curRec.id?' selected':''}>${esc(r.name)}</option>`).join('')}
+        </select>
+        <button class="btn" onclick="__playNow()">▶ تشغيل</button>
+      </div>
+      <audio id="player" controls preload="none" style="width:100%;margin-top:10px" src="${esc(audioUrl(curRec, s.surah_id))}"></audio>
+      <div class="note" style="margin-top:6px">التلاوة من mp3quran.net (روابط مباشرة، مجانية).</div>
     </div>
     ${showBasmala?`<div class="basmala">${esc(s.basmala_heading)}</div>`:''}
     <div class="card" id="ayahs">${s.ayahs.map(a=>`
@@ -177,6 +214,13 @@ async function viewSurah(n, anchor){
       ${s.surah_id<114?`<button class="btn" onclick="location.hash='#/surah/${s.surah_id+1}'">التالية ›</button>`:'<span></span>'}
     </div>`;
   if(anchor) setTimeout(()=>{ const t=$('#a'+anchor); if(t) t.scrollIntoView({block:'center'}); },60);
+  const sel = $('#recSel');
+  if(sel) sel.onchange = ()=>{
+    const rec = recs.reciters.find(r=>r.id===sel.value);
+    localStorage.setItem('reciter', sel.value);
+    const a = $('#player');
+    if(a && rec){ a.src = audioUrl(rec, s.surah_id); a.play().catch(()=>{}); }
+  };
 }
 function ayahText(sn, an){
   const s = window.__surah && window.__surah.surah_id===sn ? window.__surah : null;
@@ -218,6 +262,8 @@ async function viewSearch(q){
     $('#sres').innerHTML = '<div class="loader"><span class="spin"></span>جاري البحث…</div>';
     const cfg = await ensureConfig();
     const p = QuranStatic.parseQuery(term, cfg);
+    const recs = await ensureReciters();
+    const rec = detectReciter(p.normalized) || recs.reciters.find(r=>r.id===recs.default);
     const words = p.normalized.split(' ').filter(w=>w.length>2);
     const quran = [], hadiths = [], surahsOut = [];
     const seen = new Set();
@@ -226,6 +272,10 @@ async function viewSearch(q){
     const paint = ()=> {
       if(my!==token) return;
       let out = '';
+      if(p.intent==='play' && p.surah_id){
+        const s = (state.surahs||[]).find(x=>x.id===p.surah_id);
+        if(s) out += playerCard(s, rec);
+      }
       if(p.intent==='hadith') out += `<div class="note" style="margin-bottom:8px">بحث في الأحاديث</div>`;
       if(surahsOut.length){
         out += `<div class="section-title"><h2>السور</h2></div>` + surahsOut.map(s=>`<a class="result" href="#/surah/${s.id}"><div class="src">سورة ${esc(s.name_ar)}</div><div class="tx">${s.ayah_count} آية</div></a>`).join('');
@@ -254,8 +304,7 @@ async function viewSearch(q){
     else if(p.surah_id && scope!=='hadith'){
       const s = (await ensureSurahs()).find(x=>x.id===p.surah_id);
       if(s) surahsOut.push(s);
-    }
-    // 2) topics (الصبر، الرزق، الحزن، الطمأنينة…)
+    }    // 2) topics (الصبر، الرزق، الحزن، الطمأنينة…)
     for(const t of p.topics){
       for(const ref of (cfg.topics[t]||[])) await addAyah(ref);
     }
@@ -390,6 +439,7 @@ async function viewHadithDetail(id){
     <div class="cont" style="margin-top:12px">
       <button class="btn ghost" onclick="copyHadith()">نسخ الحديث</button>
       <button class="btn ghost" onclick="shareHadith()">مشاركة</button>
+      <button class="btn ghost" onclick="shareHadithImage()">مشاركة كصورة</button>
     </div>`;
 }
 window.copyHadith = ()=>{ const h=window.__hadith; if(!h) return; navigator.clipboard?.writeText(`${h.text}\n\n[${h.grade||''}${h.attribution?' — '+h.attribution:''}]\n${h.reference||''}`); toast('تم النسخ'); };
@@ -452,6 +502,8 @@ function viewMore(){
     <div class="grid2">
       <a class="card" href="#/lessons"><div style="font-weight:700">الدروس</div><div class="muted">فيديوهات من يوتيوب الرسمي</div></a>
       <a class="card" href="#/khawatir"><div style="font-weight:700">خواطر</div><div class="muted">كلمات قصيرة</div></a>
+      <a class="card" href="#/adhkar"><div style="font-weight:700">أذكار</div><div class="muted">أذكار قرآنية</div></a>
+      <a class="card" href="#/tasbih"><div style="font-weight:700">المسبحة</div><div class="muted">عدّاد تسبيح</div></a>
     </div>
     <div class="card" style="margin-top:10px">
       <div class="cont"><div><b>الوضع الليلي</b><div class="muted">تبديل بين الفاتح والداكن</div></div><button class="btn ghost" onclick="document.getElementById('themeBtn').click()">تبديل</button></div>
@@ -473,6 +525,116 @@ function viewMore(){
     $('#verLine').textContent = `بيانات: ${m.version||''} · ${(m.counts||{}).ayahs||6236} آية · ${(m.counts||{}).hadiths||3573} حديث${v}`;
   }).catch(()=>{});
 }
+
+/* ---------- adhkar ---------- */
+async function viewAdhkar(){
+  loading('جاري تحميل الأذكار…');
+  const data = await getJSON('adhkar.json');
+  const names = { morning:'الصباح', evening:'المساء', sleep:'النوم', wake:'الاستيقاظ' };
+  const periods = Object.keys(data.periods);
+  main.innerHTML = `
+    <div class="section-title"><h2>أذكار</h2><span class="muted">قرآني فقط</span></div>
+    <div class="chips" id="aperiods">${periods.map((p,i)=>`<button class="chip${i===0?' on':''}" data-p="${esc(p)}">${esc(names[p]||p)}</button>`).join('')}</div>
+    <div id="alist" style="margin-top:12px"><div class="loader"><span class="spin"></span>جاري التحميل…</div></div>`;
+  const render = async (period)=>{
+    const box = $('#alist');
+    box.innerHTML = '<div class="loader"><span class="spin"></span>جاري التحميل…</div>';
+    const entry = data.periods[period];
+    const rows = [];
+    for(const it of entry.items){
+      const texts = [];
+      for(const ref of it.refs){ try{ const a = await client.getAyah(ref); if(a) texts.push(a.display_text||a.text); }catch(e){} }
+      rows.push(`<div class="card" style="margin-bottom:10px">
+        <div class="ayah-txt" style="font-size:19px">${esc(texts.join(' '))}</div>
+        <div class="tags" style="margin-top:8px"><span class="tag">${it.repeat>1?'تُقال '+it.repeat+' مرات':'مرة واحدة'}</span><span class="tag">${esc(it.refs.join('، '))}</span></div>
+      </div>`);
+    }
+    box.innerHTML = rows.join('') + (entry.complete===false && entry.pending ? `<p class="note" style="margin-top:10px">ملاحظة: ${esc(entry.pending)}</p>` : '');
+  };
+  document.querySelectorAll('#aperiods .chip').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#aperiods .chip').forEach(x=>x.classList.toggle('on',x===b));
+    render(b.dataset.p);
+  });
+  render(periods[0]);
+}
+
+/* ---------- tasbih ---------- */
+function viewTasbih(){
+  const saved = JSON.parse(localStorage.getItem('tasbih')||'{"count":0,"target":33}');
+  const draw = (st)=>{
+    main.innerHTML = `
+      <div class="section-title"><h2>المسبحة</h2><span class="muted">تُحفظ على جهازك</span></div>
+      <div class="card" style="text-align:center;padding:26px 16px">
+        <div style="font-size:52px;font-weight:700;color:var(--primary);line-height:1.2" id="cnt">${st.count}</div>
+        <div class="muted">من ${st.target}</div>
+        <div class="progress" style="margin:14px 0"><i id="bar" style="width:${Math.min(100, Math.round(st.count/st.target*100))}%"></i></div>
+        <button class="btn" id="tick" style="width:100%;padding:18px;font-size:20px">سبّح</button>
+        <div class="cont" style="margin-top:12px">
+          <button class="btn ghost" id="reset">تصفير</button>
+          <select id="tgt" style="padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px">
+            ${[33,34,100,1000].map(t=>`<option value="${t}"${t===st.target?' selected':''}>${t}</option>`).join('')}
+          </select>
+        </div>
+      </div>`;
+    $('#tick').onclick = ()=>{
+      st.count++;
+      if(st.count===st.target && navigator.vibrate) navigator.vibrate(120);
+      localStorage.setItem('tasbih', JSON.stringify(st));
+      $('#cnt').textContent = st.count;
+      $('#bar').style.width = Math.min(100, Math.round(st.count/st.target*100))+'%';
+    };
+    $('#reset').onclick = ()=>{ st.count = 0; localStorage.setItem('tasbih', JSON.stringify(st)); draw(st); };
+    $('#tgt').onchange = e=>{ st.target = +e.target.value; st.count = 0; localStorage.setItem('tasbih', JSON.stringify(st)); draw(st); };
+  };
+  draw(saved);
+}
+
+/* ---------- share hadith as image ---------- */
+async function shareHadithImage(h){
+  const W = 1080, pad = 64;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = 600;
+  const ctx = c.getContext('2d');
+  const font = (s)=>`${s}px "Noto Naskh Arabic","Traditional Arabic",serif`;
+  const wrap = (text, maxW, size)=>{
+    ctx.font = font(size);
+    const words = String(text).split(/\s+/); const lines = []; let line = '';
+    for(const w of words){
+      const test = line ? line+' '+w : w;
+      if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; } else line = test;
+    }
+    if(line) lines.push(line);
+    return lines;
+  };
+  const body = h.text || '';
+  const lines = wrap(body, W - pad*2, 40);
+  const footerLines = wrap(`${h.grade||''}${h.attribution?' — '+h.attribution:''}\n${h.reference||''}`, W - pad*2, 28);
+  const H = pad + 90 + lines.length*70 + 60 + footerLines.length*44 + pad;
+  c.height = H;
+  ctx.fillStyle = '#f5f1e8'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#0e5a3e'; ctx.fillRect(0,0,W,80);
+  ctx.direction = 'rtl'; ctx.textAlign = 'right';
+  ctx.fillStyle = '#fff'; ctx.font = font(34); ctx.fillText('القرآن والأحاديث', W-pad, 54);
+  ctx.fillStyle = '#16211c'; ctx.font = font(40);
+  let y = pad + 90;
+  for(const ln of lines){ ctx.fillText(ln, W-pad, y); y += 70; }
+  y += 10;
+  ctx.fillStyle = '#b1842b'; ctx.font = font(28);
+  for(const ln of footerLines){ ctx.fillText(ln, W-pad, y); y += 44; }
+  ctx.fillStyle = '#6b7a72'; ctx.font = font(22);
+  ctx.fillText('hadeethenc.com · mp3quran.net', W-pad, H-24);
+  const blob = await new Promise(r=>c.toBlob(r,'image/png'));
+  if(!blob){ toast('تعذّر إنشاء الصورة'); return; }
+  const file = new File([blob], 'hadith.png', {type:'image/png'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file], text:'حديث نبوي'}); return; }catch(e){}
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'hadith.png'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  toast('تم حفظ الصورة');
+}
+window.shareHadithImage = ()=>{ if(window.__hadith) shareHadithImage(window.__hadith); };
 
 /* ---------- router ---------- */
 async function render(){
@@ -497,6 +659,8 @@ async function render(){
     if(parts[0]==='lessons') return await viewLessons();
     if(parts[0]==='lesson' && parts[1]) return await viewLesson(parts[1]);
     if(parts[0]==='khawatir') return await viewKhawatir();
+    if(parts[0]==='adhkar') return await viewAdhkar();
+    if(parts[0]==='tasbih') return viewTasbih();
     if(parts[0]==='more') return viewMore();
     return await viewHome();
   }catch(e){
