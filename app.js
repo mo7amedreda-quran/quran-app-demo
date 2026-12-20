@@ -63,11 +63,12 @@ window.__playNow = ()=>{
   const b = document.getElementById('playBtn'); if(b) b.textContent = a.paused ? '▶ تشغيل' : '⏸ إيقاف';
 };
 window.playAyah = (sn, an)=>{
+  const mainP = document.getElementById('player'); if(mainP) mainP.pause();
+  const old = document.getElementById('ayahAudio'); if(old) old.pause();
   const rec = window.__curRec;
   if(!rec || !rec.everyayah){ toast('التلاوة آية بآية مش متاحة للقاريء ده'); return; }
   let el = document.getElementById('ayahAudio');
   if(!el){ el = document.createElement('audio'); el.id='ayahAudio'; el.style.display='none'; document.body.appendChild(el); }
-  const main = document.getElementById('player'); if(main) main.pause();
   el.src = rec.everyayah + String(sn).padStart(3,'0') + String(an).padStart(3,'0') + '.mp3';
   el.play().catch(()=>{});
 };
@@ -246,7 +247,21 @@ async function viewSurah(n, anchor){
   };
   draw();
   $('#moreAyahs').onclick = ()=>{ shown = Math.min(s.ayahs.length, shown+30); draw(); };
-  $('#transBtn').onclick = ()=>{ localStorage.setItem('transEn', transOn?'0':'1'); render(); };
+  $('#transBtn').onclick = ()=>{
+    transOn = !transOn;
+    localStorage.setItem('transEn', transOn?'1':'0');
+    const btn = $('#transBtn');
+    if(btn){ btn.textContent = transOn?'الترجمة English ✓':'الترجمة English'; btn.classList.toggle('on', transOn); }
+    document.querySelectorAll('.ayah').forEach(node=>{
+      const n = +node.id.slice(1);
+      const existing = node.querySelector('.tr');
+      const txt = transMap && transMap.get(n);
+      if(transOn && txt && !existing){
+        const d = document.createElement('div'); d.className='tr'; d.textContent = txt;
+        node.querySelector('.ayah-txt').insertAdjacentElement('afterend', d);
+      } else if(!transOn && existing){ existing.remove(); }
+    });
+  };
   $('#gotoBtn').onclick = ()=>{
     const v = +$('#gotoAyah').value;
     if(!v || v<1 || v>s.ayahs.length){ toast('رقم آية غير صحيح'); return; }
@@ -295,7 +310,15 @@ window.shareAyah = (sn,an)=>{ const t=ayahText(sn,an); if(!t) return; const txt=
   if(navigator.share) navigator.share({text:txt}).catch(()=>{}); else { navigator.clipboard?.writeText(txt); toast('تم النسخ للمشاركة'); } };
 
 /* ---------- search ---------- */
-const INTENT_WORDS = ['شغل','شغللي','اسمع','اسماعي','تلاوه','تلاوة','بصوت','صوت','الشيخ','سوره','سورة','ايه','آية','اية','حديث','احاديث','أحاديث','اقرا','اقرأ','هات','هاتلي','عايز','عاوز','وريني','دورلي','ابحث','بحث'];
+const INTENT_WORDS = ['شغل','شغللي','اسمع','اسماعي','تلاوه','تلاوة','بصوت','صوت','الشيخ','سوره','سورة','ايه','آية','اية','حديث','احاديث','أحاديث','اقرا','اقرأ','هات','هاتلي','عايز','عاوز','وريني','دورلي','ابحث','بحث','انا','أنا','ممكن','لو','سمحت','ياريت','محتاج','محتاجة','نفسي','عايزني','عاوزني','بدي','اريد','أريد','قالي','قولي','فين','ايه رايك'];
+const EMOTIONS = {
+  'حزين':['الحزن'], 'زعلان':['الحزن'], 'ضايق':['الحزن'], 'مضايق':['الحزن'], 'مكتئب':['الحزن'], 'وجع':['الحزن'],
+  'خايف':['الطمأنينة','الطمأنينه'], 'قلقان':['الطمأنينة','الطمأنينه'], 'محتار':['الطمأنينة','الطمأنينه'],
+  'تعبان':['الصبر'], 'مضغوط':['الصبر'], 'صبر':['الصبر'], 'صابر':['الصبر'],
+  'رزق':['الرزق'], 'فلوس':['الرزق'], 'شغل':['الرزق'], 'وظيفة':['الرزق'],
+  'مطمن':['الطمأنينة','الطمأنينه'], 'طمانينة':['الطمأنينة','الطمأنينه'], 'سكينة':['الطمأنينة','الطمأنينه'],
+  'توبة':['التوبة'], 'ذنب':['التوبة'], 'استغفار':['التوبة'], 'مغفرة':['التوبة']
+};
 function cleanQuery(nq){
   const toks = nq.split(' ').filter(Boolean);
   const drop = new Set(INTENT_WORDS.map(strictNorm));
@@ -396,7 +419,10 @@ async function viewSearch(q){
       if(a) res.quran.push({surah_id:a.surah_id, ayah:a.ayah, surah_name_ar:a.surah_name_ar, text:(a.display_text||a.text)});
     };
     if(p.ayah_ref) await addAyah(p.ayah_ref);
-    for(const t of p.topics) for(const ref of (cfg.topics[t]||[])) await addAyah(ref);
+    const emo = Object.keys(EMOTIONS).filter(k=>nq.includes(k));
+    const emoTopics = [...new Set(emo.flatMap(k=>EMOTIONS[k]))];
+    const emotional = emo.length > 0;
+    for(const t of [...p.topics, ...emoTopics]) for(const ref of (cfg.topics[t]||[])) await addAyah(ref);
 
     const esc_re = (x)=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
     const re = words.length ? new RegExp('(^|\\s)' + esc_re(phrase).replace(/\s+/g,'\\s+')) : null;
@@ -419,15 +445,16 @@ async function viewSearch(q){
         final = all;
         if(final.length) res.note = 'مفيش مطابقة للجملة كاملة؛ النتائج دي فيها كل الكلمات في نفس الآية.';
       }
-      res.quranTotal = Math.max(res.quranTotal, final.length);
+      res.quranTotal = final.length;
       for(const e of final){ if(seen.has(e.ref)) continue; seen.add(e.ref); res.quran.push({surah_id:e.surah_id, ayah:e.ayah, surah_name_ar:surahNames.get(e.surah_id)||'', text:e.t||''}); }
     }
 
-    res.quranTotal = Math.max(res.quranTotal, res.quran.length);
-    if(scope!=='quran' && !playOnly) res.hadithPending = true;
+    res.quranTotal = res.quran.length;
+    if(emotional) res.note = 'بحث بموضوع وجداني (' + emo.join('، ') + ') — آيات مختارة للموضوع.';
+    if(scope!=='quran' && !playOnly && !emotional) res.hadithPending = true;
     result = res; shownQ = 15; shownH = 12; paint();
 
-    if(scope!=='quran' && !playOnly && words.length && re){
+    if(scope!=='quran' && !playOnly && words.length && re && !emotional){
       const scored = [];
       let done = false;
       const timeout = new Promise(r=>setTimeout(()=>r('timeout'), 25000));
@@ -462,7 +489,7 @@ async function viewSearch(q){
       }
       res.hadithPending = false;
       if(my!==token) return;
-      res.hadithTotal = Math.max(res.hadithTotal, res.hadith.length);
+      res.hadithTotal = res.hadith.length;
       paint();
     }
 
@@ -594,11 +621,12 @@ async function viewLesson(id){
     <div class="card">
       <h2 class="hd-title">${esc(l.title)}</h2>
       <div class="muted">${esc(l.sheikh||'')}${l.category?' · '+esc(l.category):''}</div>
+      ${l.description?`<p class="note" style="margin-top:8px">${esc(l.description)}</p>`:''}
       <div style="position:relative;padding-top:56.25%;margin-top:12px;border-radius:14px;overflow:hidden;background:#0b1512">
         <div id="ytCover" style="position:absolute;inset:0;display:grid;place-items:center;background:#0b1512;color:#9fb3a8;font-size:13px">
           <div style="text-align:center"><div style="font-size:28px">▶</div>جاري تحميل الفيديو…</div>
         </div>
-        <iframe id="ytFrame" src="${esc(l.embed_url)}" title="${esc(l.title)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0" onload="const c=document.getElementById('ytCover'); if(c) c.remove();"></iframe>
+        <iframe id="ytFrame" src="${esc(l.embed_url + (l.embed_url.includes('?') ? '&' : '?') + 'rel=0&modestbranding=1')}" title="${esc(l.title)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0" onload="const c=document.getElementById('ytCover'); if(c) c.remove();"></iframe>
       </div>
     </div>`;
 }
@@ -630,12 +658,29 @@ async function viewAdhkar(){
     for(const it of entry.items){
       const texts = [];
       for(const ref of it.refs){ try{ const a = await client.getAyah(ref); if(a) texts.push(a.display_text||a.text); }catch(e){} }
-      rows.push(`<div class="card" style="margin-bottom:10px">
+      const key = 'adhkar:' + period + ':' + it.refs.join(',');
+      const st = JSON.parse(localStorage.getItem(key)||'{"n":0,"done":false}');
+      const target = it.repeat || 1;
+      rows.push(`<div class="card" style="margin-bottom:10px" data-key="${esc(key)}" data-target="${target}">
         <div class="ayah-txt" style="font-size:19px">${esc(texts.join(' '))}</div>
-        <div class="tags" style="margin-top:8px"><span class="tag">${it.repeat>1?'تُقال '+it.repeat+' مرات':'مرة واحدة'}</span><span class="tag">${esc(it.refs.join('، '))}</span></div>
+        <div class="tags" style="margin-top:8px"><span class="tag">${target>1?'تُقال '+target+' مرات':'مرة واحدة'}</span><span class="tag">${esc(it.refs.join('، '))}</span><span class="tag c-count">${st.n}/${target}</span>${st.done?'<span class="tag g">تم ✓</span>':''}</div>
+        <div class="cont" style="margin-top:8px"><button class="btn ghost c-btn">عدّ</button></div>
       </div>`);
     }
     box.innerHTML = rows.join('') + (entry.complete===false && entry.pending ? `<p class="note" style="margin-top:10px">ملاحظة: ${esc(entry.pending)}</p>` : '');
+    box.querySelectorAll('.card[data-key]').forEach(card=>{
+      const key = card.dataset.key, target = +card.dataset.target;
+      const btn = card.querySelector('.c-btn');
+      const label = card.querySelector('.c-count');
+      btn.onclick = ()=>{
+        const st = JSON.parse(localStorage.getItem(key)||'{"n":0,"done":false}');
+        st.n = st.n + 1;
+        if(st.n >= target) st.done = true;
+        localStorage.setItem(key, JSON.stringify(st));
+        label.textContent = st.n + '/' + target;
+        if(st.done){ btn.textContent = 'تم ✓'; card.querySelector('.tags').insertAdjacentHTML('beforeend','<span class="tag g">تم ✓</span>'); }
+      };
+    });
   };
   document.querySelectorAll('#aperiods .chip').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('#aperiods .chip').forEach(x=>x.classList.toggle('on',x===b));
@@ -651,6 +696,10 @@ function viewTasbih(){
     main.innerHTML = `
       <div class="section-title"><h2>المسبحة</h2><span class="muted">تُحفظ على جهازك</span></div>
       <div class="card" style="text-align:center;padding:26px 16px">
+        <div class="ayah-txt" style="font-size:22px;margin-bottom:10px" id="dhikrText">${esc(st.dhikr||'سُبْحَانَ اللَّهِ')}</div>
+        <select id="dhikrSel" style="margin-bottom:12px;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px">
+          ${['سُبْحَانَ اللَّهِ','الْحَمْدُ لِلَّهِ','اللَّهُ أَكْبَرُ','لَا إِلَهَ إِلَّا اللَّهُ','أَسْتَغْفِرُ اللَّهَ'].map(d=>`<option value="${d}"${(st.dhikr||'سُبْحَانَ اللَّهِ')===d?' selected':''}>${d}</option>`).join('')}
+        </select>
         <div style="font-size:52px;font-weight:700;color:var(--primary);line-height:1.2" id="cnt">${st.count}</div>
         <div class="muted">من ${st.target}</div>
         <div class="progress" style="margin:14px 0"><i id="bar" style="width:${Math.min(100, Math.round(st.count/st.target*100))}%"></i></div>
@@ -671,6 +720,7 @@ function viewTasbih(){
     };
     $('#reset').onclick = ()=>{ st.count = 0; localStorage.setItem('tasbih', JSON.stringify(st)); draw(st); };
     $('#tgt').onchange = e=>{ st.target = +e.target.value; st.count = 0; localStorage.setItem('tasbih', JSON.stringify(st)); draw(st); };
+    $('#dhikrSel').onchange = e=>{ st.dhikr = e.target.value; st.count = 0; localStorage.setItem('tasbih', JSON.stringify(st)); draw(st); };
   };
   draw(saved);
 }
