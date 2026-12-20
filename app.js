@@ -32,16 +32,14 @@ async function getJSON(url, onProgress){
 function loading(msg, pct){
   main.innerHTML = `<div class="loader"><span class="spin"></span>${esc(msg)}</div>` + (pct!=null?`<div class="progress"><i style="width:${pct}%"></i></div>`:'');
 }
-async function ensureQuran(){
+async function ensureQuran(onProg){
   if(state.quran) return state.quran;
-  loading('جاري تحميل نص القرآن…');
-  state.quran = await getJSON('data/quran.json', p=>loading('جاري تحميل نص القرآن…', p));
+  state.quran = await getJSON('data/quran.json', onProg);
   return state.quran;
 }
-async function ensureHadith(){
+async function ensureHadith(onProg){
   if(state.hadith) return state.hadith;
-  loading('جاري تحميل الأحاديث…');
-  state.hadith = await getJSON('data/hadith.json', p=>loading('جاري تحميل الأحاديث…', p));
+  state.hadith = await getJSON('data/hadith.json', onProg);
   state.hadithMap = new Map(state.hadith.hadith.map(h=>[String(h.id), h]));
   return state.hadith;
 }
@@ -75,6 +73,8 @@ function setLast(s,a,name){ localStorage.setItem('lastRead', JSON.stringify({s,a
 function go(hash){ if(location.hash===hash) render(); else location.hash=hash; }
 
 async function viewHome(){
+  loading('جاري تحميل نص القرآن…');
+  await ensureQuran(p=>loading('جاري تحميل نص القرآن…', p));
   main.innerHTML = `
     <div class="card">
       <div class="cont">
@@ -103,16 +103,13 @@ async function viewHome(){
     $('#contCard').innerHTML = `<div class="card" style="margin-top:10px"><div class="cont"><div><div class="muted">متابعة القراءة</div><div style="font-weight:700">سورة ${esc(l.name)} — الآية ${l.a}</div></div><button class="btn" onclick="location.hash='#/surah/${l.s}?a=${l.a}'">افتح</button></div></div>`;
   }
   try{
-    await ensureQuran();
     $('#stAyahs').textContent = state.quran.surahs.reduce((n,s)=>n+s.ayahs.length,0);
-    $('#homeSurahs').innerHTML = state.quran.surahs.slice(0,6).map(s=>`
-      <a class="surah" href="#/surah/${s.n}"><div class="num">${s.n}</div><div class="nm"><b>${esc(s.name)}</b><span>${esc(s.type)} · ${s.count} آية</span></div><div class="cnt">›</div></a>`).join('');
+    $('#homeSurahs').innerHTML = state.quran.surahs.slice(0,6).map(surahCard).join('');
   }catch(e){ $('#homeSurahs').innerHTML = '<div class="empty">تعذّر تحميل البيانات</div>'; }
-  ensureHadith().then(()=>{
-    $('#stHadith').textContent = state.hadith.hadith.length;
-    const pick = [0,1,2,3,4].map(i=>state.hadith.hadith[i*137 % state.hadith.hadith.length]).filter(Boolean);
-    $('#homeHadith').innerHTML = pick.map(h=>hadithCard(h)).join('');
-  }).catch(()=>{ $('#homeHadith').innerHTML = '<div class="empty">تعذّر تحميل الأحاديث</div>'; });
+  fetch('data/meta.json').then(r=>r.json()).then(m=>{ const s=$('#stHadith'); if(s) s.textContent = m.hadith; }).catch(()=>{});
+  $('#homeHadith').innerHTML = `<a class="card" href="#/hadith" style="display:flex;align-items:center;justify-content:space-between">
+      <div><div style="font-weight:700">موسوعة الأحاديث</div><div class="muted">ابحث في ٣٥٨٢ حديثًا مع الحكم والشرح والمرجع</div></div>
+      <span style="color:var(--primary);font-weight:700">افتح ›</span></a>`;
 }
 
 function surahCard(s){
@@ -131,7 +128,7 @@ function hadithCard(h){
 
 async function viewQuran(){
   loading('جاري تحميل السور…');
-  await ensureQuran();
+  await ensureQuran(p=>loading('جاري تحميل السور…', p));
   main.innerHTML = `
     <div class="section-title"><h2>سور القرآن الكريم</h2><span class="muted">114 سورة</span></div>
     <div class="searchbar" style="margin:0 0 12px;background:var(--card);border:1px solid var(--line)">
@@ -148,7 +145,7 @@ async function viewQuran(){
 
 async function viewSurah(n, anchor){
   loading('جاري تحميل السورة…');
-  await ensureQuran();
+  await ensureQuran(p=>loading('جاري تحميل السورة…', p));
   const s = state.quran.surahs[n-1];
   if(!s){ main.innerHTML='<div class="empty">السورة غير موجودة</div>'; return; }
   setLast(s.n, anchor||1, s.name);
@@ -236,7 +233,7 @@ function hl(text, nq){
 
 async function viewHadith(){
   loading('جاري تحميل الأحاديث…');
-  await ensureHadith();
+  await ensureHadith(p=>loading('جاري تحميل الأحاديث…', p));
   const cats = state.hadith.categories.filter(c=>!c.parent).slice(0,24);
   main.innerHTML = `
     <div class="section-title"><h2>الأحاديث</h2><span class="muted">${state.hadith.hadith.length} حديث</span></div>
@@ -267,7 +264,7 @@ async function viewHadith(){
 
 async function viewHadithDetail(id){
   loading('جاري تحميل الحديث…');
-  await ensureHadith();
+  await ensureHadith(p=>loading('جاري تحميل الحديث…', p));
   const h = state.hadithMap.get(String(id));
   if(!h){ main.innerHTML='<div class="empty">الحديث غير موجود</div>'; return; }
   const cats = (h.c||[]).map(cid=>state.hadith.categories.find(c=>c.id===cid)).filter(Boolean).map(c=>c.title);
@@ -280,7 +277,9 @@ async function viewHadithDetail(id){
       <div class="block"><h4>المرجع</h4><p style="white-space:pre-line">${esc(h.r)}</p></div>
       <div class="block" id="explBox"><h4>الشرح</h4><div class="loader"><span class="spin"></span>جاري تحميل الشرح…</div></div>
     </div>
-    <div class="cont" style="margin-top:12px"><button class="btn ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(h.t+'\n\n['+(h.g||'')+']').replace(/"/g,'&quot;')})">نسخ الحديث</button></div>`;
+    <div class="cont" style="margin-top:12px"><button class="btn ghost" id="copyH">نسخ الحديث</button></div>`;
+  const cb = document.getElementById('copyH');
+  if(cb) cb.onclick = ()=>{ const txt = h.t + '\n\n[' + (h.g||'') + (h.a? ' — '+h.a : '') + ']'; navigator.clipboard?.writeText(txt); toast('تم النسخ'); };
   try{
     const e = await ensureExpl(h.id);
     $('#explBox').innerHTML = `<h4>الشرح</h4><p style="white-space:pre-line">${esc(e||'لا يوجد شرح متاح لهذا الحديث.')}</p>`;
