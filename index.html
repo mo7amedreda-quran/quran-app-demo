@@ -1,231 +1,36 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>القرآن والحديث — واجهة الموقع (Bob v2)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e5a3e">
+<title>القرآن والأحاديث</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand"><span class="mark">۞</span><div><strong>القرآن والحديث</strong><small>بحث موثّق من مصادر معتمدة فقط</small></div></div>
-  <div class="top-actions">
-    <button id="nightBtn" class="ghost" type="button">الوضع الليلي</button>
-    <button class="ghost" type="button" data-goto="admin">لوحة الأدمن</button>
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="brand">
+      <div class="logo">۞</div>
+      <div>
+        <h1>القرآن والأحاديث</h1>
+        <small>نصوص موثّقة من مصادرها</small>
+      </div>
+    </div>
+    <button class="iconbtn" id="themeBtn" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button>
   </div>
+  <form class="searchbar" id="topSearch" role="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="ابحث في القرآن والأحاديث…" autocomplete="off" enterkeyhint="search">
+  </form>
 </header>
-
-<main>
-  <!-- البحث / الرئيسية -->
-  <section class="view on" id="view-search">
-    <div class="hero card">
-      <h1>ابحث بالعامية أو الفصحى</h1>
-      <p class="muted">النتيجة لازم تيجي من المصدر المعتمد بمرجعها، ومفيش إجابة متولّدة. لو مفيش نتيجة موثقة هنقول كده صراحة.</p>
-      <form id="searchForm" class="searchbox">
-        <input id="searchInput" type="search" placeholder="مثال: عايز آية عن الصبر…" autocomplete="off">
-        <button id="voiceBtn" class="ghost" type="button" title="البحث بالصوت">🎙 صوت</button>
-        <button class="primary" type="submit">ابحث</button>
-      </form>
-      <p class="muted small" id="voiceHint" hidden>النص اللي اتعرف عليه ظهر في خانة البحث — راجعه وصححه وبعدين دوس «ابحث».</p>
-      <div class="chips" id="suggestChips"></div>
-      <p class="muted small" id="apiState"></p>
-    </div>
-
-    <div class="grid2">
-      <div class="card">
-        <h2>أكمل القراءة</h2>
-        <p id="resumeText" class="muted">لسه مفيش موضع قراءة محفوظ.</p>
-        <button class="primary" type="button" data-goto="mushaf">أكمل من آخر موضع</button>
-      </div>
-      <div class="card">
-        <h2>ورد اليوم والختمة</h2>
-        <div class="bar"><span id="wirdBar" style="width:0%"></span></div>
-        <p class="muted" id="wirdText">حدد خطة الختمة من «المزيد».</p>
-        <button class="ghost" type="button" id="playWirdBtn">تشغيل الورد كامل ورا بعض</button>
-      </div>
-    </div>
-
-    <div class="card" id="resultsCard" hidden>
-      <div class="tabs" role="tablist">
-        <button class="tab on" data-tab="quran" type="button">قرآن</button>
-        <button class="tab" data-tab="hadith" type="button">حديث</button>
-        <button class="tab" data-tab="tafsir" type="button">تفسير</button>
-      </div>
-      <div id="results"></div>
-    </div>
-  </section>
-
-  <!-- المصحف / القارئ -->
-  <section class="view" id="view-mushaf">
-    <div class="card"><h2>أكمل من آخر موضع</h2><p id="resumeTextMushaf" class="muted">لسه مفيش موضع قراءة محفوظ.</p></div>
-    <div class="card">
-      <h2>المصحف — القارئ</h2>
-      <p class="muted">النص بيظهر كما هو من المصدر المعتمد (Tanzil) من غير أي تعديل. البسملة المدمجة في أول آية (عدا ١ و٩) بتتفصل عنوانًا في العرض فقط.</p>
-      <div class="row wrap">
-        <label>السورة <select id="surahSelect"></select></label>
-        <label class="check"><input type="checkbox" id="enToggle"> ترجمة المعاني بالإنجليزي جنب العربي (من نفس مزوّد الآيات)</label>
-      </div>
-      <div class="row wrap">
-        <button class="ghost" type="button" id="audioBtn">استماع (من مزوّد معتمد)</button>
-        <button class="ghost" type="button" id="downloadBtn">تحميل للاستماع أوفلاين</button>
-        <button class="ghost" type="button" id="savePosBtn">حفظ موضع القراءة الحالي</button>
-      </div>
-      <div class="placeholder" id="readerBox">في انتظار ربط API ‏Teto: هنا هيظهر نص السورة من المصدر، ومعاه التفسير الميسّر بنسبة مصدره، والصوت من المزوّد المعتمد. مفيش نص تجريبي معروض عشان مننشرش أي نص ديني غير موثّق.</div>
-    </div>
-    <div class="card">
-      <h2>الحديث</h2>
-      <p class="muted">الحديث لا يُعرض إلا بالحكم والمصدر والرابط. من غيرهم الحالة incomplete ولا يُعرض.</p>
-      <div class="placeholder" id="hadithBox">في انتظار بيانات المصدر المعتمد عبر الـAPI.</div>
-      <button class="ghost" type="button" id="shareHadithBtn" disabled>مشاركة الحديث كصورة بالنص كما هو مع الحكم والمصدر والرابط (تتفعّل لما الحديث يتحمّل من المصدر)</button>
-    </div>
-  </section>
-
-  <!-- الدروس والخواطر -->
-  <section class="view" id="view-lessons">
-    <div class="tabs">
-      <button class="tab on" data-ltab="lessons" type="button">الدروس</button>
-      <button class="tab" data-ltab="khawatir" type="button">الخواطر</button>
-    </div>
-    <div id="lessonsPane">
-      <div class="card">
-        <div class="row wrap">
-          <label>القسم <select id="catFilter"><option value="">كل الأقسام</option></select></label>
-          <label>الشيخ <select id="sheikhFilter"><option value="">كل الشيوخ</option></select></label>
-        </div>
-        <p class="muted small">كل درس باسمه، وبيتعرض بمشغّل يوتيوب الرسمي المضمّن فقط، مع اسم الشيخ والقناة. الفيديو مقفول التضمين لا يُعرض.</p>
-      </div>
-      <div id="lessonsList" class="grid2"></div>
-    </div>
-    <div id="khawatirPane" hidden>
-      <p class="muted">خواطر قصيرة عامة، بدون اسم مصدر، ومن غير أي حكم شرعي أو فتوى، وبوابة مراجعة قبل النشر.</p>
-      <div id="khawatirList" class="grid2"></div>
-    </div>
-  </section>
-
-  <!-- المزيد -->
-  <section class="view" id="view-more">
-    <div class="grid2">
-      <div class="card">
-        <h2>عدّاد التسبيح</h2>
-        <div class="counter" id="tasbihCount">0</div>
-        <div class="row">
-          <button class="primary big" type="button" id="tasbihBtn">سبّح</button>
-          <button class="ghost" type="button" id="tasbihReset">تصفير</button>
-          <label>الهدف (اختياري) <select id="tasbihGoal"><option value="0">بدون هدف</option><option>33</option><option>99</option><option>100</option><option>1000</option></select></label>
-        </div>
-      </div>
-      <div class="card">
-        <h2>تذكير بالصيام</h2>
-        <label class="check"><input type="checkbox" id="fastMonThu"> الاثنين والخميس</label>
-        <label class="check"><input type="checkbox" id="fastWhite"> الأيام البيض (١٣ و١٤ و١٥ هجري)</label>
-        <label class="check"><input type="checkbox" id="fastDayBefore"> تنبيه قبلها بيوم</label>
-        <p class="muted" id="fastNext"></p>
-      </div>
-      <div class="card">
-        <h2>الأذكار</h2>
-        <div class="tabs">
-          <button class="tab on" data-atab="morning" type="button">الصباح</button>
-          <button class="tab" data-atab="evening" type="button">المساء</button>
-          <button class="tab" data-atab="sleep" type="button">النوم</button>
-          <button class="tab" data-atab="wake" type="button">الاستيقاظ</button>
-        </div>
-        <div class="placeholder" id="adhkarBox">نصوص الأذكار هتيجي من المصدر المعتمد عبر الـAPI بعدّاد تكرار — مفيش نص مكتوب هنا من عندنا.</div>
-      </div>
-      <div class="card">
-        <h2>المواقيت والقبلة</h2>
-        <p class="muted">المدينة وطريقة الحساب لازم يفضلوا ظاهرين دائمًا.</p>
-        <div class="placeholder">في انتظار ربط مزوّد المواقيت المعتمد عبر الـAPI.</div>
-      </div>
-      <div class="card">
-        <h2>المفضلة والتحميلات وآخر قراءة</h2>
-        <div class="placeholder" id="favBox">لسه مفيش عناصر محفوظة على الجهاز ده.</div>
-      </div>
-      <div class="card">
-        <h2>المصادر والتراخيص</h2>
-        <ul class="muted">
-          <li>نص القرآن: Tanzil — كما هو من غير تعديل، مع نسبة المصدر وترخيصه.</li>
-          <li>التفسير: التفسير الميسّر فقط في النسخة الأولى، بنسبة مصدره.</li>
-          <li>الحديث: من المصدر المعتمد مع الحكم والعزو والرابط، من غير تعديل أو اختصار.</li>
-          <li>الدروس: مشغّل يوتيوب الرسمي المضمّن فقط، من غير تحميل أو إعادة استضافة.</li>
-          <li>الترجمة الإنجليزية: من نفس مزوّد الآيات، ومفيش ترجمة من عندنا.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- لوحة الأدمن -->
-  <section class="view" id="view-admin">
-    <div class="card warn">
-      <strong>قاعدة ثابتة:</strong> الآيات والأحاديث والتفسير ممنوع تتعدل أو تتحذف أو تتخفي من اللوحة نهائيًا، ومفيش ليها أي حقل تعديل هنا ولا في الـAPI. اللوحة للدروس والخواطر والأقسام بس، والرفض لازم يكون من السيرفر نفسه.
-    </div>
-    <div class="card" id="adminLogin">
-      <h2>دخول الأدمن</h2>
-      <p class="muted">حساب واحد خاص بحمو. الدخول والصلاحيات وسجل التغييرات من API ‏Teto، ومفيش أي بيانات دخول محفوظة في الواجهة.</p>
-      <form id="loginForm" class="stack">
-        <label>اسم المستخدم <input name="username" autocomplete="username" required></label>
-        <label>كلمة المرور <input name="password" type="password" autocomplete="current-password" required></label>
-        <button class="primary" type="submit">تسجيل الدخول</button>
-        <p class="muted small" id="loginMsg"></p>
-      </form>
-      <button class="ghost" type="button" id="demoAdminBtn">معاينة اللوحة ببيانات تجريبية محلية (من غير دخول حقيقي)</button>
-    </div>
-
-    <div id="adminPanel" hidden>
-      <div class="grid2">
-        <form class="card stack" id="lessonForm">
-          <h2 id="lessonFormTitle">إضافة درس</h2>
-          <p class="muted small">الحقول دي بس، ومفيش أي حقل لنص ديني. الحذف يطلب تأكيد، وكل عملية تتسجل في سجل التغييرات.</p>
-          <label>العنوان <input name="title" required></label>
-          <label>القسم <select name="category" id="lessonCat"></select></label>
-          <label>الشيخ <input name="sheikh" required></label>
-          <label>رابط يوتيوب <input name="youtube" type="url" placeholder="https://www.youtube.com/watch?v=…" required></label>
-          <p class="muted small">لازم يتحقق إن التضمين مفعّل قبل الحفظ، وإلا يترفض الدرس (التحقق النهائي من الـAPI على السيرفر).</p>
-          <label>الوصف <textarea name="description" rows="3"></textarea></label>
-          <label class="check"><input type="checkbox" name="visible" checked> ظاهر للمستخدمين</label>
-          <div class="row"><button class="primary" type="submit" id="lessonSubmit">حفظ</button>
-          <button class="ghost" type="button" id="lessonCancel" hidden>إلغاء التعديل</button></div>
-          <p class="muted small" id="lessonMsg"></p>
-        </form>
-        <form class="card stack" id="khawatirForm">
-          <h2 id="khFormTitle">إضافة خاطرة</h2>
-          <label>النص <textarea name="text" rows="4" required maxlength="280"></textarea></label>
-          <p class="muted small">خاطرة قصيرة عامة، بدون اسم مصدر، ومن غير حكم شرعي أو فتوى. هتدخل بوابة مراجعة قبل النشر.</p>
-          <div class="row"><button class="primary" type="submit" id="khSubmit">إضافة للمراجعة</button>
-          <button class="ghost" type="button" id="khCancel" hidden>إلغاء التعديل</button></div>
-        </form>
-        <form class="card stack" id="catForm">
-          <h2>الأقسام</h2>
-          <label><span id="catFormLabel">قسم جديد</span> <input name="name" required></label>
-          <div class="row"><button class="primary" type="submit" id="catSubmit">إضافة قسم</button>
-          <button class="ghost" type="button" id="catCancel" hidden>إلغاء التعديل</button></div>
-          <div id="catList"></div>
-        </form>
-        <div class="card">
-          <h2>سجل التغييرات</h2>
-          <div id="auditList" class="muted small">كل عملية على درس/خاطرة/قسم هتتوثق هنا من السيرفر، وكمان محاولات تعديل النص الديني المرفوضة.</div>
-        </div>
-      </div>
-      <div class="card"><h2>لوحة الأدمن — قائمة الدروس</h2>
-        <div class="row wrap">
-          <input id="adminLessonSearch" type="search" placeholder="ابحث بعنوان الدرس أو الشيخ" style="flex:1">
-          <label>القسم <select id="adminCatFilter"><option value="">كل الأقسام</option></select></label>
-          <label>الشيخ <select id="adminSheikhFilter"><option value="">كل الشيوخ</option></select></label>
-          <label>الحالة <select id="adminVisFilter"><option value="">الكل</option><option value="visible">ظاهر</option><option value="hidden">مخفي</option></select></label>
-        </div>
-        <div id="adminLessons"></div></div>
-      <div class="card"><h2>لوحة الأدمن — الخواطر</h2><div id="adminKhawatir"></div></div>
-    </div>
-  </section>
-</main>
-
-<nav class="bottombar">
-  <button class="on" data-goto="search" type="button">البحث</button>
-  <button data-goto="mushaf" type="button">المصحف</button>
-  <button data-goto="lessons" type="button">الدروس والخواطر</button>
-  <button data-goto="more" type="button">المزيد</button>
+<main id="main"></main>
+<nav class="tabbar" id="tabbar">
+  <button data-route="#/" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>الرئيسية</button>
+  <button data-route="#/quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h7v16H4z"/><path d="M13 4h7v16h-7z"/></svg>القرآن</button>
+  <button data-route="#/hadith"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>الأحاديث</button>
+  <button data-route="#/more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v.01M11 12h1v4h1"/></svg>المزيد</button>
 </nav>
-
-<script src="config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
