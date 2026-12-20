@@ -204,7 +204,17 @@ async function candidates(kind, words, cap=400){
   return top.map(([idx, sc])=>({ entry: entries.get(idx), hits: sc.hits })).filter(x=>x.entry);
 }
 
-function wordRe(w){ return new RegExp('(^|\\s)' + esc_re(w)); }
+const AR_SUFFIX = /^(ا|ة|ه|ها|هم|هما|كم|كما|نا|ني|ي|ين|ون|ان|ات|تان|تين|يات|يه|تين|وا|تم|تما|هن)$/;
+function wordRe(w){ return new RegExp('(^|\\s)' + esc_re(w) + '(\\S*)', 'g'); }
+function matchWord(n, w){
+  const re = wordRe(w);
+  let m;
+  while((m = re.exec(n)) !== null){
+    const rest = m[2] || '';
+    if(rest === '' || AR_SUFFIX.test(rest)) return true;
+  }
+  return false;
+}
 async function quranMatches(phrase, words){
   const cands = await candidates('quran', words, 400);
   const bySurah = new Map();
@@ -224,7 +234,7 @@ async function quranMatches(phrase, words){
       const t = a.display_text || a.text;
       const n = strictNorm(t);
       const okPhrase = re ? re.test(n) : false;
-      const okWords = words.every(w=>wordRe(w).test(n));
+      const okWords = words.every(w=>matchWord(n, w));
       if(okPhrase || okWords) out.push({ surah_id:sid, ayah:e.ayah, surah_name_ar:surah.name_ar, text:t, phrase:okPhrase });
     }
   }
@@ -246,7 +256,7 @@ async function hadithMatches(words){
     for(const h of data.hadiths){
       if(!pids.has(String(h.provider_id))) continue;
       const n = strictNorm((h.title||'') + ' ' + (h.text||''));
-      if(words.every(w=>wordRe(w).test(n))) out.push(h);
+      if(words.every(w=>matchWord(n, w))) out.push(h);
     }
   }
   return out;
