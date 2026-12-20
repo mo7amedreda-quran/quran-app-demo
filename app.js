@@ -895,6 +895,10 @@ window.shareHadithImage = ()=>{ if(window.__hadith) shareHadithImage(window.__ha
 function viewMore(){
   main.innerHTML = `
     <div class="section-title"><h2>المزيد</h2></div>
+    <div class="card" id="installCard" style="margin-top:10px;display:${isStandalone()?'none':'block'}">
+      <div class="cont"><div><b>ثبّت التطبيق</b><div class="muted">يفتح من الشاشة الرئيسية زي أي تطبيق</div></div>
+      <button class="btn" onclick="installApp()">تثبيت</button></div>
+    </div>
     <div class="grid2">
       <a class="card" href="#/lessons"><div style="font-weight:700">الدروس</div><div class="muted">فيديوهات من يوتيوب الرسمي</div></a>
       <a class="card" href="#/khawatir"><div style="font-weight:700">خواطر</div><div class="muted">كلمات قصيرة</div></a>
@@ -924,6 +928,31 @@ function viewMore(){
     }).catch(()=>{});
   }).catch(()=>{});
 }
+
+/* ---------- PWA: service worker + تثبيت ---------- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+let deferredPrompt = null;
+const isStandalone = ()=> window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+window.addEventListener('beforeinstallprompt', (e)=>{
+  e.preventDefault(); deferredPrompt = e;
+  const c = document.getElementById('installCard'); if(c) c.style.display = 'block';
+});
+window.addEventListener('appinstalled', ()=>{
+  deferredPrompt = null;
+  const c = document.getElementById('installCard'); if(c) c.style.display = 'none';
+  toast('تم تثبيت التطبيق');
+});
+window.installApp = async ()=>{
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    try{ await deferredPrompt.userChoice; }catch(e){}
+    deferredPrompt = null;
+    return;
+  }
+  toast('من قائمة المتصفح: ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
+};
 
 /* ---------- router ---------- */
 async function render(){
