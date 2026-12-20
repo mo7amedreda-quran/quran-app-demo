@@ -53,10 +53,71 @@ const audioUrl = (rec, surahId) => rec.server + String(surahId).padStart(3,'0') 
 function playerCard(surah, rec){
   return `<div class="card" style="margin-bottom:12px">
     <div class="cont"><div><b>تلاوة سورة ${esc(surah.name_ar)}</b><div class="muted">${esc(rec.name)} · ${esc(rec.rewaya)}</div></div>
-    <button class="btn" id="playBtn" onclick="__playNow()">▶ تشغيل</button></div>
-    <audio id="player" controls preload="none" style="width:100%;margin-top:10px" src="${esc(audioUrl(rec, surah.id))}"></audio>
+    <button class="btn" onclick="startSurahAudio(${surah.id}, '${esc(surah.name_ar)}', '${esc(rec.id)}')">▶ تشغيل</button></div>
   </div>`;
 }
+
+/* مشغل عام مستمر: الصوت بيكمل لما تتنقل بين الصفحات */
+function ensureGlobalAudio(){
+  let a = document.getElementById('globalAudio');
+  if(!a){
+    a = document.createElement('audio');
+    a.id = 'globalAudio';
+    a.preload = 'none';
+    document.body.appendChild(a);
+  }
+  let bar = document.getElementById('miniPlayer');
+  if(!bar){
+    bar = document.createElement('div');
+    bar.id = 'miniPlayer';
+    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:45;display:none;align-items:center;gap:10px;padding:8px 12px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px -12px rgba(0,0,0,.5)';
+    bar.innerHTML = '<button class="mini" id="miniToggle" style="min-width:46px">⏸</button><div style="flex:1;min-width:0"><div id="miniTitle" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><div id="miniSub" class="muted" style="font-size:11px"></div></div><button class="mini" id="miniClose">✕</button>';
+    document.body.appendChild(bar);
+    bar.querySelector('#miniToggle').onclick = ()=>{
+      const au = document.getElementById('globalAudio');
+      if(!au) return;
+      if(au.paused) au.play().catch(()=>{}); else au.pause();
+    };
+    bar.querySelector('#miniClose').onclick = ()=>{
+      const au = document.getElementById('globalAudio');
+      if(au){ au.pause(); au.removeAttribute('src'); au.load(); }
+      bar.style.display = 'none';
+    };
+  }
+  return a;
+}
+window.startSurahAudio = async (surahId, nameAr, recId)=>{
+  const recs = await ensureReciters();
+  const rec = recs.reciters.find(r=>r.id===(recId||localStorage.getItem('reciter'))) || recs.reciters.find(r=>r.id===recs.default);
+  if(rec) localStorage.setItem('reciter', rec.id);
+  const a = ensureGlobalAudio();
+  const bar = document.getElementById('miniPlayer');
+  const url = audioUrl(rec, surahId);
+  a.src = url;
+  document.getElementById('miniTitle').textContent = 'سورة ' + nameAr;
+  document.getElementById('miniSub').textContent = rec.name;
+  bar.style.display = 'flex';
+  a.play().catch(()=>{});
+};
+window.__playNow = ()=>{
+  const a = document.getElementById('globalAudio');
+  if(!a || !a.src) return;
+  if(a.paused) a.play().catch(()=>{}); else a.pause();
+};
+document.addEventListener('play', (e)=>{
+  const a = document.getElementById('globalAudio');
+  const bar = document.getElementById('miniPlayer');
+  if(e.target && e.target.id==='globalAudio' && bar){
+    bar.style.display = 'flex';
+    const t = bar.querySelector('#miniToggle'); if(t) t.textContent = '⏸';
+  }
+}, true);
+document.addEventListener('pause', (e)=>{
+  const bar = document.getElementById('miniPlayer');
+  if(e.target && e.target.id==='globalAudio' && bar){
+    const t = bar.querySelector('#miniToggle'); if(t) t.textContent = '▶';
+  }
+}, true);
 window.__playNow = ()=>{
   const a = document.getElementById('player'); if(!a) return;
   if(a.paused) a.play().catch(()=>{}); else a.pause();
@@ -204,10 +265,9 @@ async function viewSurah(n, anchor){
         <select id="recSel" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px">
           ${recs.reciters.map(r=>`<option value="${esc(r.id)}"${r.id===curRec.id?' selected':''}>${esc(r.name)}</option>`).join('')}
         </select>
-        <button class="btn" id="playBtn" onclick="__playNow()">▶ تشغيل</button>
+        <button class="btn" onclick="startSurahAudio(${s.surah_id}, '${esc(s.name_ar)}', '${esc(curRec.id)}')">▶ تشغيل</button>
       </div>
-      <audio id="player" controls preload="none" style="width:100%;margin-top:10px" src="${esc(audioUrl(curRec, s.surah_id))}"></audio>
-      <div class="note" style="margin-top:6px">التلاوة من mp3quran.net — روابط مباشرة مجانية.</div>
+      <div class="note" style="margin-top:6px">التلاوة من mp3quran.net — الصوت بيكمل لو اتنقلت لصفحة تانية.</div>
     </div>
     <div class="card" style="margin-bottom:12px">
       <div class="cont" style="gap:8px">
@@ -222,6 +282,11 @@ async function viewSurah(n, anchor){
       ${s.surah_id>1?`<button class="btn ghost" onclick="location.hash='#/surah/${s.surah_id-1}'">‹ السابقة</button>`:'<span></span>'}
       ${s.surah_id<114?`<button class="btn" onclick="location.hash='#/surah/${s.surah_id+1}'">التالية ›</button>`:'<span></span>'}
     </div>`;
+  const observeAyahs = ()=>{
+    const io = window.__ayahIO;
+    if(!io) return;
+    document.querySelectorAll('.ayah').forEach(node=>{ if(!node.dataset.obs){ node.dataset.obs='1'; io.observe(node); } });
+  };
   const BASM = strictNorm(s.basmala_heading || 'بسم الله الرحمن الرحيم');
   const cleanAyah = (a)=>{
     let t = (a.display_text || a.text || '');
@@ -244,6 +309,19 @@ async function viewSurah(n, anchor){
   const draw = ()=>{
     $('#ayahs').innerHTML = s.ayahs.slice(0, shown).map(ayahHTML).join('');
     $('#moreAyahs').style.display = shown < s.ayahs.length ? 'inline-block' : 'none';
+    observeAyahs();
+  };
+  const jumpTo = (v)=>{
+    shown = Math.max(shown, Math.min(s.ayahs.length, v + 8));
+    draw();
+    const go = ()=>{
+      const t = $('#a'+v);
+      if(t){ const y = t.getBoundingClientRect().top + window.scrollY - 88; window.scrollTo({top: Math.max(0, y)}); }
+    };
+    requestAnimationFrame(()=>requestAnimationFrame(go));
+    setTimeout(go, 250);
+    setTimeout(go, 600);
+    setLast(s.surah_id, v, s.name_ar);
   };
   draw();
   $('#moreAyahs').onclick = ()=>{ shown = Math.min(s.ayahs.length, shown+30); draw(); };
@@ -265,30 +343,14 @@ async function viewSurah(n, anchor){
   $('#gotoBtn').onclick = ()=>{
     const v = +$('#gotoAyah').value;
     if(!v || v<1 || v>s.ayahs.length){ toast('رقم آية غير صحيح'); return; }
-    shown = Math.max(shown, Math.min(s.ayahs.length, v+5));
-    draw();
-    setTimeout(()=>{ const t=$('#a'+v); if(t){ const y=t.getBoundingClientRect().top+window.scrollY-90; window.scrollTo({top:y}); } },60);
+    jumpTo(v);
   };
-  const savedTime = +(localStorage.getItem('audioTime:'+s.surah_id)||0);
-  const playerEl = $('#player');
-  if(playerEl && savedTime>2){
-    playerEl.addEventListener('loadedmetadata', ()=>{ try{ playerEl.currentTime = Math.min(savedTime, playerEl.duration||savedTime); }catch(e){} }, {once:true});
-  }
-  if(playerEl){
-    playerEl.addEventListener('timeupdate', ()=>{
-      if(playerEl.currentTime>2) localStorage.setItem('audioTime:'+s.surah_id, String(Math.floor(playerEl.currentTime)));
-    });
-    playerEl.addEventListener('play', ()=>{ const b=$('#playBtn'); if(b) b.textContent='⏸ إيقاف'; });
-    playerEl.addEventListener('pause', ()=>{ const b=$('#playBtn'); if(b) b.textContent='▶ تشغيل'; });
-  }
   window.__curRec = curRec;
   $('#recSel').onchange = ()=>{
-    const rec = recs.reciters.find(r=>r.id===$('#recSel').value);
     localStorage.setItem('reciter', $('#recSel').value);
-    const a = $('#player');
-    if(a && rec){ a.src = audioUrl(rec, s.surah_id); a.play().catch(()=>{}); }
+    startSurahAudio(s.surah_id, s.name_ar, $('#recSel').value);
   };
-  if(anchor) setTimeout(()=>{ const t=$('#a'+anchor); if(t) t.scrollIntoView({block:'center'}); },60);
+  if(anchor) jumpTo(anchor);
   if('IntersectionObserver' in window){
     const seen = new Map();
     const io = new IntersectionObserver((entries)=>{
@@ -296,7 +358,7 @@ async function viewSurah(n, anchor){
       const visible = [...seen.entries()].filter(([,r])=>r>0).map(([a])=>a).sort((x,y)=>x-y);
       if(visible.length) setLast(s.surah_id, visible[0], s.name_ar);
     }, {threshold:[0, .25, .6]});
-    document.querySelectorAll('.ayah').forEach(node=>io.observe(node));
+    observeAyahs();
     window.__ayahIO = io;
   }
 }
