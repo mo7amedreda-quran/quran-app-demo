@@ -208,9 +208,18 @@ async function viewSurah(n, anchor){
       ${s.surah_id>1?`<button class="btn ghost" onclick="location.hash='#/surah/${s.surah_id-1}'">‹ السابقة</button>`:'<span></span>'}
       ${s.surah_id<114?`<button class="btn" onclick="location.hash='#/surah/${s.surah_id+1}'">التالية ›</button>`:'<span></span>'}
     </div>`;
+  const BASM = strictNorm(s.basmala_heading || 'بسم الله الرحمن الرحيم');
+  const cleanAyah = (a)=>{
+    let t = (a.display_text || a.text || '');
+    if(s.surah_id !== 1){
+      const n = strictNorm(t);
+      if(n.startsWith(BASM)) t = t.slice(t.indexOf(' ') >= 0 ? t.split(/\s+/).slice(BASM.split(' ').length).join(' ') : 0);
+    }
+    return t;
+  };
   const ayahHTML = (a)=>`<div class="ayah" id="a${a.ayah}">
         <div class="ayah-top"><div class="ayah-no">${a.ayah}</div></div>
-        <div class="ayah-txt">${esc(a.display_text||a.text)}</div>
+        <div class="ayah-txt">${esc(cleanAyah(a))}</div>
         ${transOn && transMap && transMap.get(a.ayah) ? `<div class="tr">${esc(transMap.get(a.ayah))}</div>` : ''}
         <div class="ayah-actions">
           <button class="mini" onclick="copyAyah(${s.surah_id},${a.ayah})">نسخ</button>
@@ -238,6 +247,16 @@ async function viewSurah(n, anchor){
     if(a && rec){ a.src = audioUrl(rec, s.surah_id); a.play().catch(()=>{}); }
   };
   if(anchor) setTimeout(()=>{ const t=$('#a'+anchor); if(t) t.scrollIntoView({block:'center'}); },60);
+  if('IntersectionObserver' in window){
+    const seen = new Map();
+    const io = new IntersectionObserver((entries)=>{
+      for(const en of entries) seen.set(+en.target.id.slice(1), en.intersectionRatio);
+      const visible = [...seen.entries()].filter(([,r])=>r>0).map(([a])=>a).sort((x,y)=>x-y);
+      if(visible.length) setLast(s.surah_id, visible[0], s.name_ar);
+    }, {threshold:[0, .25, .6]});
+    document.querySelectorAll('.ayah').forEach(node=>io.observe(node));
+    window.__ayahIO = io;
+  }
 }
 function ayahText(sn, an){
   const s = window.__surah && window.__surah.surah_id===sn ? window.__surah : null;
@@ -254,7 +273,7 @@ function cleanQuery(nq){
   const toks = nq.split(' ').filter(Boolean);
   const drop = new Set(INTENT_WORDS.map(strictNorm));
   let out = toks.filter(t=>!drop.has(t));
-  if(out.length>2) out = out.filter(t=>!['عن','في','من'].includes(t));
+  if(out.length>=2) out = out.filter(t=>t!=='عن');
   return out.join(' ').trim();
 }
 function hl(text, words){
@@ -268,16 +287,18 @@ function hl(text, words){
 
 async function viewSearch(q){
   q = (q||'').trim();
-  main.innerHTML = `<div class="section-title"><h2>البحث</h2></div>
-    <div class="card"><div class="muted" style="margin-bottom:6px">كلمة، جزء من آية، جملة كاملة، أو «شغّل سورة الإخلاص بصوت المنشاوي»</div>
-    <input id="sq" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:transparent;font:inherit" value="${esc(q)}" placeholder="مثال: الصبر، الرحمن على العرش، آية الكرسي">
-    <div class="chips" style="margin-top:10px">
-      <button class="chip on" data-scope="all">الكل</button>
+  const saved = JSON.parse(sessionStorage.getItem('searchState')||'null');
+  const sameQuery = saved && saved.q === q;
+  let scope = sameQuery ? (saved.scope||'all') : 'all';
+  main.innerHTML = `<div class="section-title"><h2>البحث</h2><span class="muted">${q?esc(q):''}</span></div>
+    <div class="chips">
+      <button class="chip" data-scope="all">الكل</button>
       <button class="chip" data-scope="quran">القرآن</button>
       <button class="chip" data-scope="hadith">الأحاديث</button>
-    </div></div>
+    </div>
     <div id="sres" style="margin-top:14px"></div>`;
-  let scope='all', token=0, result=null, shownQ=15, shownH=12;
+  let token=0, result=null, shownQ=15, shownH=12;
+  const top = $('#q'); if(top) top.value = q;
 
   const paint = ()=>{
     if(!result) return;
@@ -292,27 +313,33 @@ async function viewSearch(q){
       if(r.player && r.quranTotal===0) out += `<div class="section-title"><h2>تلاوة جاهزة</h2><span class="muted">دوس تشغيل</span></div>`;
       else out += `<div class="section-title"><h2>القرآن</h2><span class="muted">${r.quranTotal} نتيجة</span></div>`;
       if(r.quran.length){
-        out += r.quran.slice(0, shownQ).map(x=>`<a class="result" href="#/surah/${x.surah_id}?a=${x.ayah}"><div class="src">سورة ${esc(x.surah_name_ar)} — الآية ${x.ayah}</div><div class="tx">${hl(x.text, r.words)}</div></a>`).join('');
+        out += r.quran.slice(0, shownQ).map(x=>`<a class="result" href="#/surah/${x.surah_id}?a=${x.ayah}" data-ayah="${x.ayah}"><div class="src">سورة ${esc(x.surah_name_ar)} — الآية ${x.ayah}</div><div class="tx">${hl(x.text, r.words)}</div></a>`).join('');
         if(r.quran.length > shownQ) out += `<div style="text-align:center;margin:10px 0"><button class="btn ghost" id="moreQ">عرض المزيد (${r.quran.length - shownQ} متبقية)</button></div>`;
       } else if(!(r.player && r.quranTotal===0)) out += '<div class="empty">لا نتائج في القرآن</div>';
     }
     if(scope!=='quran' && !r.playOnly){
-      out += `<div class="section-title"><h2>الأحاديث</h2><span class="muted">${r.hadithTotal} نتيجة</span></div>`;
-      if(r.hadith.length){
-        out += r.hadith.slice(0, shownH).map(h=>`<a class="result" href="#/hadith/${esc(h.provider_id)}"><div class="src">${esc(h.grade||'')}${h.attribution?' · '+esc(h.attribution):''}</div><div class="tx hadith-tx">${hl(h.text, r.words)}</div></a>`).join('');
-        if(r.hadith.length > shownH) out += `<div style="text-align:center;margin:10px 0"><button class="btn ghost" id="moreH">عرض المزيد (${r.hadith.length - shownH} متبقية)</button></div>`;
-      } else out += '<div class="empty">لا نتائج في الأحاديث</div>';
+      if(r.hadithPending){
+        out += `<div class="section-title"><h2>الأحاديث</h2><span class="muted">جاري البحث…</span></div><div class="loader"><span class="spin"></span>بنبحث في الأحاديث… ${r.hadithProgress||''}</div>`;
+      } else {
+        out += `<div class="section-title"><h2>الأحاديث</h2><span class="muted">${r.hadithTotal} نتيجة</span></div>`;
+        if(r.hadith.length){
+          out += r.hadith.slice(0, shownH).map(h=>`<a class="result" href="#/hadith/${esc(h.provider_id)}"><div class="src">${esc(h.grade||'')}${h.attribution?' · '+esc(h.attribution):''}</div><div class="tx hadith-tx">${hl(h.text, r.words)}</div></a>`).join('');
+          if(r.hadith.length > shownH) out += `<div style="text-align:center;margin:10px 0"><button class="btn ghost" id="moreH">عرض المزيد (${r.hadith.length - shownH} متبقية)</button></div>`;
+        } else out += '<div class="empty">لا نتائج في الأحاديث</div>';
+      }
     }
     if(r.note) out += `<p class="note" style="margin-top:12px">${esc(r.note)}</p>`;
     $('#sres').innerHTML = out;
+    document.querySelectorAll('[data-scope]').forEach(x=>x.classList.toggle('on', x.dataset.scope===scope));
     const mq = $('#moreQ'); if(mq) mq.onclick = ()=>{ shownQ += 15; paint(); };
     const mh = $('#moreH'); if(mh) mh.onclick = ()=>{ shownH += 12; paint(); };
   };
 
   const run = async ()=>{
     const my = ++token;
-    const term = $('#sq').value.trim();
+    const term = ($('#q') ? $('#q').value : q).trim();
     if(history.replaceState) history.replaceState(null,'', term ? '#/search?q='+encodeURIComponent(term) : '#/search');
+    sessionStorage.setItem('searchState', JSON.stringify({q:term, scope, scroll:0}));
     if(term.length<2){ $('#sres').innerHTML='<div class="empty">اكتب حرفين على الأقل</div>'; result=null; return; }
     $('#sres').innerHTML = '<div class="loader"><span class="spin"></span>جاري البحث…</div>';
     const cfg = await ensureConfig();
@@ -322,9 +349,8 @@ async function viewSearch(q){
     const rec = detectReciter(nq) || recs.reciters.find(r=>r.id===recs.default);
     const phrase = cleanQuery(nq);
     const words = phrase.split(' ').filter(w=>w.length>1);
-    const res = { quran:[], hadith:[], surahs:[], words, quranTotal:0, hadithTotal:0, player:null, note:'' };
+    const res = { quran:[], hadith:[], surahs:[], words, quranTotal:0, hadithTotal:0, player:null, note:'', hadithPending:false, hadithProgress:'' };
 
-    // play intent
     if((p.intent==='play' || rec) && p.surah_id){
       const s = (await ensureSurahs()).find(x=>x.id===p.surah_id);
       if(s){ res.player = playerCard(s, rec); res.surahs.push(s); }
@@ -332,6 +358,8 @@ async function viewSearch(q){
       const s = (await ensureSurahs()).find(x=>x.id===p.surah_id);
       if(s) res.surahs.push(s);
     }
+    const playOnly = (p.intent==='play' && !!res.player);
+    res.playOnly = playOnly;
 
     const seen = new Set();
     const surahNames = new Map((await ensureSurahs()).map(x=>[x.id, x.name_ar]));
@@ -343,17 +371,14 @@ async function viewSearch(q){
     if(p.ayah_ref) await addAyah(p.ayah_ref);
     for(const t of p.topics) for(const ref of (cfg.topics[t]||[])) await addAyah(ref);
 
-    const playOnly = (p.intent==='play' && !!res.player);
-    res.playOnly = playOnly;
-    // quran text search over strict shards
-    if(!playOnly && scope!=='hadith' && words.length){
+    const esc_re = (x)=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const re = words.length ? new RegExp('(^|\\s)' + esc_re(phrase).replace(/\s+/g,'\\s+')) : null;
+
+    if(!playOnly && scope!=='hadith' && words.length && re){
       const matches = [];
       await scanParts('quran', (entries)=>{
-        for(const e of entries){
-          if(!e.n) continue;
-          if(phrase.includes(' ') ? e.n.includes(phrase) : e.n.includes(phrase)) matches.push(e);
-        }
-      }, (done,total)=>{ if(my===token) $('#sres').innerHTML = `<div class="loader"><span class="spin"></span>بنبحث في القرآن… ${done}/${total}</div>`; });
+        for(const e of entries){ if(e.n && re.test(e.n)) matches.push(e); }
+      });
       if(my!==token) return;
       let final = matches;
       if(!final.length && words.length>1){
@@ -361,72 +386,75 @@ async function viewSearch(q){
         await scanParts('quran', (entries)=>{
           for(const e of entries){
             if(!e.n) continue;
-            if(words.every(w=>e.n.includes(w))) all.push(e);
+            if(words.every(w=>new RegExp('(^|\\s)'+esc_re(w)).test(e.n))) all.push(e);
           }
         });
         final = all;
-        if(final.length) res.note = 'مفيش مطابقة للجملة كاملة؛ النتائج دي فيها كل الكلمات.';
+        if(final.length) res.note = 'مفيش مطابقة للجملة كاملة؛ النتائج دي فيها كل الكلمات في نفس الآية.';
       }
-      if(!final.length){
-        const loose = norm(term);
-        const all = [];
-        await scanParts('quran', (entries)=>{
-          for(const e of entries){ if(e.n && norm(e.n).includes(loose)) all.push(e); }
-        });
-        if(all.length){ final = all; res.note = 'مفيش مطابقة حرفية؛ النتائج دي بتتجاهل فروق الهمزات.'; }
-      }
-      res.quranTotal = final.length;
+      res.quranTotal = Math.max(res.quranTotal, final.length);
       for(const e of final){ if(seen.has(e.ref)) continue; seen.add(e.ref); res.quran.push({surah_id:e.surah_id, ayah:e.ayah, surah_name_ar:surahNames.get(e.surah_id)||'', text:e.t||''}); }
     }
 
-    // hadith search
-    if(!playOnly && scope!=='quran' && words.length){
+    res.quranTotal = Math.max(res.quranTotal, res.quran.length);
+    if(scope!=='quran' && !playOnly) res.hadithPending = true;
+    result = res; shownQ = 15; shownH = 12; paint();
+
+    if(scope!=='quran' && !playOnly && words.length && re){
       const scored = [];
-      await scanParts('hadith', (entries)=>{
-        for(const e of entries){
-          if(!e.n) continue;
-          let hits=0; for(const w of words) if(e.n.includes(w)) hits++;
-          if(hits) scored.push({hits, len:e.n.length, e});
-        }
-      }, (done,total)=>{ if(my===token) $('#sres').innerHTML = `<div class="loader"><span class="spin"></span>بنبحث في الأحاديث… ${done}/${total}</div>`; });
+      let done = false;
+      const timeout = new Promise(r=>setTimeout(()=>r('timeout'), 25000));
+      const work = (async ()=>{
+        await scanParts('hadith', (entries)=>{
+          for(const e of entries){
+            if(!e.n) continue;
+            let hits=0; for(const w of words) if(new RegExp('(^|\\s)'+esc_re(w)).test(e.n)) hits++;
+            if(hits) scored.push({hits, len:e.n.length, e});
+          }
+        }, (d,t)=>{ if(my===token){ res.hadithProgress = d+'/'+t; paint(); } });
+        done = true;
+      })();
+      await Promise.race([work, timeout]);
       if(my!==token) return;
+      if(!done) res.note = 'بحث الأحاديث خد وقت أطول من المتوقع — النتائج اللي ظاهرة ناقصة، جرّب تحديث المحتوى أو أعد المحاولة.';
       let primary = scored.filter(x=>x.hits===words.length);
-      if(!primary.length){
-        const loose = norm(term);
-        primary = scored.filter(x=> norm(x.e.n).includes(loose.split(' ')[0]) );
-        if(primary.length) res.note = res.note || 'النتائج دي بتتجاهل فروق الهمزات.';
-      }
+      if(!primary.length) primary = scored;
       primary.sort((a,b)=> b.hits-a.hits || a.len-b.len);
       res.hadithTotal = primary.length;
-      const top = primary.slice(0,120);
+      const topRows = primary.slice(0,120);
       await ensureHadithMap();
-      const pages = [...new Set(top.map(t=>state.chunkMap[String(t.e.provider_id)]).filter(Boolean))];
+      const pages = [...new Set(topRows.map(t=>state.chunkMap[String(t.e.provider_id)]).filter(Boolean))];
       const byId = new Map();
       for(const pg of pages){
         const data = await getJSON('search/parts/' + pg);
         for(const h of data.hadiths) byId.set(String(h.provider_id), h);
       }
-      for(const t of top){
+      for(const t of topRows){
         const h = byId.get(String(t.e.provider_id));
         if(h && h.complete!==false) res.hadith.push(h);
       }
+      res.hadithPending = false;
+      if(my!==token) return;
+      res.hadithTotal = Math.max(res.hadithTotal, res.hadith.length);
+      paint();
     }
 
-    if(my!==token) return;
-    result = res; shownQ = 15; shownH = 12;
     if(!res.quran.length && !res.hadith.length && !res.surahs.length && !res.player){
       $('#sres').innerHTML = `<div class="empty">مفيش نتائج لـ«${esc(term)}».<br>جرّب كلمة واحدة أو اسم سورة.</div>`;
-      return;
     }
-    paint();
+    if(sameQuery && saved.scroll) setTimeout(()=>window.scrollTo({top:saved.scroll}), 120);
   };
 
   document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{
-    scope = b.dataset.scope;
-    document.querySelectorAll('[data-scope]').forEach(x=>x.classList.toggle('on', x===b));
-    run();
+    scope = b.dataset.scope; run();
   });
-  $('#sq').oninput = ()=>{ clearTimeout(window.__st); window.__st = setTimeout(run, 300); };
+  const box = $('#q');
+  if(box){
+    box.oninput = ()=>{ clearTimeout(window.__st); window.__st = setTimeout(run, 300); };
+  }
+  window.addEventListener('scroll', ()=>{
+    if(location.hash.startsWith('#/search')) sessionStorage.setItem('searchState', JSON.stringify({q:($('#q')||{}).value||'', scope, scroll:window.scrollY}));
+  }, {passive:true});
   run();
 }
 
