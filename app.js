@@ -353,10 +353,10 @@ async function viewSurah(n, anchor){
   if(anchor) jumpTo(anchor);
   if('IntersectionObserver' in window){
     const seen = new Map();
-    const io = new IntersectionObserver((entries)=>{
-      for(const en of entries) seen.set(+en.target.id.slice(1), en.intersectionRatio);
-      const visible = [...seen.entries()].filter(([,r])=>r>0).map(([a])=>a).sort((x,y)=>x-y);
-      if(visible.length) setLast(s.surah_id, visible[0], s.name_ar);
+    const io = new IntersectionObserver(()=>{
+      const nodes = [...document.querySelectorAll('.ayah')];
+      const vis = nodes.filter(n=>{ const r=n.getBoundingClientRect(); return r.bottom > 100 && r.top < window.innerHeight*0.7; });
+      if(vis.length){ const first = +vis[0].id.slice(1); setLast(s.surah_id, first, s.name_ar); }
     }, {threshold:[0, .25, .6]});
     observeAyahs();
     window.__ayahIO = io;
