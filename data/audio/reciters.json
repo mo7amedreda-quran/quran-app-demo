@@ -1,1 +1,2969 @@
-{"source":"mp3quran.net (cdn.mp3quran.net)","note":"قائمة القراء الكاملة من mp3quran.net/api/v3/reciters — كل قارئ عنده 114 سورة، واتحقق من ملف 112.mp3 (HTTP 200 + audio/mpeg) قبل الاعتماد","default":"112","count":174,"reciters":[{"id":"1","name":"إبراهيم الأخضر","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/","aliases":["إبراهيم","إبراهيم الأخضر","ابراهيم","ابراهيم الاخضر","الأخضر","الاخضر"]},{"id":"10","name":"أكرم العلاقمي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/akram-alaqmi/r1/","aliases":["أكرم","أكرم العلاقمي","اكرم","اكرم العلاقمي","العلاقمي"]},{"id":"102","name":"ماهر المعيقلي","rewaya":"حفص عن عاصم - المصحف المجود","server":"https://cdn.mp3quran.net/audio/maher-muaiqly/r3/","aliases":["المعيقلي","ماهر","ماهر المعيقلي"],"everyayah":"https://everyayah.com/data/MaherAlMuaiqly128kbps/"},{"id":"106","name":"محمد الطبلاوي","rewaya":"حفص عن عاصم - المصحف المجود","server":"https://cdn.mp3quran.net/audio/muhammad-tablawi/r2/","aliases":["الطبلاوي","محمد","محمد الطبلاوي"]},{"id":"107","name":"محمد اللحيدان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-luhaidan/r1/","aliases":["اللحيدان","محمد","محمد اللحيدان"]},{"id":"108","name":"محمد المحيسني","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-muhaisni/r1/","aliases":["المحيسني","محمد","محمد المحيسني"]},{"id":"109","name":"محمد أيوب","rewaya":"حفص عن عاصم - تلاوة مميزة","server":"https://cdn.mp3quran.net/audio/muhammad-ayyub/r2/","aliases":["أيوب","ايوب","محمد","محمد أيوب","محمد ايوب"],"everyayah":"https://everyayah.com/data/Muhammad_Ayyoub_128kbps/"},{"id":"110","name":"محمد صالح عالم شاه","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-shah/r1/","aliases":["شاه","عالم شاه","محمد","محمد صالح عالم شاه"]},{"id":"111","name":"محمد جبريل","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-jibreel/r1/","aliases":["جبريل","محمد","محمد جبريل"]},{"id":"112","name":"محمد صديق المنشاوي","rewaya":"حفص عن عاصم - تسجيل عام 1387 هـ - 1967م","server":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r4/","aliases":["المنشاوي","صديق المنشاوي","محمد","محمد صديق المنشاوي"],"everyayah":"https://everyayah.com/data/Minshawy_Murattal_128kbps/"},{"id":"115","name":"محمد عبدالكريم","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r1/","aliases":["عبدالكريم","محمد","محمد عبدالكريم"]},{"id":"116","name":"محمد عبدالحكيم سعيد العبدالله","rewaya":"الدوري عن الكسائي - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-abdullah/r2/","aliases":["العبدالله","سعيد العبدالله","محمد","محمد عبدالحكيم سعيد العبدالله"]},{"id":"118","name":"محمود خليل الحصري","rewaya":"حفص عن عاصم - المصحف المعلم","server":"https://cdn.mp3quran.net/audio/mahmoud-husary/r6/","aliases":["الحصري","خليل الحصري","محمود","محمود خليل الحصري"],"everyayah":"https://everyayah.com/data/Husary_128kbps/"},{"id":"12","name":"إدريس أبكر","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/idrees-abkar/r1/","aliases":["أبكر","إدريس","إدريس أبكر","ابكر","ادريس","ادريس ابكر"]},{"id":"121","name":"محمود علي البنا","rewaya":"حفص عن عاصم - المصحف المجود","server":"https://cdn.mp3quran.net/audio/mahmoud-banna/r2/","aliases":["البنا","علي البنا","محمود","محمود علي البنا"]},{"id":"123","name":"مشاري العفاسي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/","aliases":["العفاسي","مشاري","مشاري العفاسي"],"everyayah":"https://everyayah.com/data/Alafasy_128kbps/"},{"id":"125","name":"مصطفى إسماعيل","rewaya":"حفص عن عاصم - المصحف المجود","server":"https://cdn.mp3quran.net/audio/mustafa-ismail/r2/","aliases":["إسماعيل","اسماعيل","مصطفى","مصطفى إسماعيل","مصطفى اسماعيل"]},{"id":"126","name":"مصطفى اللاهوني","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/mustafa-lahouni/r1/","aliases":["اللاهوني","مصطفى","مصطفى اللاهوني"]},{"id":"127","name":"مصطفى رعد العزاوي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/mustafa-azzawi/r1/","aliases":["العزاوي","رعد العزاوي","مصطفى","مصطفى رعد العزاوي"]},{"id":"129","name":"مفتاح السلطني","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muftah-saltani/r3/","aliases":["السلطني","مفتاح","مفتاح السلطني"]},{"id":"13","name":"الزين محمد أحمد","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/zain-ahmad/r1/","aliases":["أحمد","احمد","الزين","الزين محمد أحمد","الزين محمد احمد","محمد أحمد","محمد احمد"]},{"id":"134","name":"محمد سايد","rewaya":"ورش عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-saayed/r1/","aliases":["سايد","محمد","محمد سايد"]},{"id":"136","name":"عبدالإله بن عون","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulelah-aoun/r1/","aliases":["بن عون","عبدالإله","عبدالإله بن عون","عبدالاله","عبدالاله بن عون","عون"]},{"id":"138","name":"نورين محمد صديق","rewaya":"الدوري عن أبي عمرو - مرتل","server":"https://cdn.mp3quran.net/audio/noreen-siddiq/r1/","aliases":["صديق","محمد صديق","نورين","نورين محمد صديق"]},{"id":"139","name":"ماجد الزامل","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/majed-zamil/r1/","aliases":["الزامل","ماجد","ماجد الزامل"]},{"id":"14","name":"القارئ ياسين","rewaya":"ورش عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/yassen-jazairi/r1/","aliases":["القارئ","القارئ ياسين","ياسين"]},{"id":"149","name":"ماهر شخاشيرو","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/maher-shakhashiro/r1/","aliases":["شخاشيرو","ماهر","ماهر شخاشيرو"]},{"id":"151","name":"محمود الشيمي","rewaya":"الدوري عن الكسائي - مرتل","server":"https://cdn.mp3quran.net/audio/mahmoud-sheimy/r1/","aliases":["الشيمي","محمود","محمود الشيمي"]},{"id":"152","name":"ياسر سلامة","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/yasser-salama/r1/","aliases":["سلامة","ياسر","ياسر سلامة"]},{"id":"159","name":"خالد المهنا","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/khalid-mohanna/r1/","aliases":["المهنا","خالد","خالد المهنا"]},{"id":"16","name":"العيون الكوشي","rewaya":"ورش عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/laayoun-kouchi/r1/","aliases":["العيون","العيون الكوشي","الكوشي"]},{"id":"160","name":"عادل الكلباني","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/adel-kalbani/r1/","aliases":["الكلباني","عادل","عادل الكلباني"]},{"id":"161","name":"موسى بلال","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/musa-bilal/r1/","aliases":["بلال","موسى","موسى بلال"]},{"id":"163","name":"حاتم فريد الواعر","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/hatem-waer/r1/","aliases":["الواعر","حاتم","حاتم فريد الواعر","فريد الواعر"]},{"id":"164","name":"إبراهيم الجرمي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ibrahim-jormy/r1/","aliases":["إبراهيم","إبراهيم الجرمي","ابراهيم","ابراهيم الجرمي","الجرمي"]},{"id":"165","name":"محمود الرفاعي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/mahmoud-rifai/r1/","aliases":["الرفاعي","محمود","محمود الرفاعي"]},{"id":"17","name":"توفيق الصايغ","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/","aliases":["الصايغ","توفيق","توفيق الصايغ"]},{"id":"178","name":"إبراهيم الدوسري","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ibrahim-dosari/r2/","aliases":["إبراهيم","إبراهيم الدوسري","ابراهيم","ابراهيم الدوسري","الدوسري"]},{"id":"18","name":"جمال شاكر عبدالله","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/jamal-abdullah/r1/","aliases":["جمال","جمال شاكر عبدالله","شاكر عبدالله","عبدالله"]},{"id":"181","name":"جمعان العصيمي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/","aliases":["العصيمي","جمعان","جمعان العصيمي"]},{"id":"193","name":"يوسف بن نوح أحمد","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/yousef-ahmad/r1/","aliases":["أحمد","احمد","نوح أحمد","نوح احمد","يوسف","يوسف بن نوح أحمد","يوسف بن نوح احمد"]},{"id":"197","name":"معيض الحارثي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/moeedh-harthi/r1/","aliases":["الحارثي","معيض","معيض الحارثي"]},{"id":"198","name":"محمد رشاد الشريف","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-shareef/r1/","aliases":["الشريف","رشاد الشريف","محمد","محمد رشاد الشريف"]},{"id":"20","name":"خالد الجليل","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/khalid-jalil/r1/","aliases":["الجليل","خالد","خالد الجليل"]},{"id":"201","name":"أحمد الطرابلسي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r2/","aliases":["أحمد","أحمد الطرابلسي","احمد","احمد الطرابلسي","الطرابلسي"]},{"id":"202","name":"عبدالله الكندري","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-kandari/r1/","aliases":["الكندري","عبدالله","عبدالله الكندري"]},{"id":"203","name":"أحمد عامر","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ahmad-amer/r1/","aliases":["أحمد","أحمد عامر","احمد","احمد عامر","عامر"]},{"id":"206","name":"محمد عثمان خان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-khan/r1/","aliases":["خان","عثمان خان","محمد","محمد عثمان خان"]},{"id":"208","name":"الدوكالي محمد العالم","rewaya":"قالون عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/dokali-alim/r1/","aliases":["الدوكالي","الدوكالي محمد العالم","العالم","محمد العالم"]},{"id":"21","name":"خالد القحطاني","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/khalid-qahtani/r1/","aliases":["القحطاني","خالد","خالد القحطاني"]},{"id":"211","name":"الفاتح محمد الزبير","rewaya":"الدوري عن أبي عمرو - مرتل","server":"https://cdn.mp3quran.net/audio/fateh-zubair/r1/","aliases":["الزبير","الفاتح","الفاتح محمد الزبير","محمد الزبير"]},{"id":"21136","name":"عبدالله القرافي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-qarafi/r1/","aliases":["القرافي","عبدالله","عبدالله القرافي"]},{"id":"21148","name":"عبدالبديع غيلان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulbadi-ghailan/r1/","aliases":["عبدالبديع","عبدالبديع غيلان","غيلان"]},{"id":"21181","name":"محمد برهجي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/","aliases":["برهجي","محمد","محمد برهجي"]},{"id":"21182","name":"يوسف العيدروس","rewaya":"حفص عن عاصم - تلاوة مميزة","server":"https://cdn.mp3quran.net/audio/yousef-aidarous/r1/","aliases":["العيدروس","يوسف","يوسف العيدروس"]},{"id":"21183","name":"حسن الدغريري","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/hassan-daghriri/r1/","aliases":["الدغريري","حسن","حسن الدغريري"]},{"id":"21184","name":"محمد الفقيه","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-faqih/r1/","aliases":["الفقيه","محمد","محمد الفقيه"]},{"id":"21186","name":"جنيد آدم عبدالله","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/junaid-abdullah/r1/","aliases":["آدم عبدالله","ادم عبدالله","جنيد","جنيد آدم عبدالله","جنيد ادم عبدالله","عبدالله"]},{"id":"21187","name":"خالد الزيادي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/khalid-ziyadi/r1/","aliases":["الزيادي","خالد","خالد الزيادي"]},{"id":"21191","name":"إبراهيم الشهري","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ibrahim-shahri/r1/","aliases":["إبراهيم","إبراهيم الشهري","ابراهيم","ابراهيم الشهري","الشهري"]},{"id":"21193","name":"عبدالرحمن بن عبدالرزاق البدر","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulrahman-badr/r1/","aliases":["البدر","عبدالرحمن","عبدالرحمن بن عبدالرزاق البدر","عبدالرزاق البدر"]},{"id":"21196","name":"عليجان قوري حمدان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/alijon-hamdan/r1/","aliases":["حمدان","عليجان","عليجان قوري حمدان","قوري حمدان"]},{"id":"21197","name":"محمد الزبيدي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-zubaidi/r1/","aliases":["الزبيدي","محمد","محمد الزبيدي"]},{"id":"21199","name":"عبد المجيب بنكيران","rewaya":"ورش عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/abdelmoujib-benkirane/r1/","aliases":["المجيب بنكيران","بنكيران","عبد","عبد المجيب بنكيران"]},{"id":"212","name":"طارق عبدالغني دعوب","rewaya":"قالون عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/tareq-daawob/r1/","aliases":["دعوب","طارق","طارق عبدالغني دعوب","عبدالغني دعوب"]},{"id":"21201","name":"عاصم اللحیدان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/asim-luhaidan/r1/","aliases":["اللحیدان","عاصم","عاصم اللحیدان"]},{"id":"21202","name":"محمود حرفوش","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/mahmoud-harfoush/r1/","aliases":["حرفوش","محمود","محمود حرفوش"]},{"id":"21203","name":"أيمن رشدي سويد","rewaya":"حفص عن عاصم - المصحف المعلم","server":"https://cdn.mp3quran.net/audio/ayman-rushdi-swaid/r1/","aliases":["أيمن","أيمن رشدي سويد","ايمن","ايمن رشدي سويد","رشدي سويد","سويد"]},{"id":"21204","name":"مصطفى غربي","rewaya":"ورش عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/mustapha-gharbi/r1/","aliases":["غربي","مصطفى","مصطفى غربي"]},{"id":"21207","name":"نور الدين المسلاتي","rewaya":"قالون عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/nour-al-din-al-maslati/r1/","aliases":["الدين المسلاتي","المسلاتي","نور","نور الدين المسلاتي"]},{"id":"217","name":"بندر بليله","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/bandar-baleela/r1/","aliases":["بليله","بندر","بندر بليله"]},{"id":"219","name":"وديع اليمني","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/wadee-yamani/r1/","aliases":["اليمني","وديع","وديع اليمني"]},{"id":"22","name":"خالد عبدالكافي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/khalid-abdulkafi/r1/","aliases":["خالد","خالد عبدالكافي","عبدالكافي"]},{"id":"221","name":"رعد محمد الكردي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/raad-kurdi/r1/","aliases":["الكردي","رعد","رعد محمد الكردي","محمد الكردي"]},{"id":"225","name":"عبدالرحمن العوسي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulrahman-oosi/r1/","aliases":["العوسي","عبدالرحمن","عبدالرحمن العوسي"]},{"id":"229","name":"محمد خليل القارئ","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-khalil/r1/","aliases":["القارئ","خليل القارئ","محمد","محمد خليل القارئ"]},{"id":"230","name":"رامي الدعيس","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/rami-duais/r1/","aliases":["الدعيس","رامي","رامي الدعيس"]},{"id":"236","name":"عبدالرحمن الماجد","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/","aliases":["الماجد","عبدالرحمن","عبدالرحمن الماجد"]},{"id":"237","name":"مروان العكري","rewaya":"قالون عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/marwan-akri/r1/","aliases":["العكري","مروان","مروان العكري"]},{"id":"24","name":"خليفة الطنيجي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/","aliases":["الطنيجي","خليفة","خليفة الطنيجي"]},{"id":"243","name":"عبدالله الموسى","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-mousa/r1/","aliases":["الموسى","عبدالله","عبدالله الموسى"]},{"id":"244","name":"عبدالله الخلف","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-khalaf/r1/","aliases":["الخلف","عبدالله","عبدالله الخلف"]},{"id":"245","name":"منصور السالمي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/mansour-salimi/r1/","aliases":["السالمي","منصور","منصور السالمي"]},{"id":"248","name":"ناصر العصفور","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/nasser-asfour/r1/","aliases":["العصفور","ناصر","ناصر العصفور"]},{"id":"25","name":"داود حمزة","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/dawood-hamza/r1/","aliases":["حمزة","داود","داود حمزة"]},{"id":"250","name":"محمد البخيت","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-bukhait/r1/","aliases":["البخيت","محمد","محمد البخيت"]},{"id":"251","name":"ناصر الماجد","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/nasser-majed/r1/","aliases":["الماجد","ناصر","ناصر الماجد"]},{"id":"252","name":"أحمد السويلم","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ahmad-suwailem/r1/","aliases":["أحمد","أحمد السويلم","احمد","احمد السويلم","السويلم"]},{"id":"254","name":"بدر التركي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/badr-turki/r1/","aliases":["التركي","بدر","بدر التركي"]},{"id":"256","name":"أحمد خليل شاهين","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ahmad-shaheen/r1/","aliases":["أحمد","أحمد خليل شاهين","احمد","احمد خليل شاهين","خليل شاهين","شاهين"]},{"id":"257","name":"سعد المقرن","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/saad-muqrin/r1/","aliases":["المقرن","سعد","سعد المقرن"]},{"id":"259","name":"أحمد النفيس","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ahmad-nufais/r1/","aliases":["أحمد","أحمد النفيس","احمد","احمد النفيس","النفيس"]},{"id":"260","name":"عمر الدريويز","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/omar-duraiwiz/r1/","aliases":["الدريويز","عمر","عمر الدريويز"]},{"id":"265","name":"أحمد ديبان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ahmad-deeban/r1/","aliases":["أحمد","أحمد ديبان","احمد","احمد ديبان","ديبان"]},{"id":"267","name":"عبدالله كامل","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-kamel/r1/","aliases":["عبدالله","عبدالله كامل","كامل"]},{"id":"268","name":"بيشه وا قادر الكردي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/","aliases":["الكردي","بيشه","بيشه وا قادر الكردي","قادر الكردي"]},{"id":"27","name":"رشيد بلعالية","rewaya":"ورش عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/rachid-belalia/r1/","aliases":["بلعالية","رشيد","رشيد بلعالية"]},{"id":"271","name":"نذير المالكي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/nadhir-maliki/r1/","aliases":["المالكي","نذير","نذير المالكي"]},{"id":"272","name":"عكاشة كميني","rewaya":"البزي عن ابن كثير - مرتل","server":"https://cdn.mp3quran.net/audio/okasha-kameny/r2/","aliases":["عكاشة","عكاشة كميني","كميني"]},{"id":"273","name":"هيثم الدخين","rewaya":"حفص عن عاصم - تلاوة مميزة","server":"https://cdn.mp3quran.net/audio/haitham-dukhain/r1/","aliases":["الدخين","هيثم","هيثم الدخين"]},{"id":"274","name":"محمد أبو سنينة","rewaya":"قالون عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-abusnaina/r1/","aliases":["أبو سنينة","ابو سنينة","سنينة","محمد","محمد أبو سنينة","محمد ابو سنينة"]},{"id":"275","name":"محمد الأمين قنيوة","rewaya":"قالون عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/muhammad-qeniwa/r1/","aliases":["الأمين قنيوة","الامين قنيوة","قنيوة","محمد","محمد الأمين قنيوة","محمد الامين قنيوة"]},{"id":"277","name":"محمود عبدالحكم","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/mahmoud-abdulhakam/r1/","aliases":["عبدالحكم","محمود","محمود عبدالحكم"]},{"id":"278","name":"أحمد عيسى المعصراوي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/","aliases":["أحمد","أحمد عيسى المعصراوي","احمد","احمد عيسى المعصراوي","المعصراوي","عيسى المعصراوي"]},{"id":"279","name":"إبراهيم كشيدان","rewaya":"قالون عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/ibrahim-kshidan/r1/","aliases":["إبراهيم","إبراهيم كشيدان","ابراهيم","ابراهيم كشيدان","كشيدان"]},{"id":"280","name":"هاشم أبو دلال","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/hashim-abudalal/r1/","aliases":["أبو دلال","ابو دلال","دلال","هاشم","هاشم أبو دلال","هاشم ابو دلال"]},{"id":"281","name":"فؤاد الخامري","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/fouad-khamiri/r1/","aliases":["الخامري","فؤاد","فؤاد الخامري"]},{"id":"282","name":"سيد أحمد هاشمي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/sayed-hashemi/r1/","aliases":["أحمد هاشمي","احمد هاشمي","سيد","سيد أحمد هاشمي","سيد احمد هاشمي","هاشمي"]},{"id":"283","name":"خالد كريم محمدي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/khalid-mohammadi/r1/","aliases":["خالد","خالد كريم محمدي","كريم محمدي","محمدي"]},{"id":"284","name":"مال الله عبدالرحمن الجابر","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/malallah-jaber/r1/","aliases":["الجابر","عبدالرحمن الجابر","مال","مال الله عبدالرحمن الجابر"]},{"id":"286","name":"حسن صالح","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/hassan-saleh/r1/","aliases":["حسن","حسن صالح","صالح"]},{"id":"287","name":"عبدالرحمن الشحات","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulrahman-shahat/r1/","aliases":["الشحات","عبدالرحمن","عبدالرحمن الشحات"]},{"id":"288","name":"عيسى عمر سناكو","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/issa-sanankoua/r1/","aliases":["سناكو","عمر سناكو","عيسى","عيسى عمر سناكو"]},{"id":"290","name":"صالح القريشي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/saleh-quraishi/r1/","aliases":["القريشي","صالح","صالح القريشي"]},{"id":"3","name":"إبراهيم العسيري","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/","aliases":["إبراهيم","إبراهيم العسيري","ابراهيم","ابراهيم العسيري","العسيري"]},{"id":"30","name":"سعد الغامدي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/saad-ghamdi/r1/","aliases":["الغامدي","سعد","سعد الغامدي"],"everyayah":"https://everyayah.com/data/Ghamadi_40kbps/"},{"id":"301","name":"فيصل الهاجري","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/faisal-hajri/r1/","aliases":["الهاجري","فيصل","فيصل الهاجري"]},{"id":"302","name":"أنس العمادي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/anas-emadi/r1/","aliases":["أنس","أنس العمادي","العمادي","انس","انس العمادي"]},{"id":"304","name":"عبدالكريم الحازمي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulkareem-hazmi/r1/","aliases":["الحازمي","عبدالكريم","عبدالكريم الحازمي"]},{"id":"31","name":"سعود الشريم","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/saud-shuraim/r1/","aliases":["الشريم","سعود","سعود الشريم"],"everyayah":"https://everyayah.com/data/Saood_ash-Shuraym_128kbps/"},{"id":"32","name":"سهل ياسين","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/sahl-yassin/r1/","aliases":["سهل","سهل ياسين","ياسين"]},{"id":"33","name":"زكي داغستاني","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/zaki-daghistani/r1/","aliases":["داغستاني","زكي","زكي داغستاني"]},{"id":"36","name":"سيد رمضان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/sayed-ramadan/r1/","aliases":["رمضان","سيد","سيد رمضان"]},{"id":"38","name":"شيرزاد عبدالرحمن طاهر","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/shirzad-taher/r1/","aliases":["شيرزاد","شيرزاد عبدالرحمن طاهر","طاهر","عبدالرحمن طاهر"]},{"id":"39","name":"صابر عبدالحكم","rewaya":"حفص عن عاصم - القصر - المصحف المعلم","server":"https://cdn.mp3quran.net/audio/saber-abdulhakam/r6/","aliases":["صابر","صابر عبدالحكم","عبدالحكم"]},{"id":"4","name":"شيخ أبو بكر الشاطري","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abubakr-shatri/r1/","aliases":["الشاطري","بكر الشاطري","شيخ","شيخ أبو بكر الشاطري","شيخ ابو بكر الشاطري"]},{"id":"40","name":"صالح الصاهود","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/saleh-sahood/r1/","aliases":["الصاهود","صالح","صالح الصاهود"]},{"id":"42","name":"صالح الهبدان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/saleh-habdan/r1/","aliases":["الهبدان","صالح","صالح الهبدان"]},{"id":"43","name":"صلاح البدير","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/salah-budair/r1/","aliases":["البدير","صلاح","صلاح البدير"]},{"id":"44","name":"صلاح الهاشم","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/salah-hashim/r1/","aliases":["الهاشم","صلاح","صلاح الهاشم"]},{"id":"46","name":"صلاح بو خاطر","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/salah-bukhatir/r1/","aliases":["بو خاطر","خاطر","صلاح","صلاح بو خاطر"]},{"id":"47","name":"مختار الحاج","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/mukhtar-haj/r1/","aliases":["الحاج","مختار","مختار الحاج"]},{"id":"48","name":"عادل ريان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/adel-rayyan/r1/","aliases":["ريان","عادل","عادل ريان"]},{"id":"49","name":"عبدالبارئ الثبيتي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/","aliases":["الثبيتي","عبدالبارئ","عبدالبارئ الثبيتي"]},{"id":"5","name":"أحمد بن علي العجمي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/","aliases":["أحمد","أحمد بن علي العجمي","احمد","احمد بن علي العجمي","العجمي","علي العجمي"],"everyayah":"https://everyayah.com/data/ahmed_ibn_ali_al_ajamy_128kbps/"},{"id":"50","name":"عبدالبارئ محمد","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulbari-muhammad/r1/","aliases":["عبدالبارئ","عبدالبارئ محمد","محمد"]},{"id":"51","name":"عبدالباسط عبدالصمد","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/","aliases":["عبدالباسط","عبدالباسط عبدالصمد","عبدالصمد"],"everyayah":"https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/"},{"id":"54","name":"عبدالرحمن السديس","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/","aliases":["السديس","عبدالرحمن","عبدالرحمن السديس"],"everyayah":"https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/"},{"id":"55","name":"عبدالعزيز الأحمد","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/","aliases":["الأحمد","الاحمد","عبدالعزيز","عبدالعزيز الأحمد","عبدالعزيز الاحمد"]},{"id":"56","name":"عبدالعزيز الزهراني","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulaziz-zahrani/r1/","aliases":["الزهراني","عبدالعزيز","عبدالعزيز الزهراني"]},{"id":"58","name":"عبدالله البعيجان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/","aliases":["البعيجان","عبدالله","عبدالله البعيجان"]},{"id":"59","name":"عبدالله المطرود","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-matrood/r1/","aliases":["المطرود","عبدالله","عبدالله المطرود"]},{"id":"6","name":"أحمد الحواشي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ahmad-hawashi/r1/","aliases":["أحمد","أحمد الحواشي","احمد","احمد الحواشي","الحواشي"]},{"id":"60","name":"عبدالله بصفر","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-basfar/r1/","aliases":["بصفر","عبدالله","عبدالله بصفر"]},{"id":"61","name":"عبدالله خياط","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-khayyat/r1/","aliases":["خياط","عبدالله","عبدالله خياط"]},{"id":"62","name":"عبدالله عواد الجهني","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-juhani/r1/","aliases":["الجهني","عبدالله","عبدالله عواد الجهني","عواد الجهني"]},{"id":"63","name":"عبدالله غيلان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-ghailan/r1/","aliases":["عبدالله","عبدالله غيلان","غيلان"]},{"id":"64","name":"عبدالرشيد صوفي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/","aliases":["صوفي","عبدالرشيد","عبدالرشيد صوفي"]},{"id":"66","name":"عبدالمحسن الحارثي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/","aliases":["الحارثي","عبدالمحسن","عبدالمحسن الحارثي"]},{"id":"67","name":"عبدالمحسن القاسم","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulmohsen-qasim/r1/","aliases":["القاسم","عبدالمحسن","عبدالمحسن القاسم"]},{"id":"69","name":"عبدالمحسن العبيكان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulmohsen-obaikan/r1/","aliases":["العبيكان","عبدالمحسن","عبدالمحسن العبيكان"]},{"id":"70","name":"عبدالهادي أحمد كناكري","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/","aliases":["أحمد كناكري","احمد كناكري","عبدالهادي","عبدالهادي أحمد كناكري","عبدالهادي احمد كناكري","كناكري"]},{"id":"71","name":"عبدالودود حنيف","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/","aliases":["حنيف","عبدالودود","عبدالودود حنيف"]},{"id":"72","name":"عبدالولي الأركاني","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/","aliases":["الأركاني","الاركاني","عبدالولي","عبدالولي الأركاني","عبدالولي الاركاني"]},{"id":"74","name":"علي بن عبدالرحمن الحذيفي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/","aliases":["الحذيفي","عبدالرحمن الحذيفي","علي","علي بن عبدالرحمن الحذيفي"]},{"id":"76","name":"علي جابر","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ali-jaber/r1/","aliases":["جابر","علي","علي جابر"]},{"id":"77","name":"علي حجاج السويسي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ali-souissi/r1/","aliases":["السويسي","حجاج السويسي","علي","علي حجاج السويسي"]},{"id":"78","name":"عماد زهير حافظ","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/imad-hafez/r1/","aliases":["حافظ","زهير حافظ","عماد","عماد زهير حافظ"]},{"id":"79","name":"عبدالعزيز التركي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdulaziz-turki/r1/","aliases":["التركي","عبدالعزيز","عبدالعزيز التركي"]},{"id":"8","name":"أحمد صابر","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ahmad-saber/r1/","aliases":["أحمد","أحمد صابر","احمد","احمد صابر","صابر"]},{"id":"80","name":"عمر القزابري","rewaya":"ورش عن نافع - مرتل","server":"https://cdn.mp3quran.net/audio/omar-kazabri/r1/","aliases":["القزابري","عمر","عمر القزابري"]},{"id":"81","name":"فارس عباد","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/fares-abbad/r1/","aliases":["عباد","فارس","فارس عباد"]},{"id":"86","name":"ناصر القطامي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/nasser-qatami/r1/","aliases":["القطامي","ناصر","ناصر القطامي"]},{"id":"87","name":"نبيل الرفاعي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/nabil-rifai/r1/","aliases":["الرفاعي","نبيل","نبيل الرفاعي"]},{"id":"88","name":"نعمة الحسان","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/neama-hassan/r1/","aliases":["الحسان","نعمة","نعمة الحسان"]},{"id":"89","name":"هاني الرفاعي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/hani-rifai/r1/","aliases":["الرفاعي","هاني","هاني الرفاعي"]},{"id":"9","name":"أحمد نعينع","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/ahmad-naina/r1/","aliases":["أحمد","أحمد نعينع","احمد","احمد نعينع","نعينع"]},{"id":"91","name":"وليد النائحي","rewaya":"قالون عن نافع من طريق أبي نشيط - مرتل","server":"https://cdn.mp3quran.net/audio/waleed-naehi/r1/","aliases":["النائحي","وليد","وليد النائحي"]},{"id":"92","name":"ياسر الدوسري","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/yasser-dosari/r1/","aliases":["الدوسري","ياسر","ياسر الدوسري"],"everyayah":"https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/"},{"id":"93","name":"ياسر القرشي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/yasser-qurashi/r1/","aliases":["القرشي","ياسر","ياسر القرشي"]},{"id":"95","name":"ياسر المزروعي","rewaya":"قراءة يعقوب الحضرمي بروايتي رويس وروح - مرتل","server":"https://cdn.mp3quran.net/audio/yasser-mazrouei/r1/","aliases":["المزروعي","ياسر","ياسر المزروعي"]},{"id":"96","name":"يحيى حوا","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/yahya-hawwa/r1/","aliases":["حوا","يحيى","يحيى حوا"]},{"id":"97","name":"يوسف الشويعي","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/yousef-shoaey/r1/","aliases":["الشويعي","يوسف","يوسف الشويعي"]},{"id":"98","name":"عبدالله عبدل","rewaya":"حفص عن عاصم - مرتل","server":"https://cdn.mp3quran.net/audio/abdullah-abdal/r1/","aliases":["عبدالله","عبدالله عبدل","عبدل"]}]}
+{
+"source": "mp3quran.net/api/v3/reciters",
+"note": "قائمة كل القراء من mp3quran؛ surah_list يعني السور المتاحة فقط والباقي مش متاح لهذا القارئ",
+"default": "112",
+"count": 246,
+"reciters": [
+{
+"id": "1",
+"name": "إبراهيم الأخضر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/",
+"aliases": [
+"إبراهيم",
+"إبراهيم الأخضر",
+"ابراهيم",
+"ابراهيم الاخضر",
+"الأخضر",
+"الاخضر"
+]
+},
+{
+"id": "10",
+"name": "أكرم العلاقمي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/akram-alaqmi/r1/",
+"aliases": [
+"أكرم",
+"أكرم العلاقمي",
+"اكرم",
+"اكرم العلاقمي",
+"العلاقمي"
+]
+},
+{
+"id": "100",
+"name": "ماجد العنزي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/majed-anazi/r1/",
+"surah_list": "1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"العنزي",
+"عنزي",
+"ماجد",
+"ماجد العنزي"
+]
+},
+{
+"id": "102",
+"name": "ماهر المعيقلي",
+"rewaya": "حفص عن عاصم - المصحف المجود",
+"server": "https://cdn.mp3quran.net/audio/maher-muaiqly/r3/",
+"aliases": [
+"المعيقلي",
+"ماهر",
+"ماهر المعيقلي"
+],
+"everyayah": "https://everyayah.com/data/MaherAlMuaiqly128kbps/"
+},
+{
+"id": "104",
+"name": "محمد الأيراوي",
+"rewaya": "ورش عن نافع من طريق الأزرق - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-iraoui/r1/",
+"surah_list": "1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"أيراوي",
+"الأيراوي",
+"محمد",
+"محمد الأيراوي"
+]
+},
+{
+"id": "105",
+"name": "محمد البراك",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-barrak/r1/",
+"surah_list": "1,12,14,36,37,44,45,50,51,52,53,54,55,56,57,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"البراك",
+"براك",
+"محمد",
+"محمد البراك"
+]
+},
+{
+"id": "106",
+"name": "محمد الطبلاوي",
+"rewaya": "حفص عن عاصم - المصحف المجود",
+"server": "https://cdn.mp3quran.net/audio/muhammad-tablawi/r2/",
+"aliases": [
+"الطبلاوي",
+"محمد",
+"محمد الطبلاوي"
+]
+},
+{
+"id": "107",
+"name": "محمد اللحيدان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-luhaidan/r1/",
+"aliases": [
+"اللحيدان",
+"محمد",
+"محمد اللحيدان"
+]
+},
+{
+"id": "108",
+"name": "محمد المحيسني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-muhaisni/r1/",
+"aliases": [
+"المحيسني",
+"محمد",
+"محمد المحيسني"
+]
+},
+{
+"id": "109",
+"name": "محمد أيوب",
+"rewaya": "حفص عن عاصم - تلاوة مميزة",
+"server": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r2/",
+"aliases": [
+"أيوب",
+"ايوب",
+"محمد",
+"محمد أيوب",
+"محمد ايوب"
+],
+"everyayah": "https://everyayah.com/data/Muhammad_Ayyoub_128kbps/"
+},
+{
+"id": "11",
+"name": "الحسيني العزازي",
+"rewaya": "حفص عن عاصم - المصحف المعلم",
+"server": "https://cdn.mp3quran.net/audio/husayni-azazi/r1/",
+"surah_list": "58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الحسيني",
+"الحسيني العزازي",
+"العزازي",
+"عزازي"
+]
+},
+{
+"id": "110",
+"name": "محمد صالح عالم شاه",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/",
+"aliases": [
+"شاه",
+"عالم شاه",
+"محمد",
+"محمد صالح عالم شاه"
+]
+},
+{
+"id": "111",
+"name": "محمد جبريل",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-jibreel/r1/",
+"aliases": [
+"جبريل",
+"محمد",
+"محمد جبريل"
+]
+},
+{
+"id": "112",
+"name": "محمد صديق المنشاوي",
+"rewaya": "حفص عن عاصم - تسجيل عام 1387 هـ - 1967م",
+"server": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r4/",
+"aliases": [
+"المنشاوي",
+"صديق المنشاوي",
+"محمد",
+"محمد صديق المنشاوي"
+],
+"everyayah": "https://everyayah.com/data/Minshawy_Murattal_128kbps/"
+},
+{
+"id": "115",
+"name": "محمد عبدالكريم",
+"rewaya": "ورش عن نافع من طريق أبي بكر الأصبهاني - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r2/",
+"aliases": [
+"عبدالكريم",
+"محمد",
+"محمد عبدالكريم"
+]
+},
+{
+"id": "116",
+"name": "محمد عبدالحكيم سعيد العبدالله",
+"rewaya": "الدوري عن الكسائي - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-abdullah/r2/",
+"aliases": [
+"العبدالله",
+"سعيد العبدالله",
+"محمد",
+"محمد عبدالحكيم سعيد العبدالله"
+]
+},
+{
+"id": "118",
+"name": "محمود خليل الحصري",
+"rewaya": "حفص عن عاصم - المصحف المعلم",
+"server": "https://cdn.mp3quran.net/audio/mahmoud-husary/r6/",
+"aliases": [
+"الحصري",
+"خليل الحصري",
+"محمود",
+"محمود خليل الحصري"
+],
+"everyayah": "https://everyayah.com/data/Husary_128kbps/"
+},
+{
+"id": "12",
+"name": "إدريس أبكر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/idrees-abkar/r1/",
+"aliases": [
+"أبكر",
+"إدريس",
+"إدريس أبكر",
+"ابكر",
+"ادريس",
+"ادريس ابكر"
+]
+},
+{
+"id": "121",
+"name": "محمود علي البنا",
+"rewaya": "حفص عن عاصم - المصحف المجود",
+"server": "https://cdn.mp3quran.net/audio/mahmoud-banna/r2/",
+"aliases": [
+"البنا",
+"علي البنا",
+"محمود",
+"محمود علي البنا"
+]
+},
+{
+"id": "123",
+"name": "مشاري العفاسي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/",
+"aliases": [
+"العفاسي",
+"مشاري",
+"مشاري العفاسي"
+],
+"everyayah": "https://everyayah.com/data/Alafasy_128kbps/"
+},
+{
+"id": "125",
+"name": "مصطفى إسماعيل",
+"rewaya": "حفص عن عاصم - المصحف المجود",
+"server": "https://cdn.mp3quran.net/audio/mustafa-ismail/r2/",
+"aliases": [
+"إسماعيل",
+"اسماعيل",
+"مصطفى",
+"مصطفى إسماعيل",
+"مصطفى اسماعيل"
+]
+},
+{
+"id": "126",
+"name": "مصطفى اللاهوني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/mustafa-lahouni/r1/",
+"aliases": [
+"اللاهوني",
+"مصطفى",
+"مصطفى اللاهوني"
+]
+},
+{
+"id": "127",
+"name": "مصطفى رعد العزاوي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/mustafa-azzawi/r1/",
+"aliases": [
+"العزاوي",
+"رعد العزاوي",
+"مصطفى",
+"مصطفى رعد العزاوي"
+]
+},
+{
+"id": "128",
+"name": "معمر الأندونيسي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muammar-za/r1/",
+"surah_list": "36,93,94,97,101,109,110,111",
+"aliases": [
+"أندونيسي",
+"الأندونيسي",
+"معمر",
+"معمر الأندونيسي"
+]
+},
+{
+"id": "129",
+"name": "مفتاح السلطني",
+"rewaya": "ابن ذكوان عن ابن عامر - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muftah-saltani/r5/",
+"aliases": [
+"السلطني",
+"مفتاح",
+"مفتاح السلطني"
+]
+},
+{
+"id": "13",
+"name": "الزين محمد أحمد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/zain-ahmad/r1/",
+"aliases": [
+"أحمد",
+"احمد",
+"الزين",
+"الزين محمد أحمد",
+"الزين محمد احمد",
+"محمد أحمد",
+"محمد احمد"
+]
+},
+{
+"id": "134",
+"name": "محمد سايد",
+"rewaya": "ورش عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-saayed/r1/",
+"aliases": [
+"سايد",
+"محمد",
+"محمد سايد"
+]
+},
+{
+"id": "135",
+"name": "عبدالرحمن السويّد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulrahman-suwayid/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"السويّد",
+"سويّد",
+"عبدالرحمن",
+"عبدالرحمن السويّد"
+]
+},
+{
+"id": "136",
+"name": "عبدالإله بن عون",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulelah-aoun/r1/",
+"aliases": [
+"بن عون",
+"عبدالإله",
+"عبدالإله بن عون",
+"عبدالاله",
+"عبدالاله بن عون",
+"عون"
+]
+},
+{
+"id": "137",
+"name": "أحمد طالب بن حميد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-humaid/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,10,11,12,13,15,18,19,20,21,22,25,26,27,28,29,30,31,32,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"أحمد",
+"أحمد طالب بن حميد",
+"حميد",
+"طالب بن حميد"
+]
+},
+{
+"id": "138",
+"name": "نورين محمد صديق",
+"rewaya": "الدوري عن أبي عمرو - مرتل",
+"server": "https://cdn.mp3quran.net/audio/noreen-siddiq/r1/",
+"aliases": [
+"صديق",
+"محمد صديق",
+"نورين",
+"نورين محمد صديق"
+]
+},
+{
+"id": "139",
+"name": "ماجد الزامل",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/majed-zamil/r1/",
+"aliases": [
+"الزامل",
+"ماجد",
+"ماجد الزامل"
+]
+},
+{
+"id": "14",
+"name": "القارئ ياسين",
+"rewaya": "ورش عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/yassen-jazairi/r1/",
+"aliases": [
+"القارئ",
+"القارئ ياسين",
+"ياسين"
+]
+},
+{
+"id": "149",
+"name": "ماهر شخاشيرو",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/maher-shakhashiro/r1/",
+"aliases": [
+"شخاشيرو",
+"ماهر",
+"ماهر شخاشيرو"
+]
+},
+{
+"id": "15",
+"name": "العشري عمران",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ashri-omran/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"العشري",
+"العشري عمران",
+"عمران"
+]
+},
+{
+"id": "150",
+"name": "محمد المنشد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-monshed/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,80,81,82,83,84,85,86,87,88,90,91,92,93,94,95,96,97,98,99,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"المنشد",
+"محمد",
+"محمد المنشد",
+"منشد"
+]
+},
+{
+"id": "151",
+"name": "محمود الشيمي",
+"rewaya": "الدوري عن الكسائي - مرتل",
+"server": "https://cdn.mp3quran.net/audio/mahmoud-sheimy/r1/",
+"aliases": [
+"الشيمي",
+"محمود",
+"محمود الشيمي"
+]
+},
+{
+"id": "152",
+"name": "ياسر سلامة",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/yasser-salama/r1/",
+"aliases": [
+"سلامة",
+"ياسر",
+"ياسر سلامة"
+]
+},
+{
+"id": "153",
+"name": "أخيل عبدالحي روا",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/akhil-rawa/r1/",
+"surah_list": "50,51,52,56",
+"aliases": [
+"أخيل",
+"أخيل عبدالحي روا",
+"روا",
+"عبدالحي روا"
+]
+},
+{
+"id": "154",
+"name": "أستاذ زامري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/zamri-abdullah/r1/",
+"surah_list": "32,44,55,56,61,67,76",
+"aliases": [
+"أستاذ",
+"أستاذ زامري",
+"زامري"
+]
+},
+{
+"id": "159",
+"name": "خالد المهنا",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/khalid-mohanna/r1/",
+"aliases": [
+"المهنا",
+"خالد",
+"خالد المهنا"
+]
+},
+{
+"id": "16",
+"name": "العيون الكوشي",
+"rewaya": "ورش عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/laayoun-kouchi/r1/",
+"aliases": [
+"العيون",
+"العيون الكوشي",
+"الكوشي"
+]
+},
+{
+"id": "160",
+"name": "عادل الكلباني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/adel-kalbani/r1/",
+"aliases": [
+"الكلباني",
+"عادل",
+"عادل الكلباني"
+]
+},
+{
+"id": "161",
+"name": "موسى بلال",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/musa-bilal/r1/",
+"aliases": [
+"بلال",
+"موسى",
+"موسى بلال"
+]
+},
+{
+"id": "162",
+"name": "حسين آل الشيخ",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/hussain-sheikh/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21,22,23,24,25,26,29,30,31,32,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"آل الشيخ",
+"الشيخ",
+"حسين",
+"حسين آل الشيخ",
+"شيخ"
+]
+},
+{
+"id": "163",
+"name": "حاتم فريد الواعر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/hatem-waer/r1/",
+"aliases": [
+"الواعر",
+"حاتم",
+"حاتم فريد الواعر",
+"فريد الواعر"
+]
+},
+{
+"id": "164",
+"name": "إبراهيم الجرمي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ibrahim-jormy/r1/",
+"aliases": [
+"إبراهيم",
+"إبراهيم الجرمي",
+"ابراهيم",
+"ابراهيم الجرمي",
+"الجرمي"
+]
+},
+{
+"id": "165",
+"name": "محمود الرفاعي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/mahmoud-rifai/r1/",
+"aliases": [
+"الرفاعي",
+"محمود",
+"محمود الرفاعي"
+]
+},
+{
+"id": "166",
+"name": "ناصر العبيد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/nasser-obaid/r1/",
+"surah_list": "3,7,10,13,14,15,19,21,25,26,27,32,35,36,37,38,39,40,41,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"العبيد",
+"عبيد",
+"ناصر",
+"ناصر العبيد"
+]
+},
+{
+"id": "167",
+"name": "واصل المذن",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/wasel-methen/r1/",
+"surah_list": "8,9,36,38,42,45,50,59,60",
+"aliases": [
+"المذن",
+"مذن",
+"واصل",
+"واصل المذن"
+]
+},
+{
+"id": "17",
+"name": "توفيق الصايغ",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/",
+"aliases": [
+"الصايغ",
+"توفيق",
+"توفيق الصايغ"
+]
+},
+{
+"id": "178",
+"name": "إبراهيم الدوسري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ibrahim-dosari/r2/",
+"aliases": [
+"إبراهيم",
+"إبراهيم الدوسري",
+"ابراهيم",
+"ابراهيم الدوسري",
+"الدوسري"
+]
+},
+{
+"id": "18",
+"name": "جمال شاكر عبدالله",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/jamal-abdullah/r1/",
+"aliases": [
+"جمال",
+"جمال شاكر عبدالله",
+"شاكر عبدالله",
+"عبدالله"
+]
+},
+{
+"id": "181",
+"name": "جمعان العصيمي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/",
+"aliases": [
+"العصيمي",
+"جمعان",
+"جمعان العصيمي"
+]
+},
+{
+"id": "183",
+"name": "رضية عبدالرحمن",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/rodziah-abdulrahman/r1/",
+"surah_list": "3,8,33,35",
+"aliases": [
+"رضية",
+"رضية عبدالرحمن",
+"عبدالرحمن"
+]
+},
+{
+"id": "184",
+"name": "رقية سولونق",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/rogayah-sulong/r1/",
+"surah_list": "36",
+"aliases": [
+"رقية",
+"رقية سولونق",
+"سولونق"
+]
+},
+{
+"id": "185",
+"name": "سابينة مامات",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/sapinah-mamat/r1/",
+"surah_list": "3,14,21,22",
+"aliases": [
+"سابينة",
+"سابينة مامات",
+"مامات"
+]
+},
+{
+"id": "187",
+"name": "سيدين عبدالرحمن",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/saidin-abdulrahman/r1/",
+"surah_list": "17,23,56,75",
+"aliases": [
+"سيدين",
+"سيدين عبدالرحمن",
+"عبدالرحمن"
+]
+},
+{
+"id": "188",
+"name": "عبدالغني عبدالله",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulghani-abdullah/r1/",
+"surah_list": "1,2,5,6,9,67,87,91,92,94,95,97,114",
+"aliases": [
+"عبدالغني",
+"عبدالغني عبدالله",
+"عبدالله"
+]
+},
+{
+"id": "189",
+"name": "عبدالله فهمي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-fahmi/r1/",
+"surah_list": "1,36,53,75",
+"aliases": [
+"عبدالله",
+"عبدالله فهمي",
+"فهمي"
+]
+},
+{
+"id": "19",
+"name": "حمد الدغريري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/hamad-daghriri/r1/",
+"surah_list": "1,2,12,13,19,21,23,27,29,31,36,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الدغريري",
+"حمد",
+"حمد الدغريري",
+"دغريري"
+]
+},
+{
+"id": "190",
+"name": "محمد الحافظ",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-hafiz/r1/",
+"surah_list": "1,19,31",
+"aliases": [
+"الحافظ",
+"حافظ",
+"محمد",
+"محمد الحافظ"
+]
+},
+{
+"id": "191",
+"name": "محمد حفص علي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-ali/r1/",
+"surah_list": "1,9,11,13,67",
+"aliases": [
+"حفص علي",
+"علي",
+"محمد",
+"محمد حفص علي"
+]
+},
+{
+"id": "192",
+"name": "محمد خير النور",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-anuar/r1/",
+"surah_list": "1,12,19,31",
+"aliases": [
+"النور",
+"خير النور",
+"محمد",
+"محمد خير النور",
+"نور"
+]
+},
+{
+"id": "193",
+"name": "يوسف بن نوح أحمد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/",
+"aliases": [
+"أحمد",
+"احمد",
+"نوح أحمد",
+"نوح احمد",
+"يوسف",
+"يوسف بن نوح أحمد",
+"يوسف بن نوح احمد"
+]
+},
+{
+"id": "194",
+"name": "جمال الدين الزيلعي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/jamaluddin-zailai/r1/",
+"surah_list": "1,19,32,54,67,70,73,91",
+"aliases": [
+"الدين الزيلعي",
+"الزيلعي",
+"جمال",
+"جمال الدين الزيلعي",
+"زيلعي"
+]
+},
+{
+"id": "197",
+"name": "معيض الحارثي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/moeedh-harthi/r1/",
+"aliases": [
+"الحارثي",
+"معيض",
+"معيض الحارثي"
+]
+},
+{
+"id": "198",
+"name": "محمد رشاد الشريف",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-shareef/r1/",
+"aliases": [
+"الشريف",
+"رشاد الشريف",
+"محمد",
+"محمد رشاد الشريف"
+]
+},
+{
+"id": "2",
+"name": "إبراهيم الجبرين",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ibrahim-jibreen/r1/",
+"surah_list": "1,2,3,4,6,7,8,10,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,30,31,32,33,34,35,36,37,38,39,40,41,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"إبراهيم",
+"إبراهيم الجبرين",
+"الجبرين",
+"جبرين"
+]
+},
+{
+"id": "20",
+"name": "خالد الجليل",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/khalid-jalil/r1/",
+"aliases": [
+"الجليل",
+"خالد",
+"خالد الجليل"
+]
+},
+{
+"id": "201",
+"name": "أحمد الطرابلسي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r2/",
+"aliases": [
+"أحمد",
+"أحمد الطرابلسي",
+"احمد",
+"احمد الطرابلسي",
+"الطرابلسي"
+]
+},
+{
+"id": "202",
+"name": "عبدالله الكندري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-kandari/r1/",
+"aliases": [
+"الكندري",
+"عبدالله",
+"عبدالله الكندري"
+]
+},
+{
+"id": "203",
+"name": "أحمد عامر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-amer/r1/",
+"aliases": [
+"أحمد",
+"أحمد عامر",
+"احمد",
+"احمد عامر",
+"عامر"
+]
+},
+{
+"id": "204",
+"name": "إبراهيم السعدان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ibrahim-saadan/r1/",
+"surah_list": "1,4,5,6,7,8,9,11,12,15,16,19,20,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"إبراهيم",
+"إبراهيم السعدان",
+"السعدان",
+"سعدان"
+]
+},
+{
+"id": "205",
+"name": "أحمد الحذيفي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-hudhaifi/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,34,35,36,38,39,41,42,43,44,45,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"أحمد",
+"أحمد الحذيفي",
+"الحذيفي",
+"حذيفي"
+]
+},
+{
+"id": "206",
+"name": "محمد عثمان خان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-khan/r1/",
+"aliases": [
+"خان",
+"عثمان خان",
+"محمد",
+"محمد عثمان خان"
+]
+},
+{
+"id": "207",
+"name": "يوسف الدغوش",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/youssef-edghouch/r1/",
+"surah_list": "1,3,55,67,71,73,75,78,82,85,87,88,90,91,92,100,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الدغوش",
+"دغوش",
+"يوسف",
+"يوسف الدغوش"
+]
+},
+{
+"id": "208",
+"name": "الدوكالي محمد العالم",
+"rewaya": "قالون عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/dokali-alim/r1/",
+"aliases": [
+"الدوكالي",
+"الدوكالي محمد العالم",
+"العالم",
+"محمد العالم"
+]
+},
+{
+"id": "209",
+"name": "وشيار حيدر اربيلي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/wishear-arbili/r1/",
+"surah_list": "55,56",
+"aliases": [
+"اربيلي",
+"حيدر اربيلي",
+"وشيار",
+"وشيار حيدر اربيلي"
+]
+},
+{
+"id": "21",
+"name": "خالد القحطاني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/khalid-qahtani/r1/",
+"aliases": [
+"القحطاني",
+"خالد",
+"خالد القحطاني"
+]
+},
+{
+"id": "211",
+"name": "الفاتح محمد الزبير",
+"rewaya": "الدوري عن أبي عمرو - مرتل",
+"server": "https://cdn.mp3quran.net/audio/fateh-zubair/r1/",
+"aliases": [
+"الزبير",
+"الفاتح",
+"الفاتح محمد الزبير",
+"محمد الزبير"
+]
+},
+{
+"id": "21136",
+"name": "عبدالله القرافي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-qarafi/r1/",
+"aliases": [
+"القرافي",
+"عبدالله",
+"عبدالله القرافي"
+]
+},
+{
+"id": "21148",
+"name": "عبدالبديع غيلان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulbadi-ghailan/r1/",
+"aliases": [
+"عبدالبديع",
+"عبدالبديع غيلان",
+"غيلان"
+]
+},
+{
+"id": "21181",
+"name": "محمد برهجي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/",
+"aliases": [
+"برهجي",
+"محمد",
+"محمد برهجي"
+]
+},
+{
+"id": "21182",
+"name": "يوسف العيدروس",
+"rewaya": "حفص عن عاصم - تلاوة مميزة",
+"server": "https://cdn.mp3quran.net/audio/yousef-aidarous/r1/",
+"aliases": [
+"العيدروس",
+"يوسف",
+"يوسف العيدروس"
+]
+},
+{
+"id": "21183",
+"name": "حسن الدغريري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/",
+"aliases": [
+"الدغريري",
+"حسن",
+"حسن الدغريري"
+]
+},
+{
+"id": "21184",
+"name": "محمد الفقيه",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-faqih/r1/",
+"aliases": [
+"الفقيه",
+"محمد",
+"محمد الفقيه"
+]
+},
+{
+"id": "21186",
+"name": "جنيد آدم عبدالله",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/junaid-abdullah/r1/",
+"aliases": [
+"آدم عبدالله",
+"ادم عبدالله",
+"جنيد",
+"جنيد آدم عبدالله",
+"جنيد ادم عبدالله",
+"عبدالله"
+]
+},
+{
+"id": "21187",
+"name": "خالد الزيادي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/khalid-ziyadi/r1/",
+"aliases": [
+"الزيادي",
+"خالد",
+"خالد الزيادي"
+]
+},
+{
+"id": "21188",
+"name": "الوليد الشمسان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/waleed-shamsan/r1/",
+"surah_list": "1,8,17,19,20,24,25,26,29,30,31,32,33,35,36,37,41,42,43,44,45,47,48,49,50,51,52,53,54,55,56,57,58,59,60,62,63,64,65,66,67,68,70,75,76,81,82,85,86,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الشمسان",
+"الوليد",
+"الوليد الشمسان",
+"شمسان"
+]
+},
+{
+"id": "21191",
+"name": "إبراهيم الشهري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ibrahim-shahri/r1/",
+"aliases": [
+"إبراهيم",
+"إبراهيم الشهري",
+"ابراهيم",
+"ابراهيم الشهري",
+"الشهري"
+]
+},
+{
+"id": "21193",
+"name": "عبدالرحمن بن عبدالرزاق البدر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulrahman-badr/r1/",
+"aliases": [
+"البدر",
+"عبدالرحمن",
+"عبدالرحمن بن عبدالرزاق البدر",
+"عبدالرزاق البدر"
+]
+},
+{
+"id": "21196",
+"name": "عليجان قوري حمدان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/alijon-hamdan/r1/",
+"aliases": [
+"حمدان",
+"عليجان",
+"عليجان قوري حمدان",
+"قوري حمدان"
+]
+},
+{
+"id": "21197",
+"name": "محمد الزبيدي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-zubaidi/r1/",
+"aliases": [
+"الزبيدي",
+"محمد",
+"محمد الزبيدي"
+]
+},
+{
+"id": "21199",
+"name": "عبد المجيب بنكيران",
+"rewaya": "ورش عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdelmoujib-benkirane/r1/",
+"aliases": [
+"المجيب بنكيران",
+"بنكيران",
+"عبد",
+"عبد المجيب بنكيران"
+]
+},
+{
+"id": "212",
+"name": "طارق عبدالغني دعوب",
+"rewaya": "قالون عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/tareq-daawob/r1/",
+"aliases": [
+"دعوب",
+"طارق",
+"طارق عبدالغني دعوب",
+"عبدالغني دعوب"
+]
+},
+{
+"id": "21200",
+"name": "محمد ديبيروف",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-dibirov/r1/",
+"surah_list": "2,12,13,17,18,19,20,24,26,27,31,32,36,37,41,44,53,55,56,67,70,72,76,79",
+"aliases": [
+"ديبيروف",
+"محمد",
+"محمد ديبيروف"
+]
+},
+{
+"id": "21201",
+"name": "عاصم اللحیدان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/asim-luhaidan/r1/",
+"aliases": [
+"اللحیدان",
+"عاصم",
+"عاصم اللحیدان"
+]
+},
+{
+"id": "21202",
+"name": "محمود حرفوش",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/mahmoud-harfoush/r1/",
+"aliases": [
+"حرفوش",
+"محمود",
+"محمود حرفوش"
+]
+},
+{
+"id": "21203",
+"name": "أيمن رشدي سويد",
+"rewaya": "حفص عن عاصم - المصحف المعلم",
+"server": "https://cdn.mp3quran.net/audio/ayman-rushdi-swaid/r1/",
+"aliases": [
+"أيمن",
+"أيمن رشدي سويد",
+"ايمن",
+"ايمن رشدي سويد",
+"رشدي سويد",
+"سويد"
+]
+},
+{
+"id": "21204",
+"name": "مصطفى غربي",
+"rewaya": "ورش عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/mustapha-gharbi/r1/",
+"aliases": [
+"غربي",
+"مصطفى",
+"مصطفى غربي"
+]
+},
+{
+"id": "21207",
+"name": "نور الدين المسلاتي",
+"rewaya": "قالون عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/nour-al-din-al-maslati/r1/",
+"aliases": [
+"الدين المسلاتي",
+"المسلاتي",
+"نور",
+"نور الدين المسلاتي"
+]
+},
+{
+"id": "21208",
+"name": "أنس المالك",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/anas-almalik/r1/",
+"surah_list": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"أنس",
+"أنس المالك",
+"المالك",
+"مالك"
+]
+},
+{
+"id": "216",
+"name": "عثمان الأنصاري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/othman-ansari/r1/",
+"surah_list": "1,2,3,4,5,6,7,40,41,42,43,44,46,47,48,49,50,51,52,53,54,55,56,58,59,60,61,62,63,64,65,66,67,68,69,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"أنصاري",
+"الأنصاري",
+"عثمان",
+"عثمان الأنصاري"
+]
+},
+{
+"id": "217",
+"name": "بندر بليله",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/",
+"aliases": [
+"بليله",
+"بندر",
+"بندر بليله"
+]
+},
+{
+"id": "218",
+"name": "خالد الشريمي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/khalid-shuraimi/r1/",
+"surah_list": "1,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الشريمي",
+"خالد",
+"خالد الشريمي",
+"شريمي"
+]
+},
+{
+"id": "219",
+"name": "وديع اليمني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/",
+"aliases": [
+"اليمني",
+"وديع",
+"وديع اليمني"
+]
+},
+{
+"id": "22",
+"name": "خالد عبدالكافي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/khalid-abdulkafi/r1/",
+"aliases": [
+"خالد",
+"خالد عبدالكافي",
+"عبدالكافي"
+]
+},
+{
+"id": "221",
+"name": "رعد محمد الكردي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/raad-kurdi/r1/",
+"aliases": [
+"الكردي",
+"رعد",
+"رعد محمد الكردي",
+"محمد الكردي"
+]
+},
+{
+"id": "225",
+"name": "عبدالرحمن العوسي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulrahman-oosi/r1/",
+"aliases": [
+"العوسي",
+"عبدالرحمن",
+"عبدالرحمن العوسي"
+]
+},
+{
+"id": "226",
+"name": "خالد الغامدي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/khalid-ghamdi/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,41,42,43,45,46,47,49,50,51,52,53,54,55,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,73,75,76,77,80,82,83,85,86,87,88,89,90,91,92,93,94,95,97,98,99,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الغامدي",
+"خالد",
+"خالد الغامدي",
+"غامدي"
+]
+},
+{
+"id": "227",
+"name": "رمضان شكور",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ramadan-shakoor/r1/",
+"surah_list": "1,2,3,9,10,12,13,14,23,24,26,29,35,36,39,40,42,43,47,48,49,50,51,57,58,59,60,63,68,69,70,71,72,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,111,112,113,114",
+"aliases": [
+"رمضان",
+"رمضان شكور",
+"شكور"
+]
+},
+{
+"id": "228",
+"name": "عبدالمجيد الأركاني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulmajeed-arkani/r1/",
+"surah_list": "1,12,14,15,18,19,21,22,40,50,56,76,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"أركاني",
+"الأركاني",
+"عبدالمجيد",
+"عبدالمجيد الأركاني"
+]
+},
+{
+"id": "229",
+"name": "محمد خليل القارئ",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/",
+"aliases": [
+"القارئ",
+"خليل القارئ",
+"محمد",
+"محمد خليل القارئ"
+]
+},
+{
+"id": "23",
+"name": "خالد الوهيبي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/khalid-wahaibi/r1/",
+"surah_list": "1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25,29,30,31,32",
+"aliases": [
+"الوهيبي",
+"خالد",
+"خالد الوهيبي",
+"وهيبي"
+]
+},
+{
+"id": "230",
+"name": "رامي الدعيس",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/rami-duais/r1/",
+"aliases": [
+"الدعيس",
+"رامي",
+"رامي الدعيس"
+]
+},
+{
+"id": "231",
+"name": "هزاع البلوشي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/hazza-balushi/r1/",
+"surah_list": "1,6,8,12,13,14,15,17,18,19,20,21,22,25,29,30,31,32,34,35,36,37,38,39,40,41,42,43,44,45,46,47,49,50,51,52,53,54,55,56,57,61,63,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"البلوشي",
+"بلوشي",
+"هزاع",
+"هزاع البلوشي"
+]
+},
+{
+"id": "236",
+"name": "عبدالرحمن الماجد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/",
+"aliases": [
+"الماجد",
+"عبدالرحمن",
+"عبدالرحمن الماجد"
+]
+},
+{
+"id": "237",
+"name": "مروان العكري",
+"rewaya": "قالون عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/marwan-akri/r1/",
+"aliases": [
+"العكري",
+"مروان",
+"مروان العكري"
+]
+},
+{
+"id": "24",
+"name": "خليفة الطنيجي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/",
+"aliases": [
+"الطنيجي",
+"خليفة",
+"خليفة الطنيجي"
+]
+},
+{
+"id": "240",
+"name": "سلمان العتيبي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/salman-otaibi/r1/",
+"surah_list": "1,2,3,10,11,14,19,23,25,32,36,38,39,40,46,48,50,52,55,56,58,59,61,62,63,64,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"العتيبي",
+"سلمان",
+"سلمان العتيبي",
+"عتيبي"
+]
+},
+{
+"id": "241",
+"name": "محمد رفعت",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-refaat/r1/",
+"surah_list": "1,10,11,12,17,18,19,20,48,54,55,56,69,72,73,75,76,77,78,79,81,82,83,85,86,87,88,89,96,98,100",
+"aliases": [
+"رفعت",
+"محمد",
+"محمد رفعت"
+]
+},
+{
+"id": "243",
+"name": "عبدالله الموسى",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/",
+"aliases": [
+"الموسى",
+"عبدالله",
+"عبدالله الموسى"
+]
+},
+{
+"id": "244",
+"name": "عبدالله الخلف",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-khalaf/r1/",
+"aliases": [
+"الخلف",
+"عبدالله",
+"عبدالله الخلف"
+]
+},
+{
+"id": "245",
+"name": "منصور السالمي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/",
+"aliases": [
+"السالمي",
+"منصور",
+"منصور السالمي"
+]
+},
+{
+"id": "246",
+"name": "صلاح مصلي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/salah-musalli/r1/",
+"surah_list": "50,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"صلاح",
+"صلاح مصلي",
+"مصلي"
+]
+},
+{
+"id": "247",
+"name": "خالد الشارخ",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/khalid-sharekh/r1/",
+"surah_list": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الشارخ",
+"خالد",
+"خالد الشارخ",
+"شارخ"
+]
+},
+{
+"id": "248",
+"name": "ناصر العصفور",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/nasser-asfour/r1/",
+"aliases": [
+"العصفور",
+"ناصر",
+"ناصر العصفور"
+]
+},
+{
+"id": "25",
+"name": "داود حمزة",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/",
+"aliases": [
+"حمزة",
+"داود",
+"داود حمزة"
+]
+},
+{
+"id": "250",
+"name": "محمد البخيت",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-bukhait/r1/",
+"aliases": [
+"البخيت",
+"محمد",
+"محمد البخيت"
+]
+},
+{
+"id": "251",
+"name": "ناصر الماجد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/nasser-majed/r1/",
+"aliases": [
+"الماجد",
+"ناصر",
+"ناصر الماجد"
+]
+},
+{
+"id": "252",
+"name": "أحمد السويلم",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-suwailem/r1/",
+"aliases": [
+"أحمد",
+"أحمد السويلم",
+"احمد",
+"احمد السويلم",
+"السويلم"
+]
+},
+{
+"id": "253",
+"name": "إسلام صبحي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/islam-sobhi/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,41,42,43,44,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"إسلام",
+"إسلام صبحي",
+"صبحي"
+]
+},
+{
+"id": "254",
+"name": "بدر التركي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/badr-turki/r1/",
+"aliases": [
+"التركي",
+"بدر",
+"بدر التركي"
+]
+},
+{
+"id": "255",
+"name": "هيثم الجدعاني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/haitham-jadani/r1/",
+"surah_list": "1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,61,62,63,64,67,68,69,70,72,75,76,77,78,79,80,81,82,83,84,85,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الجدعاني",
+"جدعاني",
+"هيثم",
+"هيثم الجدعاني"
+]
+},
+{
+"id": "256",
+"name": "أحمد خليل شاهين",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-shaheen/r1/",
+"aliases": [
+"أحمد",
+"أحمد خليل شاهين",
+"احمد",
+"احمد خليل شاهين",
+"خليل شاهين",
+"شاهين"
+]
+},
+{
+"id": "257",
+"name": "سعد المقرن",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/saad-muqrin/r1/",
+"aliases": [
+"المقرن",
+"سعد",
+"سعد المقرن"
+]
+},
+{
+"id": "259",
+"name": "أحمد النفيس",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/",
+"aliases": [
+"أحمد",
+"أحمد النفيس",
+"احمد",
+"احمد النفيس",
+"النفيس"
+]
+},
+{
+"id": "26",
+"name": "رشيد إفراد",
+"rewaya": "ورش عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/rachid-ifrad/r1/",
+"surah_list": "1,12,13,14,18,20,22,23,25,26,27,28,29,30,31,33,35,36,37,38,39,40,41,42,43,46,47,48,49,67,68,69,70,71,74,75,79,82,86,87,88,89,93,94,104,109,112",
+"aliases": [
+"إفراد",
+"رشيد",
+"رشيد إفراد"
+]
+},
+{
+"id": "260",
+"name": "عمر الدريويز",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/omar-duraiwiz/r1/",
+"aliases": [
+"الدريويز",
+"عمر",
+"عمر الدريويز"
+]
+},
+{
+"id": "263",
+"name": "عبدالعزيز العسيري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulaziz-asiri/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,30,31,32,35,36,37,39,40,41,45,49,50,51,52,53,54,55,56,57,63,66,67,69,70,71,72,73,75,76,77,78,80,81,83,86,87,88,89,93,99,101,107,110,112",
+"aliases": [
+"العسيري",
+"عبدالعزيز",
+"عبدالعزيز العسيري",
+"عسيري"
+]
+},
+{
+"id": "264",
+"name": "يونس اسويلص",
+"rewaya": "ورش عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/younes-souilass/r1/",
+"surah_list": "1,2,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,45,46,47,48,50,51,52,53,54,56,57,67,71,73,76,77,78,79,80,81,82,86,89,90,91,93,95,97,112",
+"aliases": [
+"اسويلص",
+"يونس",
+"يونس اسويلص"
+]
+},
+{
+"id": "265",
+"name": "أحمد ديبان",
+"rewaya": "ورش عن نافع من طريق الأزرق - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-deeban/r7/",
+"aliases": [
+"أحمد",
+"أحمد ديبان",
+"احمد",
+"احمد ديبان",
+"ديبان"
+]
+},
+{
+"id": "267",
+"name": "عبدالله كامل",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-kamel/r1/",
+"aliases": [
+"عبدالله",
+"عبدالله كامل",
+"كامل"
+]
+},
+{
+"id": "268",
+"name": "بيشه وا قادر الكردي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/",
+"aliases": [
+"الكردي",
+"بيشه",
+"بيشه وا قادر الكردي",
+"قادر الكردي"
+]
+},
+{
+"id": "27",
+"name": "رشيد بلعالية",
+"rewaya": "ورش عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/rachid-belalia/r1/",
+"aliases": [
+"بلعالية",
+"رشيد",
+"رشيد بلعالية"
+]
+},
+{
+"id": "271",
+"name": "نذير المالكي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/nadhir-maliki/r1/",
+"aliases": [
+"المالكي",
+"نذير",
+"نذير المالكي"
+]
+},
+{
+"id": "272",
+"name": "عكاشة كميني",
+"rewaya": "البزي عن ابن كثير - مرتل",
+"server": "https://cdn.mp3quran.net/audio/okasha-kameny/r2/",
+"aliases": [
+"عكاشة",
+"عكاشة كميني",
+"كميني"
+]
+},
+{
+"id": "273",
+"name": "هيثم الدخين",
+"rewaya": "حفص عن عاصم - تلاوة مميزة",
+"server": "https://cdn.mp3quran.net/audio/haitham-dukhain/r1/",
+"aliases": [
+"الدخين",
+"هيثم",
+"هيثم الدخين"
+]
+},
+{
+"id": "274",
+"name": "محمد أبو سنينة",
+"rewaya": "قالون عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-abusnaina/r1/",
+"aliases": [
+"أبو سنينة",
+"ابو سنينة",
+"سنينة",
+"محمد",
+"محمد أبو سنينة",
+"محمد ابو سنينة"
+]
+},
+{
+"id": "275",
+"name": "محمد الأمين قنيوة",
+"rewaya": "قالون عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/muhammad-qeniwa/r1/",
+"aliases": [
+"الأمين قنيوة",
+"الامين قنيوة",
+"قنيوة",
+"محمد",
+"محمد الأمين قنيوة",
+"محمد الامين قنيوة"
+]
+},
+{
+"id": "277",
+"name": "محمود عبدالحكم",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/mahmoud-abdulhakam/r1/",
+"aliases": [
+"عبدالحكم",
+"محمود",
+"محمود عبدالحكم"
+]
+},
+{
+"id": "278",
+"name": "أحمد عيسى المعصراوي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/",
+"aliases": [
+"أحمد",
+"أحمد عيسى المعصراوي",
+"احمد",
+"احمد عيسى المعصراوي",
+"المعصراوي",
+"عيسى المعصراوي"
+]
+},
+{
+"id": "279",
+"name": "إبراهيم كشيدان",
+"rewaya": "قالون عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ibrahim-kshidan/r1/",
+"aliases": [
+"إبراهيم",
+"إبراهيم كشيدان",
+"ابراهيم",
+"ابراهيم كشيدان",
+"كشيدان"
+]
+},
+{
+"id": "28",
+"name": "زكريا حمامة",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/zakaria-hamama/r1/",
+"surah_list": "32,36,44,56,67,76,85",
+"aliases": [
+"حمامة",
+"زكريا",
+"زكريا حمامة"
+]
+},
+{
+"id": "280",
+"name": "هاشم أبو دلال",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/hashim-abudalal/r1/",
+"aliases": [
+"أبو دلال",
+"ابو دلال",
+"دلال",
+"هاشم",
+"هاشم أبو دلال",
+"هاشم ابو دلال"
+]
+},
+{
+"id": "281",
+"name": "فؤاد الخامري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/fouad-khamiri/r1/",
+"aliases": [
+"الخامري",
+"فؤاد",
+"فؤاد الخامري"
+]
+},
+{
+"id": "282",
+"name": "سيد أحمد هاشمي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/sayed-hashemi/r1/",
+"aliases": [
+"أحمد هاشمي",
+"احمد هاشمي",
+"سيد",
+"سيد أحمد هاشمي",
+"سيد احمد هاشمي",
+"هاشمي"
+]
+},
+{
+"id": "283",
+"name": "خالد كريم محمدي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/khalid-mohammadi/r1/",
+"aliases": [
+"خالد",
+"خالد كريم محمدي",
+"كريم محمدي",
+"محمدي"
+]
+},
+{
+"id": "284",
+"name": "مال الله عبدالرحمن الجابر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/malallah-jaber/r1/",
+"aliases": [
+"الجابر",
+"عبدالرحمن الجابر",
+"مال",
+"مال الله عبدالرحمن الجابر"
+]
+},
+{
+"id": "285",
+"name": "سلمان الصديق",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/salman-siddiq/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الصديق",
+"سلمان",
+"سلمان الصديق",
+"صديق"
+]
+},
+{
+"id": "286",
+"name": "حسن صالح",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/hassan-saleh/r1/",
+"aliases": [
+"حسن",
+"حسن صالح",
+"صالح"
+]
+},
+{
+"id": "287",
+"name": "عبدالرحمن الشحات",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulrahman-shahat/r1/",
+"aliases": [
+"الشحات",
+"عبدالرحمن",
+"عبدالرحمن الشحات"
+]
+},
+{
+"id": "288",
+"name": "عيسى عمر سناكو",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/",
+"aliases": [
+"سناكو",
+"عمر سناكو",
+"عيسى",
+"عيسى عمر سناكو"
+]
+},
+{
+"id": "289",
+"name": "هارون بقائي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/haroon-baqai/r1/",
+"surah_list": "1,56,62,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"بقائي",
+"هارون",
+"هارون بقائي"
+]
+},
+{
+"id": "29",
+"name": "عبدالله بخاري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-bukhari/r1/",
+"surah_list": "1,2,36,37,38,39,40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"بخاري",
+"عبدالله",
+"عبدالله بخاري"
+]
+},
+{
+"id": "290",
+"name": "صالح القريشي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/saleh-quraishi/r1/",
+"aliases": [
+"القريشي",
+"صالح",
+"صالح القريشي"
+]
+},
+{
+"id": "3",
+"name": "إبراهيم العسيري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/",
+"aliases": [
+"إبراهيم",
+"إبراهيم العسيري",
+"ابراهيم",
+"ابراهيم العسيري",
+"العسيري"
+]
+},
+{
+"id": "30",
+"name": "سعد الغامدي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/",
+"aliases": [
+"الغامدي",
+"سعد",
+"سعد الغامدي"
+],
+"everyayah": "https://everyayah.com/data/Ghamadi_40kbps/"
+},
+{
+"id": "300",
+"name": "صالح الشمراني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/saleh-shamrani/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الشمراني",
+"شمراني",
+"صالح",
+"صالح الشمراني"
+]
+},
+{
+"id": "301",
+"name": "فيصل الهاجري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/faisal-hajri/r1/",
+"aliases": [
+"الهاجري",
+"فيصل",
+"فيصل الهاجري"
+]
+},
+{
+"id": "302",
+"name": "أنس العمادي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/anas-emadi/r1/",
+"aliases": [
+"أنس",
+"أنس العمادي",
+"العمادي",
+"انس",
+"انس العمادي"
+]
+},
+{
+"id": "303",
+"name": "عبدالملك العسكر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulmalik-askar/r1/",
+"surah_list": "30,36,40,69,70,71,75",
+"aliases": [
+"العسكر",
+"عبدالملك",
+"عبدالملك العسكر",
+"عسكر"
+]
+},
+{
+"id": "304",
+"name": "عبدالكريم الحازمي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulkareem-hazmi/r1/",
+"aliases": [
+"الحازمي",
+"عبدالكريم",
+"عبدالكريم الحازمي"
+]
+},
+{
+"id": "305",
+"name": "هشام الهراز",
+"rewaya": "ورش عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/hicham-lharraz/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الهراز",
+"هراز",
+"هشام",
+"هشام الهراز"
+]
+},
+{
+"id": "306",
+"name": "عبدالله المشعل",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-mishal/r1/",
+"surah_list": "8,14,41,49,50,51,52,53,54,55,56",
+"aliases": [
+"المشعل",
+"عبدالله",
+"عبدالله المشعل",
+"مشعل"
+]
+},
+{
+"id": "307",
+"name": "عبدالعزيز سحيم",
+"rewaya": "ورش عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdelaziz-sheim/r1/",
+"surah_list": "1,18,19,31,49,50,51,55,56,66,67,72,75,87,89,112",
+"aliases": [
+"سحيم",
+"عبدالعزيز",
+"عبدالعزيز سحيم"
+]
+},
+{
+"id": "31",
+"name": "سعود الشريم",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/saud-shuraim/r1/",
+"aliases": [
+"الشريم",
+"سعود",
+"سعود الشريم"
+],
+"everyayah": "https://everyayah.com/data/Saood_ash-Shuraym_128kbps/"
+},
+{
+"id": "32",
+"name": "سهل ياسين",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/sahl-yassin/r1/",
+"aliases": [
+"سهل",
+"سهل ياسين",
+"ياسين"
+]
+},
+{
+"id": "33",
+"name": "زكي داغستاني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/",
+"aliases": [
+"داغستاني",
+"زكي",
+"زكي داغستاني"
+]
+},
+{
+"id": "34",
+"name": "سامي الحسن",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/sami-hassan/r1/",
+"surah_list": "1,19,20,24,26,27,32,34,50,55,81,82,86,87,88,91,92,93,94,95,97,102,104,105,109,110,111,112",
+"aliases": [
+"الحسن",
+"حسن",
+"سامي",
+"سامي الحسن"
+]
+},
+{
+"id": "35",
+"name": "سامي الدوسري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/sami-dosari/r1/",
+"surah_list": "2,8,9,12,13,14,29,30,31,32,33,34,35,39,40,41,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الدوسري",
+"دوسري",
+"سامي",
+"سامي الدوسري"
+]
+},
+{
+"id": "36",
+"name": "سيد رمضان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/sayed-ramadan/r1/",
+"aliases": [
+"رمضان",
+"سيد",
+"سيد رمضان"
+]
+},
+{
+"id": "37",
+"name": "شعبان الصياد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/",
+"surah_list": "2,3,4,5,6,7,9,10,11,12,13,16,17,19,20,21,22,24,26,27,28,29,32,33,35,38,40,41,42,43,45,46,47,52,53,54,59,60,67,68,69,77,78,79,80,81,82,87,88,89,90,91,92,94,95,96,97,98,99,100,101,102,103,104,105",
+"aliases": [
+"الصياد",
+"شعبان",
+"شعبان الصياد",
+"صياد"
+]
+},
+{
+"id": "38",
+"name": "شيرزاد عبدالرحمن طاهر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/",
+"aliases": [
+"شيرزاد",
+"شيرزاد عبدالرحمن طاهر",
+"طاهر",
+"عبدالرحمن طاهر"
+]
+},
+{
+"id": "39",
+"name": "صابر عبدالحكم",
+"rewaya": "قالون عن نافع - بقصر المنفصل مع صلة ميم الجمع - المصحف المجود",
+"server": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r10/",
+"aliases": [
+"صابر",
+"صابر عبدالحكم",
+"عبدالحكم"
+]
+},
+{
+"id": "4",
+"name": "شيخ أبو بكر الشاطري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abubakr-shatri/r1/",
+"aliases": [
+"الشاطري",
+"بكر الشاطري",
+"شيخ",
+"شيخ أبو بكر الشاطري",
+"شيخ ابو بكر الشاطري"
+]
+},
+{
+"id": "40",
+"name": "صالح الصاهود",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/saleh-sahood/r1/",
+"aliases": [
+"الصاهود",
+"صالح",
+"صالح الصاهود"
+]
+},
+{
+"id": "41",
+"name": "صالح آل طالب",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/saleh-talib/r1/",
+"surah_list": "1,25,34,38,39,44,45,46,47,55,56,57,58,59,60,61,70,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86",
+"aliases": [
+"آل طالب",
+"صالح",
+"صالح آل طالب",
+"طالب"
+]
+},
+{
+"id": "42",
+"name": "صالح الهبدان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/",
+"aliases": [
+"الهبدان",
+"صالح",
+"صالح الهبدان"
+]
+},
+{
+"id": "43",
+"name": "صلاح البدير",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/salah-budair/r1/",
+"aliases": [
+"البدير",
+"صلاح",
+"صلاح البدير"
+]
+},
+{
+"id": "44",
+"name": "صلاح الهاشم",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/salah-hashim/r1/",
+"aliases": [
+"الهاشم",
+"صلاح",
+"صلاح الهاشم"
+]
+},
+{
+"id": "46",
+"name": "صلاح بو خاطر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/",
+"aliases": [
+"بو خاطر",
+"خاطر",
+"صلاح",
+"صلاح بو خاطر"
+]
+},
+{
+"id": "47",
+"name": "مختار الحاج",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/mukhtar-haj/r1/",
+"aliases": [
+"الحاج",
+"مختار",
+"مختار الحاج"
+]
+},
+{
+"id": "48",
+"name": "عادل ريان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/adel-rayyan/r1/",
+"aliases": [
+"ريان",
+"عادل",
+"عادل ريان"
+]
+},
+{
+"id": "49",
+"name": "عبدالبارئ الثبيتي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/",
+"aliases": [
+"الثبيتي",
+"عبدالبارئ",
+"عبدالبارئ الثبيتي"
+]
+},
+{
+"id": "5",
+"name": "أحمد بن علي العجمي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/",
+"aliases": [
+"أحمد",
+"أحمد بن علي العجمي",
+"احمد",
+"احمد بن علي العجمي",
+"العجمي",
+"علي العجمي"
+],
+"everyayah": "https://everyayah.com/data/ahmed_ibn_ali_al_ajamy_128kbps/"
+},
+{
+"id": "50",
+"name": "عبدالبارئ محمد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulbari-muhammad/r1/",
+"aliases": [
+"عبدالبارئ",
+"عبدالبارئ محمد",
+"محمد"
+]
+},
+{
+"id": "51",
+"name": "عبدالباسط عبدالصمد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/",
+"aliases": [
+"عبدالباسط",
+"عبدالباسط عبدالصمد",
+"عبدالصمد"
+],
+"everyayah": "https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/"
+},
+{
+"id": "54",
+"name": "عبدالرحمن السديس",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/",
+"aliases": [
+"السديس",
+"عبدالرحمن",
+"عبدالرحمن السديس"
+],
+"everyayah": "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/"
+},
+{
+"id": "55",
+"name": "عبدالعزيز الأحمد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/",
+"aliases": [
+"الأحمد",
+"الاحمد",
+"عبدالعزيز",
+"عبدالعزيز الأحمد",
+"عبدالعزيز الاحمد"
+]
+},
+{
+"id": "56",
+"name": "عبدالعزيز الزهراني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulaziz-zahrani/r1/",
+"aliases": [
+"الزهراني",
+"عبدالعزيز",
+"عبدالعزيز الزهراني"
+]
+},
+{
+"id": "57",
+"name": "عبدالله البريمي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-buraimi/r1/",
+"surah_list": "1,19,23,24,25,31,32,36,49,50,55,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"البريمي",
+"بريمي",
+"عبدالله",
+"عبدالله البريمي"
+]
+},
+{
+"id": "58",
+"name": "عبدالله البعيجان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/",
+"aliases": [
+"البعيجان",
+"عبدالله",
+"عبدالله البعيجان"
+]
+},
+{
+"id": "59",
+"name": "عبدالله المطرود",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/",
+"aliases": [
+"المطرود",
+"عبدالله",
+"عبدالله المطرود"
+]
+},
+{
+"id": "6",
+"name": "أحمد الحواشي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-hawashi/r1/",
+"aliases": [
+"أحمد",
+"أحمد الحواشي",
+"احمد",
+"احمد الحواشي",
+"الحواشي"
+]
+},
+{
+"id": "60",
+"name": "عبدالله بصفر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-basfar/r1/",
+"aliases": [
+"بصفر",
+"عبدالله",
+"عبدالله بصفر"
+]
+},
+{
+"id": "61",
+"name": "عبدالله خياط",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-khayyat/r1/",
+"aliases": [
+"خياط",
+"عبدالله",
+"عبدالله خياط"
+]
+},
+{
+"id": "62",
+"name": "عبدالله عواد الجهني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-juhani/r1/",
+"aliases": [
+"الجهني",
+"عبدالله",
+"عبدالله عواد الجهني",
+"عواد الجهني"
+]
+},
+{
+"id": "63",
+"name": "عبدالله غيلان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-ghailan/r1/",
+"aliases": [
+"عبدالله",
+"عبدالله غيلان",
+"غيلان"
+]
+},
+{
+"id": "64",
+"name": "عبدالرشيد صوفي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/",
+"aliases": [
+"صوفي",
+"عبدالرشيد",
+"عبدالرشيد صوفي"
+]
+},
+{
+"id": "66",
+"name": "عبدالمحسن الحارثي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/",
+"aliases": [
+"الحارثي",
+"عبدالمحسن",
+"عبدالمحسن الحارثي"
+]
+},
+{
+"id": "67",
+"name": "عبدالمحسن القاسم",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulmohsen-qasim/r1/",
+"aliases": [
+"القاسم",
+"عبدالمحسن",
+"عبدالمحسن القاسم"
+]
+},
+{
+"id": "68",
+"name": "عبدالمحسن العسكر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulmohsen-askar/r1/",
+"surah_list": "1,2,7,55",
+"aliases": [
+"العسكر",
+"عبدالمحسن",
+"عبدالمحسن العسكر",
+"عسكر"
+]
+},
+{
+"id": "69",
+"name": "عبدالمحسن العبيكان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulmohsen-obaikan/r1/",
+"aliases": [
+"العبيكان",
+"عبدالمحسن",
+"عبدالمحسن العبيكان"
+]
+},
+{
+"id": "7",
+"name": "أحمد سعود",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-saud/r1/",
+"surah_list": "85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"أحمد",
+"أحمد سعود",
+"سعود"
+]
+},
+{
+"id": "70",
+"name": "عبدالهادي أحمد كناكري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/",
+"aliases": [
+"أحمد كناكري",
+"احمد كناكري",
+"عبدالهادي",
+"عبدالهادي أحمد كناكري",
+"عبدالهادي احمد كناكري",
+"كناكري"
+]
+},
+{
+"id": "71",
+"name": "عبدالودود حنيف",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/",
+"aliases": [
+"حنيف",
+"عبدالودود",
+"عبدالودود حنيف"
+]
+},
+{
+"id": "72",
+"name": "عبدالولي الأركاني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/",
+"aliases": [
+"الأركاني",
+"الاركاني",
+"عبدالولي",
+"عبدالولي الأركاني",
+"عبدالولي الاركاني"
+]
+},
+{
+"id": "73",
+"name": "علي أبو هاشم",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ali-abuhashim/r1/",
+"surah_list": "11,12,18,19,21,25,50,51,52,53,54,55,56,57",
+"aliases": [
+"أبو هاشم",
+"علي",
+"علي أبو هاشم",
+"هاشم"
+]
+},
+{
+"id": "74",
+"name": "علي بن عبدالرحمن الحذيفي",
+"rewaya": "شعبة  عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ali-hudhaifi/r3/",
+"aliases": [
+"الحذيفي",
+"عبدالرحمن الحذيفي",
+"علي",
+"علي بن عبدالرحمن الحذيفي"
+]
+},
+{
+"id": "76",
+"name": "علي جابر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ali-jaber/r1/",
+"aliases": [
+"جابر",
+"علي",
+"علي جابر"
+]
+},
+{
+"id": "77",
+"name": "علي حجاج السويسي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ali-souissi/r1/",
+"aliases": [
+"السويسي",
+"حجاج السويسي",
+"علي",
+"علي حجاج السويسي"
+]
+},
+{
+"id": "78",
+"name": "عماد زهير حافظ",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/imad-hafez/r1/",
+"aliases": [
+"حافظ",
+"زهير حافظ",
+"عماد",
+"عماد زهير حافظ"
+]
+},
+{
+"id": "79",
+"name": "عبدالعزيز التركي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdulaziz-turki/r1/",
+"aliases": [
+"التركي",
+"عبدالعزيز",
+"عبدالعزيز التركي"
+]
+},
+{
+"id": "8",
+"name": "أحمد صابر",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-saber/r1/",
+"aliases": [
+"أحمد",
+"أحمد صابر",
+"احمد",
+"احمد صابر",
+"صابر"
+]
+},
+{
+"id": "80",
+"name": "عمر القزابري",
+"rewaya": "ورش عن نافع - مرتل",
+"server": "https://cdn.mp3quran.net/audio/omar-kazabri/r1/",
+"aliases": [
+"القزابري",
+"عمر",
+"عمر القزابري"
+]
+},
+{
+"id": "81",
+"name": "فارس عباد",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/fares-abbad/r1/",
+"aliases": [
+"عباد",
+"فارس",
+"فارس عباد"
+]
+},
+{
+"id": "82",
+"name": "فهد العتيبي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/fahad-otaibi/r1/",
+"surah_list": "50,56,69,72,73,74,75,76",
+"aliases": [
+"العتيبي",
+"عتيبي",
+"فهد",
+"فهد العتيبي"
+]
+},
+{
+"id": "83",
+"name": "فهد الكندري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/fahad-kandari/r1/",
+"surah_list": "1,2,6,12,14,17,18,19,22,23,30,31,36,42,51,52,53,54,55,56,57,58,59,60,61,62,63,64,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الكندري",
+"فهد",
+"فهد الكندري",
+"كندري"
+]
+},
+{
+"id": "84",
+"name": "فواز الكعبي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/fawaz-kaabi/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,21,22,23,25,26,27,28,29,30,33,35,36,39,40,41,49,54,55,56,57,58,59,62,63,66,67,73,78,87,109,112",
+"aliases": [
+"الكعبي",
+"فواز",
+"فواز الكعبي",
+"كعبي"
+]
+},
+{
+"id": "85",
+"name": "لافي العوني",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/lafi-oni/r1/",
+"surah_list": "3,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,27,28,29,30,31,32,33,35,36,37,38,39,40,41,42,43,44,45,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"العوني",
+"عوني",
+"لافي",
+"لافي العوني"
+]
+},
+{
+"id": "86",
+"name": "ناصر القطامي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/nasser-qatami/r1/",
+"aliases": [
+"القطامي",
+"ناصر",
+"ناصر القطامي"
+]
+},
+{
+"id": "87",
+"name": "نبيل الرفاعي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/",
+"aliases": [
+"الرفاعي",
+"نبيل",
+"نبيل الرفاعي"
+]
+},
+{
+"id": "88",
+"name": "نعمة الحسان",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/neama-hassan/r1/",
+"aliases": [
+"الحسان",
+"نعمة",
+"نعمة الحسان"
+]
+},
+{
+"id": "89",
+"name": "هاني الرفاعي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/hani-rifai/r1/",
+"aliases": [
+"الرفاعي",
+"هاني",
+"هاني الرفاعي"
+]
+},
+{
+"id": "9",
+"name": "أحمد نعينع",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/ahmad-naina/r1/",
+"aliases": [
+"أحمد",
+"أحمد نعينع",
+"احمد",
+"احمد نعينع",
+"نعينع"
+]
+},
+{
+"id": "90",
+"name": "وليد الدليمي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/waleed-dulaimi/r1/",
+"surah_list": "1,8,11,12,17,19,31,37,39,41,45,48,49,50,51,52,53,54,63,70,75,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114",
+"aliases": [
+"الدليمي",
+"دليمي",
+"وليد",
+"وليد الدليمي"
+]
+},
+{
+"id": "91",
+"name": "وليد النائحي",
+"rewaya": "قالون عن نافع من طريق أبي نشيط - مرتل",
+"server": "https://cdn.mp3quran.net/audio/waleed-naehi/r1/",
+"aliases": [
+"النائحي",
+"وليد",
+"وليد النائحي"
+]
+},
+{
+"id": "92",
+"name": "ياسر الدوسري",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/",
+"aliases": [
+"الدوسري",
+"ياسر",
+"ياسر الدوسري"
+],
+"everyayah": "https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/"
+},
+{
+"id": "93",
+"name": "ياسر القرشي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/yasser-qurashi/r1/",
+"aliases": [
+"القرشي",
+"ياسر",
+"ياسر القرشي"
+]
+},
+{
+"id": "94",
+"name": "ياسر الفيلكاوي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/yasser-faylakawi/r1/",
+"surah_list": "1,2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,41,44,56,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,113,114",
+"aliases": [
+"الفيلكاوي",
+"فيلكاوي",
+"ياسر",
+"ياسر الفيلكاوي"
+]
+},
+{
+"id": "95",
+"name": "ياسر المزروعي ",
+"rewaya": "قراءة يعقوب الحضرمي بروايتي رويس وروح - مرتل",
+"server": "https://cdn.mp3quran.net/audio/yasser-mazrouei/r1/",
+"aliases": [
+"المزروعي",
+"ياسر",
+"ياسر المزروعي"
+]
+},
+{
+"id": "96",
+"name": "يحيى حوا",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/yahya-hawwa/r1/",
+"aliases": [
+"حوا",
+"يحيى",
+"يحيى حوا"
+]
+},
+{
+"id": "97",
+"name": "يوسف الشويعي",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/yousef-shoaey/r1/",
+"aliases": [
+"الشويعي",
+"يوسف",
+"يوسف الشويعي"
+]
+},
+{
+"id": "98",
+"name": "عبدالله عبدل",
+"rewaya": "حفص عن عاصم - مرتل",
+"server": "https://cdn.mp3quran.net/audio/abdullah-abdal/r1/",
+"aliases": [
+"عبدالله",
+"عبدالله عبدل",
+"عبدل"
+]
+}
+]
+}

@@ -67,6 +67,12 @@ function detectReciter(nq){
   }
   return best ? best.rec : null;
 }
+function recHasSurah(rec, sid){
+  if(!rec) return false;
+  if(!rec.surah_list) return true;
+  return rec.surah_list.split(',').indexOf(String(sid)) >= 0;
+}
+const UNAVAIL_NOTE = 'التلاوة دي مش متاحة للقارئ ده — اختار قارئ تاني من القائمة.';
 const audioUrl = (rec, surahId) => rec.server + String(surahId).padStart(3,'0') + '.mp3';
 function playerCard(surah, rec){
   return `<div class="card" style="margin-bottom:12px">
@@ -108,6 +114,7 @@ function ensureGlobalAudio(){
 window.startSurahAudio = async (surahId, nameAr, recId)=>{
   const recs = await ensureReciters();
   const rec = recs.reciters.find(r=>r.id===(recId||localStorage.getItem('reciter'))) || recs.reciters.find(r=>r.id===recs.default);
+  if(rec && !recHasSurah(rec, surahId)){ toast(UNAVAIL_NOTE); return; }
   if(rec) localStorage.setItem('reciter', rec.id);
   const ay = document.getElementById('ayahAudio'); if(ay) ay.pause();
   const a = ensureGlobalAudio();
@@ -372,12 +379,12 @@ async function viewSurah(n, anchor){
     <div class="card" style="margin-bottom:12px">
       <div class="cont" style="gap:8px">
         <select id="recSel" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px">
-          ${recs.reciters.map(r=>`<option value="${esc(r.id)}"${r.id===curRec.id?' selected':''}>${esc(r.name)}</option>`).join('')}
+          ${recs.reciters.map(r=>`<option value="${esc(r.id)}"${r.id===curRec.id?' selected':''}>${esc(r.name)}${recHasSurah(r,s.surah_id)?'':' — مش متاح لهذه السورة'}</option>`).join('')}
         </select>
-        <button class="btn" onclick="startSurahAudio(${s.surah_id}, '${esc(s.name_ar)}', '${esc(curRec.id)}')">▶ تشغيل</button>
-        <button class="btn ghost" id="dlBtn" onclick="downloadSurah(${s.surah_id}, '${esc(s.name_ar)}', '${esc(curRec.id)}')">تحميل</button>
+        <button class="btn" id="playBtn" ${recHasSurah(curRec,s.surah_id)?'':'disabled style="opacity:.5"'} onclick="startSurahAudio(${s.surah_id}, '${esc(s.name_ar)}', '${esc(curRec.id)}')">▶ تشغيل</button>
+        <button class="btn ghost" id="dlBtn" ${recHasSurah(curRec,s.surah_id)?'':'disabled style="opacity:.5"'} onclick="downloadSurah(${s.surah_id}, '${esc(s.name_ar)}', '${esc(curRec.id)}')">تحميل</button>
       </div>
-      <div class="note" style="margin-top:6px">التلاوة من mp3quran.net — الصوت بيكمل لو اتنقلت لصفحة تانية.</div>
+      <div class="note" id="recNote" style="margin-top:6px;${recHasSurah(curRec,s.surah_id)?'':'color:#b45309;font-weight:600'}">${recHasSurah(curRec,s.surah_id)?'التلاوة من mp3quran.net — الصوت بيكمل لو اتنقلت لصفحة تانية.':UNAVAIL_NOTE}</div>
     </div>
     <div class="card" style="margin-bottom:12px">
       <div class="cont" style="gap:8px">
@@ -457,8 +464,14 @@ async function viewSurah(n, anchor){
   };
   window.__curRec = curRec;
   $('#recSel').onchange = ()=>{
-    localStorage.setItem('reciter', $('#recSel').value);
-    startSurahAudio(s.surah_id, s.name_ar, $('#recSel').value);
+    const rid = $('#recSel').value;
+    localStorage.setItem('reciter', rid);
+    const r = (state.reciters?state.reciters.reciters:[]).find(x=>x.id===rid);
+    const ok = recHasSurah(r, s.surah_id);
+    ['playBtn','dlBtn'].forEach(id=>{ const b=document.getElementById(id); if(b){ b.disabled = !ok; b.style.opacity = ok?'':'0.5'; } });
+    const note = document.getElementById('recNote');
+    if(note){ note.textContent = ok ? 'التلاوة من mp3quran.net — الصوت بيكمل لو اتنقلت لصفحة تانية.' : UNAVAIL_NOTE; note.style.color = ok?'':'#b45309'; note.style.fontWeight = ok?'':'600'; }
+    if(ok) startSurahAudio(s.surah_id, s.name_ar, rid);
   };
   if(anchor) jumpTo(anchor);
   if('IntersectionObserver' in window){
@@ -1039,6 +1052,7 @@ if(micBtn) micBtn.onclick = ()=> window.startVoiceSearch();
 window.downloadSurah = async (sid, nameAr, recId)=>{
   const recs = await ensureReciters();
   const rec = recs.reciters.find(r=>r.id===(recId||localStorage.getItem('reciter'))) || recs.reciters.find(r=>r.id===recs.default);
+  if(rec && !recHasSurah(rec, sid)){ toast(UNAVAIL_NOTE); return; }
   const url = audioUrl(rec, sid);
   const btn = document.getElementById('dlBtn');
   const setLabel = (t)=>{ if(btn) btn.textContent = t; };
