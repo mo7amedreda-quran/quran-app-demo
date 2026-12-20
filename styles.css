@@ -101,3 +101,4 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 2px}
   .ayah-txt{font-size:24px}
   .list.surahs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 }
+.tr{font-family:"Segoe UI",system-ui,sans-serif;font-size:13.5px;line-height:1.7;color:var(--muted);direction:ltr;text-align:left;margin-top:8px;border-right:2px solid var(--line);padding-right:8px}

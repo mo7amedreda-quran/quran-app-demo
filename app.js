@@ -170,11 +170,20 @@ async function viewSurah(n, anchor){
   const curRec = recs.reciters.find(r=>r.id===localStorage.getItem('reciter')) || recs.reciters.find(r=>r.id===recs.default) || recs.reciters[0];
   const showBasmala = s.surah_id!==1 && s.surah_id!==9 && s.basmala_heading;
   let shown = anchor ? Math.max(20, Math.min(s.ayahs.length, anchor+10)) : 20;
+  let transOn = localStorage.getItem('transEn')==='1';
+  let transMap = null;
+  if(transOn){
+    try{
+      const tr = await getJSON('trans/en/' + String(s.surah_id).padStart(3,'0') + '.json');
+      transMap = new Map(tr.ayahs.map(x=>[x.ayah, x.text]));
+    }catch(e){ transMap = null; }
+  }
   main.innerHTML = `
     <div class="crumb"><button onclick="location.hash='#/quran'">‹ السور</button><span>سورة ${esc(s.name_ar)}</span></div>
     <div class="card" style="text-align:center;margin-bottom:12px">
       <div style="font-size:22px;font-weight:700">سورة ${esc(s.name_ar)}</div>
       <div class="muted">${s.ayah_count} آية · ${esc(s.text_source||'tanzil')}</div>
+      <div style="margin-top:10px"><button class="mini" id="transBtn">${transOn?'إخفاء الترجمة':'الترجمة English'}</button></div>
     </div>
     <div class="card" style="margin-bottom:12px">
       <div class="cont" style="gap:8px">
@@ -202,6 +211,7 @@ async function viewSurah(n, anchor){
   const ayahHTML = (a)=>`<div class="ayah" id="a${a.ayah}">
         <div class="ayah-top"><div class="ayah-no">${a.ayah}</div></div>
         <div class="ayah-txt">${esc(a.display_text||a.text)}</div>
+        ${transOn && transMap && transMap.get(a.ayah) ? `<div class="tr">${esc(transMap.get(a.ayah))}</div>` : ''}
         <div class="ayah-actions">
           <button class="mini" onclick="copyAyah(${s.surah_id},${a.ayah})">نسخ</button>
           <button class="mini" onclick="shareAyah(${s.surah_id},${a.ayah})">مشاركة</button>
@@ -213,6 +223,7 @@ async function viewSurah(n, anchor){
   };
   draw();
   $('#moreAyahs').onclick = ()=>{ shown = Math.min(s.ayahs.length, shown+30); draw(); };
+  $('#transBtn').onclick = ()=>{ localStorage.setItem('transEn', transOn?'0':'1'); render(); };
   $('#gotoBtn').onclick = ()=>{
     const v = +$('#gotoAyah').value;
     if(!v || v<1 || v>s.ayahs.length){ toast('رقم آية غير صحيح'); return; }
@@ -278,11 +289,12 @@ async function viewSearch(q){
         r.surahs.map(s=>`<a class="result" href="#/surah/${s.id}"><div class="src">سورة ${esc(s.name_ar)}</div><div class="tx">${s.ayah_count} آية</div></a>`).join('');
     }
     if(scope!=='hadith'){
-      out += `<div class="section-title"><h2>القرآن</h2><span class="muted">${r.quranTotal} نتيجة</span></div>`;
+      if(r.player && r.quranTotal===0) out += `<div class="section-title"><h2>تلاوة جاهزة</h2><span class="muted">دوس تشغيل</span></div>`;
+      else out += `<div class="section-title"><h2>القرآن</h2><span class="muted">${r.quranTotal} نتيجة</span></div>`;
       if(r.quran.length){
         out += r.quran.slice(0, shownQ).map(x=>`<a class="result" href="#/surah/${x.surah_id}?a=${x.ayah}"><div class="src">سورة ${esc(x.surah_name_ar)} — الآية ${x.ayah}</div><div class="tx">${hl(x.text, r.words)}</div></a>`).join('');
         if(r.quran.length > shownQ) out += `<div style="text-align:center;margin:10px 0"><button class="btn ghost" id="moreQ">عرض المزيد (${r.quran.length - shownQ} متبقية)</button></div>`;
-      } else out += '<div class="empty">لا نتائج في القرآن</div>';
+      } else if(!(r.player && r.quranTotal===0)) out += '<div class="empty">لا نتائج في القرآن</div>';
     }
     if(scope!=='quran'){
       out += `<div class="section-title"><h2>الأحاديث</h2><span class="muted">${r.hadithTotal} نتيجة</span></div>`;
