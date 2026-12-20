@@ -151,26 +151,105 @@ async function ensureSurahs(){ if(!state.surahs) state.surahs = await client.get
 async function ensureConfig(){ if(!state.config) state.config = await getJSON('search-config.json'); return state.config; }
 async function ensureHadithMap(){
   if(state.chunkMap && state.catMap) return;
-  const m = await getJSON('search/parts/hd-map.json');
-  state.chunkMap = m.chunks; state.catMap = m.cats; state.hadithPages = m.pages;
+  const m = await getJSON('app/hadith-map.json');
+  state.chunkMap = m.chunks; state.catMap = m.cats; state.hadithPages = m.parts || m.pages;
 }
 
 /* ---------- sharded index ---------- */
-const shardCache = new Map();
-function loadShard(file){
-  if(!shardCache.has(file)) shardCache.set(file, getJSON('search/parts/' + file));
-  return shardCache.get(file);
+const SHARD_COUNT = 128, ENTRY_SHARD = 100;
+function fnv1a(str){ let h=2166136261; for(const b of new TextEncoder().encode(str)){ h^=b; h=Math.imul(h,16777619)>>>0; } return h; }
+const shardOf = (tri)=> fnv1a(tri) % SHARD_COUNT;
+const trigramsOf = (w)=>{ const o=[]; for(let i=0;i+3<=w.length;i++) o.push(w.slice(i,i+3)); return o; };
+const esc_re = (x)=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+
+const shardCache = new Map(), entryCache = new Map();
+function loadShardFile(kind, i){
+  const rel = `search/${kind}/shard-${String(i).padStart(2,'0')}.json`;
+  if(!shardCache.has(rel)) shardCache.set(rel, getJSON(rel));
+  return shardCache.get(rel);
 }
-async function scanParts(group, onEntries, onProgress, stopWhen){
-  const meta = await getJSON('search/parts/parts.json');
-  const files = meta[group].parts;
-  const BATCH = 4;
-  for(let i=0;i<files.length;i+=BATCH){
-    const loaded = await Promise.all(files.slice(i,i+BATCH).map(loadShard));
-    for(const part of loaded) onEntries(part.entries);
-    if(onProgress) onProgress(Math.min(i+BATCH, files.length), files.length);
-    if(stopWhen && stopWhen()) return;
+function loadEntryFile(kind, i){
+  const rel = `search/${kind}/entries-${String(i).padStart(3,'0')}.json`;
+  if(!entryCache.has(rel)) entryCache.set(rel, getJSON(rel));
+  return entryCache.get(rel);
+}
+/* v6: trigram shards — بيحمّل بس الشاردز اللي فيها حروف الكلمة */
+async function candidates(kind, words, cap=400){
+  const tris = [...new Set(words.flatMap(trigramsOf))];
+  if(!tris.length) return [];
+  const ids = [...new Set(tris.map(shardOf))];
+  const shards = await Promise.all(ids.map(i=>loadShardFile(kind, i)));
+  const byTri = new Map();
+  for(const sh of shards){
+    for(const [tri, postings] of Object.entries(sh.terms||{})) if(tris.includes(tri)) byTri.set(tri, postings);
   }
+  const scored = new Map();
+  for(const word of words){
+    let cand = null;
+    for(const tri of trigramsOf(word)){
+      const postings = new Map(byTri.get(tri)||[]);
+      cand = cand === null ? postings : new Map([...cand].filter(([idx])=>postings.has(idx)));
+      if(!cand.size) break;
+    }
+    for(const [idx, len] of cand || []){
+      const cur = scored.get(idx) || { hits:0, len };
+      cur.hits += 1; scored.set(idx, cur);
+    }
+  }
+  const top = [...scored.entries()].sort((a,b)=> b[1].hits-a[1].hits || a[1].len-b[1].len).slice(0, cap);
+  const eids = [...new Set(top.map(([idx])=>Math.floor(idx/ENTRY_SHARD)))];
+  const parts = await Promise.all(eids.map(i=>loadEntryFile(kind, i)));
+  const entries = new Map();
+  for(const part of parts) part.entries.forEach((e,j)=> entries.set(part.start + j, e));
+  return top.map(([idx, sc])=>({ entry: entries.get(idx), hits: sc.hits })).filter(x=>x.entry);
+}
+
+function wordRe(w){ return new RegExp('(^|\\s)' + esc_re(w)); }
+async function quranMatches(phrase, words){
+  const cands = await candidates('quran', words, 400);
+  const bySurah = new Map();
+  for(const c of cands){
+    const sid = c.entry.surah_id;
+    if(!bySurah.has(sid)) bySurah.set(sid, []);
+    bySurah.get(sid).push(c.entry);
+  }
+  const re = phrase.includes(' ') ? new RegExp('(^|\\s)' + esc_re(phrase).replace(/\\s+/g,'\\s+')) : null;
+  const out = [];
+  for(const [sid, refs] of bySurah){
+    let surah;
+    try { surah = await client.getSurah(sid); } catch(e){ continue; }
+    for(const e of refs){
+      const a = surah.ayahs.find(x=>x.ayah===e.ayah);
+      if(!a) continue;
+      const t = a.display_text || a.text;
+      const n = strictNorm(t);
+      const okPhrase = re ? re.test(n) : false;
+      const okWords = words.every(w=>wordRe(w).test(n));
+      if(okPhrase || (words.length>1 && okWords)) out.push({ surah_id:sid, ayah:e.ayah, surah_name_ar:surah.name_ar, text:t, phrase:okPhrase });
+    }
+  }
+  out.sort((a,b)=> (b.phrase?1:0)-(a.phrase?1:0) || a.surah_id-b.surah_id || a.ayah-b.ayah);
+  return out;
+}
+async function hadithMatches(words){
+  const cands = await candidates('hadith', words, 300);
+  const byChunk = new Map();
+  for(const c of cands){
+    const ch = c.entry.chunk;
+    if(!byChunk.has(ch)) byChunk.set(ch, new Set());
+    byChunk.get(ch).add(String(c.entry.provider_id));
+  }
+  const out = [];
+  for(const [ch, pids] of byChunk){
+    let data;
+    try { data = await getJSON(ch); } catch(e){ continue; }
+    for(const h of data.hadiths){
+      if(!pids.has(String(h.provider_id))) continue;
+      const n = strictNorm((h.title||'') + ' ' + (h.text||''));
+      if(words.every(w=>wordRe(w).test(n))) out.push(h);
+    }
+  }
+  return out;
 }
 
 /* ---------- cards ---------- */
@@ -486,29 +565,11 @@ async function viewSearch(q){
     const emotional = emo.length > 0;
     for(const t of [...p.topics, ...emoTopics]) for(const ref of (cfg.topics[t]||[])) await addAyah(ref);
 
-    const esc_re = (x)=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-    const re = words.length ? new RegExp('(^|\\s)' + esc_re(phrase).replace(/\s+/g,'\\s+')) : null;
-
-    if(!playOnly && scope!=='hadith' && words.length && re){
-      const matches = [];
-      await scanParts('quran', (entries)=>{
-        for(const e of entries){ if(e.n && re.test(e.n)) matches.push(e); }
-      });
+    if(!playOnly && scope!=='hadith' && words.length){
+      const final = await quranMatches(phrase, words);
       if(my!==token) return;
-      let final = matches;
-      if(!final.length && words.length>1){
-        const all = [];
-        await scanParts('quran', (entries)=>{
-          for(const e of entries){
-            if(!e.n) continue;
-            if(words.every(w=>new RegExp('(^|\\s)'+esc_re(w)).test(e.n))) all.push(e);
-          }
-        });
-        final = all;
-        if(final.length) res.note = 'مفيش مطابقة للجملة كاملة؛ النتائج دي فيها كل الكلمات في نفس الآية.';
-      }
-      res.quranTotal = final.length;
-      for(const e of final){ if(seen.has(e.ref)) continue; seen.add(e.ref); res.quran.push({surah_id:e.surah_id, ayah:e.ayah, surah_name_ar:surahNames.get(e.surah_id)||'', text:e.t||''}); }
+      if(final.length && !final.some(x=>x.phrase) && words.length>1) res.note = 'مفيش مطابقة للجملة كاملة؛ النتائج دي فيها كل الكلمات في نفس الآية.';
+      for(const e of final){ const key = e.surah_id + ':' + e.ayah; if(seen.has(key)) continue; seen.add(key); res.quran.push(e); }
     }
 
     res.quranTotal = res.quran.length;
@@ -516,41 +577,18 @@ async function viewSearch(q){
     if(scope!=='quran' && !playOnly && !emotional) res.hadithPending = true;
     result = res; shownQ = 15; shownH = 12; paint();
 
-    if(scope!=='quran' && !playOnly && words.length && re && !emotional){
-      const scored = [];
+    if(scope!=='quran' && !playOnly && words.length && !emotional){
       let done = false;
       const timeout = new Promise(r=>setTimeout(()=>r('timeout'), 25000));
       const work = (async ()=>{
-        await scanParts('hadith', (entries)=>{
-          for(const e of entries){
-            if(!e.n) continue;
-            let hits=0; for(const w of words) if(new RegExp('(^|\\s)'+esc_re(w)).test(e.n)) hits++;
-            if(hits) scored.push({hits, len:e.n.length, e});
-          }
-        }, (d,t)=>{ if(my===token){ res.hadithProgress = d+'/'+t; paint(); } });
+        const found = await hadithMatches(words);
+        if(my===token) res.hadith = found.filter(h=>h.complete!==false);
         done = true;
       })();
       await Promise.race([work, timeout]);
       if(my!==token) return;
-      if(!done) res.note = 'بحث الأحاديث خد وقت أطول من المتوقع — النتائج اللي ظاهرة ناقصة، جرّب تحديث المحتوى أو أعد المحاولة.';
-      let primary = scored.filter(x=>x.hits===words.length);
-      if(!primary.length) primary = scored;
-      primary.sort((a,b)=> b.hits-a.hits || a.len-b.len);
-      res.hadithTotal = primary.length;
-      const topRows = primary.slice(0,120);
-      await ensureHadithMap();
-      const pages = [...new Set(topRows.map(t=>state.chunkMap[String(t.e.provider_id)]).filter(Boolean))];
-      const byId = new Map();
-      for(const pg of pages){
-        const data = await getJSON('search/parts/' + pg);
-        for(const h of data.hadiths) byId.set(String(h.provider_id), h);
-      }
-      for(const t of topRows){
-        const h = byId.get(String(t.e.provider_id));
-        if(h && h.complete!==false) res.hadith.push(h);
-      }
+      if(!done) res.note = 'بحث الأحاديث خد وقت أطول من المتوقع — جرّب تحديث المحتوى أو أعد المحاولة.';
       res.hadithPending = false;
-      if(my!==token) return;
       res.hadithTotal = res.hadith.length;
       paint();
     }
@@ -598,7 +636,7 @@ async function viewHadith(){
     await ensureHadithMap();
     const pages = state.hadithPages;
     while(pageIdx < pages.length){
-      const data = await getJSON('search/parts/' + pages[pageIdx]);
+      const data = await getJSON(pages[pageIdx]);
       pageIdx++;
       rows = rows.concat(data.hadiths.filter(h=>{
         if(h.complete===false) return false;
@@ -625,7 +663,7 @@ async function viewHadithDetail(id){
   await ensureHadithMap();
   const page = state.chunkMap[String(id)];
   if(!page){ main.innerHTML='<div class="empty">الحديث غير موجود</div>'; return; }
-  const data = await getJSON('search/parts/' + page);
+  const data = await getJSON(page);
   const h = data.hadiths.find(x=>String(x.provider_id)===String(id));
   if(!h){ main.innerHTML='<div class="empty">الحديث غير موجود</div>'; return; }
   window.__hadith = h;

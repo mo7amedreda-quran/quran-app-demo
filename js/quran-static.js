@@ -1,4 +1,4 @@
-/* Quran/Hadith static client v5 — no server, no API keys.
+/* Quran/Hadith data client v6 (app assets / static) — no server, no API keys.
  * Works in the browser (GitHub Pages, fetch of same-origin JSON) and in
  * the Android app (bundle the data/ folder as assets and pass loadJson,
  * or serve the same files inside a WebView/Capacitor and keep fetch).
@@ -187,6 +187,64 @@
     };
     const surahFile = (id) => `quran/surah-${String(id).padStart(3, "0")}.json`;
 
+    // v6 sharded search: FNV-1a32(trigram) % 128 picks the shard file,
+    // identical to tools/build_static.py. A search loads only the shards
+    // for its own trigrams (+ entry shards for the top hits), yet covers
+    // the whole index. No single big index file exists anymore.
+    const SHARD_COUNT = 128, ENTRY_SHARD = 100;
+    function shardOf(tri) {
+      let h = 2166136261;
+      for (const b of new TextEncoder().encode(tri)) {
+        h ^= b; h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h % SHARD_COUNT;
+    }
+    const trigramsOf = (word) => {
+      const out = [];
+      for (let i = 0; i + 3 <= word.length; i++) out.push(word.slice(i, i + 3));
+      return out;
+    };
+    async function searchIndex(kind, words, limit) {
+      const tris = [...new Set(words.flatMap(trigramsOf))];
+      const shardIds = [...new Set(tris.map(shardOf))];
+      const shardData = await Promise.all(shardIds.map((i) =>
+        load(`search/${kind}/shard-${String(i).padStart(2, "0")}.json`)));
+      const byTri = new Map();
+      shardData.forEach((shard) => {
+        for (const [tri, postings] of Object.entries(shard.terms))
+          if (tris.includes(tri)) byTri.set(tri, postings);
+      });
+      const scored = new Map(); // idx -> {hits, len}
+      for (const word of words) {
+        let cand = null;
+        for (const tri of trigramsOf(word)) {
+          const postings = new Map(byTri.get(tri) || []);
+          cand = cand === null ? postings
+            : new Map([...cand].filter(([idx]) => postings.has(idx)));
+          if (!cand.size) break;
+        }
+        for (const [idx, len] of cand || []) {
+          const cur = scored.get(idx) || { hits: 0, len };
+          cur.hits += 1; scored.set(idx, cur);
+        }
+      }
+      const top = [...scored.entries()]
+        .sort((a, b) => b[1].hits - a[1].hits || a[1].len - b[1].len)
+        .slice(0, limit);
+      const entryShardIds = [...new Set(top.map(([idx]) => Math.floor(idx / ENTRY_SHARD)))];
+      const entryData = await Promise.all(entryShardIds.map((i) =>
+        load(`search/${kind}/entries-${String(i).padStart(3, "0")}.json`)));
+      const entries = new Map();
+      entryData.forEach((part) => part.entries.forEach((e, j) =>
+        entries.set(part.start + j, e)));
+      return top.map(([idx]) => entries.get(idx)).filter(Boolean);
+    }
+    async function indexEntry(kind, idx) {
+      const part = await load(
+        `search/${kind}/entries-${String(Math.floor(idx / ENTRY_SHARD)).padStart(3, "0")}.json`);
+      return part.entries[idx - part.start];
+    }
+
     async function getSurahs() { return (await load("surahs.json")).surahs; }
     async function getSurah(id) { return load(surahFile(id)); }
     async function getAyah(ref) {
@@ -200,23 +258,16 @@
                text_source: "tanzil-simple-v1.1", offline_available: true };
     }
     async function searchHadith(q, limit = 10) {
-      const index = await load("search/hadith-index.json");
       const n = normalize(q).replace(/^(حديث|احاديث) /, "").trim();
       const words = n.split(" ").filter((w) => w.length > 2);
       if (!words.length) return [];
-      const scored = [];
-      for (const e of index.entries) {
-        const hits = words.filter((w) => e.n.includes(w)).length;
-        if (hits) scored.push({ hits, len: e.n.length, e });
-      }
-      scored.sort((a, b) => b.hits - a.hits || a.len - b.len);
-      const top = scored.slice(0, limit);
-      const chunks = [...new Set(top.map((t) => t.e.chunk))];
+      const top = await searchIndex("hadith", words, limit);
+      const chunks = [...new Set(top.map((t) => t.chunk))];
       const byId = new Map();
       for (const chunk of chunks) {
         for (const h of (await load(chunk)).hadiths) byId.set(h.provider_id, h);
       }
-      return top.map((t) => byId.get(t.e.provider_id)).filter((h) => h && h.complete);
+      return top.map((t) => byId.get(t.provider_id)).filter((h) => h && h.complete);
     }
     async function search(q) {
       const config = await load("search-config.json");
@@ -245,12 +296,11 @@
         }
       }
       if (!results.length && p.normalized) {
-        const index = await load("search/quran-index.json");
-        for (const e of index.entries) {
-          if (e.n.includes(p.normalized)) {
+        const words = p.normalized.split(" ").filter((w) => w.length > 2);
+        if (words.length) {
+          for (const e of await searchIndex("quran", words, 10)) {
             const ayah = await getAyah(e.ref);
             if (ayah) results.push(ayah);
-            if (results.length >= 10) break;
           }
         }
       }
@@ -272,9 +322,9 @@
                complete: entry.complete, pending: entry.pending };
     }
     async function ayahOfDay(dateISO) {
-      const index = await load("search/quran-index.json");
+      const index = await load("search/quran/index.json");
       const offset = await sha256Mod(dateISO, index.count);
-      const ayah = await getAyah(index.entries[offset].ref);
+      const ayah = await getAyah((await indexEntry("quran", offset)).ref);
       return { type: "ayah_of_day", date: dateISO,
                selection: "deterministic_daily_rotation_sha256", ayah,
                notification: { title_ar: "آية اليوم", body_ref: ayah.ref,
@@ -286,8 +336,8 @@
       const kind = ["ayah", "hadith", "khawatira"][ordinal % 3];
       let payload = null;
       if (kind === "hadith") {
-        const index = await load("search/hadith-index.json");
-        const entry = index.entries[ordinal % index.count];
+        const index = await load("search/hadith/index.json");
+        const entry = await indexEntry("hadith", ordinal % index.count);
         const chunk = await load(entry.chunk);
         payload = chunk.hadiths.find((h) => h.provider_id === entry.provider_id) || null;
       } else if (kind === "khawatira") {
