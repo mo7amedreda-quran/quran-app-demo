@@ -22,6 +22,12 @@ self.addEventListener('fetch', (e) => {
 
   const isDoc = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   const isData = url.pathname.includes('/data/');
+  const isVersion = url.pathname.endsWith('/version.json');
+
+  if (isVersion) { // فحص التحديث لازم يروح للشبكة دايمًا
+    e.respondWith(fetch(req, { cache: 'no-store' }).catch(() => caches.match(req)));
+    return;
+  }
 
   if (isDoc || isData) {
     // network-first: التحديثات تظهر على طول، والكاش شبكة أمان
