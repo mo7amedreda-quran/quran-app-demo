@@ -57,8 +57,8 @@ async function ensureConfig(){
 }
 async function ensureHadithMap(){
   if(state.chunkMap && state.catMap) return;
-  const m = await getJSON('search/parts/hadith-map.json');
-  state.chunkMap = m.chunks; state.catMap = m.cats;
+  const m = await getJSON('search/parts/hd-map.json');
+  state.chunkMap = m.chunks; state.catMap = m.cats; state.hadithPages = m.pages;
 }
 
 /* ---------- sharded index search ---------- */
@@ -67,7 +67,7 @@ function loadShard(file){
   if(!shardCache.has(file)) shardCache.set(file, getJSON('search/parts/' + file));
   return shardCache.get(file);
 }
-async function scanParts(group, onEntries, onProgress){
+async function scanParts(group, onEntries, onProgress, stopWhen){
   const meta = await getJSON('search/parts/parts.json');
   const files = meta[group].parts;
   const BATCH = 4;
@@ -76,6 +76,7 @@ async function scanParts(group, onEntries, onProgress){
     const loaded = await Promise.all(batch.map(loadShard));
     for(const part of loaded) onEntries(part.entries);
     if(onProgress) onProgress(Math.min(i+BATCH, files.length), files.length);
+    if(stopWhen && stopWhen()) return;
   }
 }
 
@@ -265,18 +266,20 @@ async function viewSearch(q){
       const hw = p.normalized.replace(/^(حديث|احاديث) /,'').split(' ').filter(w=>w.length>2);
       if(hw.length){
         const scored = [];
+        let strong = 0;
         await scanParts('hadith', (entries)=>{
           for(const e of entries){
             let hits=0; for(const w of hw) if(e.n.includes(w)) hits++;
-            if(hits) scored.push({hits, len:e.n.length, e});
+            if(hits){ scored.push({hits, len:e.n.length, e}); if(hits===hw.length) strong++; }
           }
-        }, (done,total)=>{ if(my===token){ status = `بنبحث في الأحاديث… ${done}/${total}`; paint(); } });
+        }, (done,total)=>{ if(my===token){ status = `بنبحث في الأحاديث… ${done}/${total}`; paint(); } }, ()=> strong>=14);
         scored.sort((a,b)=> b.hits-a.hits || a.len-b.len);
         const top = scored.slice(0,12);
-        const chunks = [...new Set(top.map(t=>t.e.chunk))];
+        await ensureHadithMap();
+        const pages = [...new Set(top.map(t=>state.chunkMap[String(t.e.provider_id)]).filter(Boolean))];
         const byId = new Map();
-        for(const ch of chunks){
-          const data = await getJSON(ch);
+        for(const pg of pages){
+          const data = await getJSON('search/parts/' + pg);
           for(const h of data.hadiths) byId.set(String(h.provider_id), h);
         }
         for(const t of top){
@@ -331,30 +334,35 @@ async function viewHadith(){
     <div class="chips" id="hcats"><button class="chip on" data-cat="">الكل</button>${top.map(c=>`<button class="chip" data-cat="${esc(c.id)}">${esc(c.title)}</button>`).join('')}</div>
     <div class="list" id="hlist" style="margin-top:12px"><div class="loader"><span class="spin"></span>جاري التحميل…</div></div>
     <div style="text-align:center;margin-top:14px"><button class="btn ghost" id="more" style="display:none">المزيد</button></div>`;
-  let chunkIdx = 0, rows = [], cat = null, q = '';
+  let pageIdx = 0, rows = [], cat = null, q = '', done = false;
   const render = ()=>{
     $('#hlist').innerHTML = rows.length ? rows.slice(0,100).map(hadithCard).join('') : '<div class="empty">لا نتائج</div>';
-    $('#more').style.display = rows.length>100 ? 'inline-block':'none';
+    $('#more').style.display = (!done && rows.length<=100) ? 'inline-block':'none';
   };
   const loadNext = async ()=>{
-    if(chunkIdx>14) return;
-    const data = await getJSON(`hadith/chunk-${String(chunkIdx).padStart(3,'0')}.json`);
-    chunkIdx++;
-    const add = data.hadiths.filter(h=>{
-      if(h.complete===false) return false;
-      if(cat && !(h.categories||[]).includes(String(cat))) return false;
-      if(q && !(norm(h.text).includes(q) || norm(h.title||'').includes(q))) return false;
-      return true;
-    });
-    rows = rows.concat(add);
+    if(done) return;
+    await ensureHadithMap();
+    const pages = state.hadithPages;
+    while(pageIdx < pages.length){
+      const data = await getJSON('search/parts/' + pages[pageIdx]);
+      pageIdx++;
+      const add = data.hadiths.filter(h=>{
+        if(h.complete===false) return false;
+        if(cat && !(h.categories||[]).includes(String(cat))) return false;
+        if(q && !(norm(h.text).includes(q) || norm(h.title||'').includes(q))) return false;
+        return true;
+      });
+      rows = rows.concat(add);
+      if(rows.length>=20 || pageIdx>=pages.length) break;
+    }
+    if(pageIdx>=pages.length) done = true;
     render();
-    if(rows.length<=100 && chunkIdx<=14) loadNext();
   };
   $('#more').onclick = ()=>loadNext();
-  $('#hq').oninput = e=>{ q = norm(e.target.value); rows=[]; chunkIdx=0; $('#hlist').innerHTML='<div class="loader"><span class="spin"></span>جاري البحث…</div>'; loadNext(); };
+  $('#hq').oninput = e=>{ q = norm(e.target.value); rows=[]; pageIdx=0; done=false; $('#hlist').innerHTML='<div class="loader"><span class="spin"></span>جاري البحث…</div>'; loadNext(); };
   document.querySelectorAll('#hcats .chip').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('#hcats .chip').forEach(x=>x.classList.toggle('on',x===b));
-    cat = b.dataset.cat || null; rows=[]; chunkIdx=0; $('#hlist').innerHTML='<div class="loader"><span class="spin"></span>جاري التحميل…</div>'; loadNext();
+    cat = b.dataset.cat || null; rows=[]; pageIdx=0; done=false; $('#hlist').innerHTML='<div class="loader"><span class="spin"></span>جاري التحميل…</div>'; loadNext();
   });
   loadNext();
 }
@@ -362,9 +370,9 @@ async function viewHadith(){
 async function viewHadithDetail(id){
   loading('جاري تحميل الحديث…');
   await ensureHadithMap();
-  const chunk = state.chunkMap[String(id)];
-  if(!chunk){ main.innerHTML='<div class="empty">الحديث غير موجود</div>'; return; }
-  const data = await getJSON(chunk);
+  const page = state.chunkMap[String(id)];
+  if(!page){ main.innerHTML='<div class="empty">الحديث غير موجود</div>'; return; }
+  const data = await getJSON('search/parts/' + page);
   const h = data.hadiths.find(x=>String(x.provider_id)===String(id));
   if(!h){ main.innerHTML='<div class="empty">الحديث غير موجود</div>'; return; }
   window.__hadith = h;
