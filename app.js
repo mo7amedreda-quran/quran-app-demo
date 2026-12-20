@@ -751,7 +751,10 @@ function viewMore(){
     <p class="note" style="text-align:center;margin-top:16px" id="verLine">…</p>`;
   ensureManifest().then(m=>{
     const v = (window.QuranApp && window.QuranApp.versionCode) ? ` · نسخة التطبيق ${window.QuranApp.versionCode()}` : '';
-    $('#verLine').textContent = `الإصدار: ${m.version||''} · ${m.counts.ayahs} آية · ${m.counts.hadiths} حديث${v}`;
+    $('#verLine').textContent = `البيانات: ${m.version||''} · ${m.counts.ayahs} آية · ${m.counts.hadiths} حديث${v}`;
+    fetch('version.json?t=' + Date.now()).then(r=>r.json()).then(j=>{
+      const line = $('#verLine'); if(line) line.textContent += ` · إصدار المنصة ${j.versionName||''} (${j.versionCode||''})`;
+    }).catch(()=>{});
   }).catch(()=>{});
 }
 
