@@ -914,6 +914,10 @@ window.shareHadithImage = ()=>{ if(window.__hadith) shareHadithImage(window.__ha
 function viewMore(){
   main.innerHTML = `
     <div class="section-title"><h2>المزيد</h2></div>
+    <div class="card" style="margin-top:10px">
+      <div class="cont"><div><b>تحميل الأحاديث للأوفلاين</b><div class="muted" id="offlineNote">القرآن والترجمة والبحث متاحين أوفلاين تلقائيًا. الأحاديث تحتاج تنزيل مرة واحدة.</div></div>
+      <button class="btn ghost" onclick="cacheHadithOffline()">تحميل</button></div>
+    </div>
     <div class="card" id="installCard" style="margin-top:10px;display:${isStandalone()?'none':'block'}">
       <div class="cont"><div><b>ثبّت التطبيق</b><div class="muted">يفتح من الشاشة الرئيسية زي أي تطبيق</div></div>
       <button class="btn" onclick="installApp()">تثبيت</button></div>
@@ -971,6 +975,19 @@ window.installApp = async ()=>{
     return;
   }
   toast('من قائمة المتصفح: ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
+};
+
+window.cacheHadithOffline = async ()=>{
+  if(!('serviceWorker' in navigator)){ toast('المتصفح مش بيدعم الأوفلاين'); return; }
+  const reg = await navigator.serviceWorker.ready;
+  const note = document.getElementById('offlineNote');
+  const ch = new MessageChannel();
+  ch.port1.onmessage = (ev)=>{
+    const d = ev.data||{};
+    if(note) note.textContent = 'بنزّل الأحاديث… ' + d.done + '/' + d.total;
+    if(d.finished){ toast('تم تحميل الأحاديث للأوفلاين'); if(note) note.textContent = 'الأحاديث متاحة أوفلاين ✓'; }
+  };
+  reg.active && reg.active.postMessage({type:'cache-hadith'}, [ch.port2]);
 };
 
 /* ---------- router ---------- */
