@@ -90,6 +90,7 @@ window.startSurahAudio = async (surahId, nameAr, recId)=>{
   const recs = await ensureReciters();
   const rec = recs.reciters.find(r=>r.id===(recId||localStorage.getItem('reciter'))) || recs.reciters.find(r=>r.id===recs.default);
   if(rec) localStorage.setItem('reciter', rec.id);
+  const ay = document.getElementById('ayahAudio'); if(ay) ay.pause();
   const a = ensureGlobalAudio();
   const bar = document.getElementById('miniPlayer');
   const url = audioUrl(rec, surahId);
@@ -124,7 +125,7 @@ window.__playNow = ()=>{
   const b = document.getElementById('playBtn'); if(b) b.textContent = a.paused ? '▶ تشغيل' : '⏸ إيقاف';
 };
 window.playAyah = (sn, an)=>{
-  const mainP = document.getElementById('player'); if(mainP) mainP.pause();
+  const mainP = document.getElementById('globalAudio'); if(mainP) mainP.pause();
   const old = document.getElementById('ayahAudio'); if(old) old.pause();
   const rec = window.__curRec;
   if(!rec || !rec.everyayah){ toast('التلاوة آية بآية مش متاحة للقاريء ده'); return; }
@@ -962,7 +963,20 @@ async function render(){
   const parts = path.split('/').filter(Boolean);
   const params = new URLSearchParams(qs||'');
   const topBox = $('#q');
-  if(topBox) topBox.value = (parts[0]==='search') ? (params.get('q')||'') : '';
+  if(topBox){
+    topBox.value = (parts[0]==='search') ? (params.get('q')||'') : '';
+    if(parts[0]==='search'){ topBox.oninput = null; }
+    else {
+      topBox.oninput = ()=>{
+        clearTimeout(window.__hq);
+        window.__hq = setTimeout(()=>{
+          const v = topBox.value.trim();
+          if(v.length < 2) return;
+          location.hash = '#/search?q=' + encodeURIComponent(v);
+        }, 300);
+      };
+    }
+  }
   document.querySelectorAll('#tabbar button').forEach(b=>{
     const r = b.dataset.route;
     const on = (r==='#/'&&parts.length===0) || (r!=='#/'&&('#'+path).startsWith(r));
