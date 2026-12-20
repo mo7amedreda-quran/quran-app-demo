@@ -53,11 +53,24 @@ const audioUrl = (rec, surahId) => rec.server + String(surahId).padStart(3,'0') 
 function playerCard(surah, rec){
   return `<div class="card" style="margin-bottom:12px">
     <div class="cont"><div><b>تلاوة سورة ${esc(surah.name_ar)}</b><div class="muted">${esc(rec.name)} · ${esc(rec.rewaya)}</div></div>
-    <button class="btn" onclick="__playNow()">▶ تشغيل</button></div>
+    <button class="btn" id="playBtn" onclick="__playNow()">▶ تشغيل</button></div>
     <audio id="player" controls preload="none" style="width:100%;margin-top:10px" src="${esc(audioUrl(rec, surah.id))}"></audio>
   </div>`;
 }
-window.__playNow = ()=>{ const a=document.getElementById('player'); if(a) a.play().catch(()=>{}); };
+window.__playNow = ()=>{
+  const a = document.getElementById('player'); if(!a) return;
+  if(a.paused) a.play().catch(()=>{}); else a.pause();
+  const b = document.getElementById('playBtn'); if(b) b.textContent = a.paused ? '▶ تشغيل' : '⏸ إيقاف';
+};
+window.playAyah = (sn, an)=>{
+  const rec = window.__curRec;
+  if(!rec || !rec.everyayah){ toast('التلاوة آية بآية مش متاحة للقاريء ده'); return; }
+  let el = document.getElementById('ayahAudio');
+  if(!el){ el = document.createElement('audio'); el.id='ayahAudio'; el.style.display='none'; document.body.appendChild(el); }
+  const main = document.getElementById('player'); if(main) main.pause();
+  el.src = rec.everyayah + String(sn).padStart(3,'0') + String(an).padStart(3,'0') + '.mp3';
+  el.play().catch(()=>{});
+};
 
 /* ---------- last read ---------- */
 const getLast = ()=>JSON.parse(localStorage.getItem('lastRead')||'null');
@@ -170,7 +183,7 @@ async function viewSurah(n, anchor){
   const curRec = recs.reciters.find(r=>r.id===localStorage.getItem('reciter')) || recs.reciters.find(r=>r.id===recs.default) || recs.reciters[0];
   const showBasmala = s.surah_id!==1 && s.surah_id!==9 && s.basmala_heading;
   let shown = anchor ? Math.max(20, Math.min(s.ayahs.length, anchor+10)) : 20;
-  let transOn = localStorage.getItem('transEn')==='1';
+  let transOn = localStorage.getItem('transEn') !== '0';
   let transMap = null;
   if(transOn){
     try{
@@ -183,14 +196,14 @@ async function viewSurah(n, anchor){
     <div class="card" style="text-align:center;margin-bottom:12px">
       <div style="font-size:22px;font-weight:700">سورة ${esc(s.name_ar)}</div>
       <div class="muted">${s.ayah_count} آية · ${esc(s.text_source||'tanzil')}</div>
-      <div style="margin-top:10px"><button class="mini" id="transBtn">${transOn?'إخفاء الترجمة':'الترجمة English'}</button></div>
+      <div style="margin-top:10px"><button class="chip ${transOn?'on':''}" id="transBtn">${transOn?'الترجمة English ✓':'الترجمة English'}</button></div>
     </div>
     <div class="card" style="margin-bottom:12px">
       <div class="cont" style="gap:8px">
         <select id="recSel" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px">
           ${recs.reciters.map(r=>`<option value="${esc(r.id)}"${r.id===curRec.id?' selected':''}>${esc(r.name)}</option>`).join('')}
         </select>
-        <button class="btn" onclick="__playNow()">▶ تشغيل</button>
+        <button class="btn" id="playBtn" onclick="__playNow()">▶ تشغيل</button>
       </div>
       <audio id="player" controls preload="none" style="width:100%;margin-top:10px" src="${esc(audioUrl(curRec, s.surah_id))}"></audio>
       <div class="note" style="margin-top:6px">التلاوة من mp3quran.net — روابط مباشرة مجانية.</div>
@@ -222,6 +235,7 @@ async function viewSurah(n, anchor){
         <div class="ayah-txt">${esc(cleanAyah(a))}</div>
         ${transOn && transMap && transMap.get(a.ayah) ? `<div class="tr">${esc(transMap.get(a.ayah))}</div>` : ''}
         <div class="ayah-actions">
+          <button class="mini" onclick="playAyah(${s.surah_id},${a.ayah})">▶ تلاوة</button>
           <button class="mini" onclick="copyAyah(${s.surah_id},${a.ayah})">نسخ</button>
           <button class="mini" onclick="shareAyah(${s.surah_id},${a.ayah})">مشاركة</button>
         </div>
@@ -238,8 +252,21 @@ async function viewSurah(n, anchor){
     if(!v || v<1 || v>s.ayahs.length){ toast('رقم آية غير صحيح'); return; }
     shown = Math.max(shown, Math.min(s.ayahs.length, v+5));
     draw();
-    setTimeout(()=>{ const t=$('#a'+v); if(t) t.scrollIntoView({block:'center'}); },50);
+    setTimeout(()=>{ const t=$('#a'+v); if(t){ const y=t.getBoundingClientRect().top+window.scrollY-90; window.scrollTo({top:y}); } },60);
   };
+  const savedTime = +(localStorage.getItem('audioTime:'+s.surah_id)||0);
+  const playerEl = $('#player');
+  if(playerEl && savedTime>2){
+    playerEl.addEventListener('loadedmetadata', ()=>{ try{ playerEl.currentTime = Math.min(savedTime, playerEl.duration||savedTime); }catch(e){} }, {once:true});
+  }
+  if(playerEl){
+    playerEl.addEventListener('timeupdate', ()=>{
+      if(playerEl.currentTime>2) localStorage.setItem('audioTime:'+s.surah_id, String(Math.floor(playerEl.currentTime)));
+    });
+    playerEl.addEventListener('play', ()=>{ const b=$('#playBtn'); if(b) b.textContent='⏸ إيقاف'; });
+    playerEl.addEventListener('pause', ()=>{ const b=$('#playBtn'); if(b) b.textContent='▶ تشغيل'; });
+  }
+  window.__curRec = curRec;
   $('#recSel').onchange = ()=>{
     const rec = recs.reciters.find(r=>r.id===$('#recSel').value);
     localStorage.setItem('reciter', $('#recSel').value);
@@ -567,8 +594,11 @@ async function viewLesson(id){
     <div class="card">
       <h2 class="hd-title">${esc(l.title)}</h2>
       <div class="muted">${esc(l.sheikh||'')}${l.category?' · '+esc(l.category):''}</div>
-      <div style="position:relative;padding-top:56.25%;margin-top:12px;border-radius:14px;overflow:hidden;background:#000">
-        <iframe src="${esc(l.embed_url)}" title="${esc(l.title)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+      <div style="position:relative;padding-top:56.25%;margin-top:12px;border-radius:14px;overflow:hidden;background:#0b1512">
+        <div id="ytCover" style="position:absolute;inset:0;display:grid;place-items:center;background:#0b1512;color:#9fb3a8;font-size:13px">
+          <div style="text-align:center"><div style="font-size:28px">▶</div>جاري تحميل الفيديو…</div>
+        </div>
+        <iframe id="ytFrame" src="${esc(l.embed_url)}" title="${esc(l.title)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0" onload="const c=document.getElementById('ytCover'); if(c) c.remove();"></iframe>
       </div>
     </div>`;
 }
@@ -721,7 +751,7 @@ function viewMore(){
     <p class="note" style="text-align:center;margin-top:16px" id="verLine">…</p>`;
   ensureManifest().then(m=>{
     const v = (window.QuranApp && window.QuranApp.versionCode) ? ` · نسخة التطبيق ${window.QuranApp.versionCode()}` : '';
-    $('#verLine').textContent = `بيانات: ${m.version||''} · ${m.counts.ayahs} آية · ${m.counts.hadiths} حديث${v}`;
+    $('#verLine').textContent = `الإصدار: ${m.version||''} · ${m.counts.ayahs} آية · ${m.counts.hadiths} حديث${v}`;
   }).catch(()=>{});
 }
 
@@ -732,6 +762,8 @@ async function render(){
   const [path, qs] = hash.replace(/^#/,'').split('?');
   const parts = path.split('/').filter(Boolean);
   const params = new URLSearchParams(qs||'');
+  const topBox = $('#q');
+  if(topBox) topBox.value = (parts[0]==='search') ? (params.get('q')||'') : '';
   document.querySelectorAll('#tabbar button').forEach(b=>{
     const r = b.dataset.route;
     const on = (r==='#/'&&parts.length===0) || (r!=='#/'&&('#'+path).startsWith(r));
