@@ -955,6 +955,66 @@ function viewMore(){
 }
 
 /* ---------- البحث بالصوت ---------- */
+/* ---------- فهم الأمر الصوتي: "شغّل سورة البقرة بصوت الشيخ ياسر الدوسري" ---------- */
+const VOICE_CMD = /(?:^|\s)(?:شغل|تشغيل|سمعني|ابدا|افتح|اقرا|play)(?:\s|$)/;
+const VOICE_STOP = ['شغل','تشغيل','سمعني','ابدا','افتح','اقرا','لي','لو سمحت','من فضلك','بصوت','صوت','الشيخ','شيخ','القارئ','قارئ','سوره','تلاوه','القران','بحث','عن','دور','علي','play','surah','بصوت الشيخ'];
+function voiceQueryText(t){
+  let s = ' ' + strictNorm(t) + ' ';
+  for(const w of VOICE_STOP){ const nw = strictNorm(w); if(nw) s = s.split(' ' + nw + ' ').join(' '); }
+  return s.replace(/\s+/g,' ').trim();
+}
+async function findSurahByName(nq){
+  const list = await ensureSurahs();
+  const padded = ' ' + nq + ' ';
+  let best = null;
+  for(const s of list){
+    const nm = strictNorm(s.name_ar);
+    if(!nm) continue;
+    if(padded.includes(' ' + nm + ' ') && (!best || nm.length > best.len)) best = { s, len: nm.length };
+  }
+  if(best) return best.s;
+  const m = nq.match(/(?:سوره|سورة)\s*(?:رقم\s*)?(\d{1,3})/);
+  if(m){ const id = +m[1]; if(id>=1 && id<=114) return list.find(x=>x.id===id) || null; }
+  return null;
+}
+window.handleVoiceText = async (raw)=>{
+  const nq = strictNorm(raw);
+  toast('سمعت: ' + raw);
+  let surah = null;
+  try{ surah = await findSurahByName(nq); }catch(e){}
+  let rec = null;
+  try{ await ensureReciters(); rec = detectReciter(nq); }catch(e){}
+  const wantsPlay = VOICE_CMD.test(' ' + nq + ' ') || /بصوت|صوت الشيخ/.test(nq);
+  if(surah){
+    if(rec) localStorage.setItem('reciter', rec.id);
+    location.hash = '#/surah/' + surah.id;
+    toast((wantsPlay ? 'هشغّل ' : 'هفتح ') + 'سورة ' + surah.name_ar + (rec ? ' بصوت ' + rec.name : ''));
+    if(wantsPlay){
+      setTimeout(()=>{ window.startSurahAudio(surah.id, surah.name_ar, rec ? rec.id : null).catch(()=>{}); }, 800);
+    }
+    return;
+  }
+  if(rec && wantsPlay){
+    localStorage.setItem('reciter', rec.id);
+    const cur = (location.hash.match(/#\/surah\/(\d+)/)||[])[1];
+    if(cur){
+      const list = await ensureSurahs();
+      const s = list.find(x=>x.id===+cur);
+      location.hash = '#/surah/' + cur + '?a=1';
+      setTimeout(()=>{ window.startSurahAudio(+cur, s?s.name_ar:'', rec.id).catch(()=>{}); }, 800);
+      toast('هشغّل بصوت ' + rec.name);
+      return;
+    }
+    toast('اخترت ' + rec.name + ' — افتح سورة وشغّلها');
+    return;
+  }
+  const q = voiceQueryText(raw);
+  if(!q){ toast('مقدرتش أفهم الطلب، جرّب تاني'); return; }
+  const box = document.getElementById('q');
+  if(box){ box.value = q; }
+  location.hash = '#/search?q=' + encodeURIComponent(q);
+};
+
 window.startVoiceSearch = ()=>{
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){
@@ -965,22 +1025,13 @@ window.startVoiceSearch = ()=>{
   try{
     const r = new SR();
     r.lang = 'ar-EG'; r.interimResults = false; r.maxAlternatives = 1;
-    r.onresult = (e)=>{
-      const t = e.results[0][0].transcript;
-      const q = document.getElementById('q');
-      if(q){ q.value = t; q.dispatchEvent(new Event('input', {bubbles:true})); }
-      toast('سمعت: ' + t);
-    };
+    r.onresult = (e)=>{ window.handleVoiceText(e.results[0][0].transcript); };
     r.onerror = ()=>toast('مقدرتش أسمعك، جرّب تاني');
     r.onstart = ()=>toast('اتكلم الآن…');
     r.start();
   }catch(e){ toast('تعذّر تشغيل الميكروفون'); }
 };
-window.__onVoiceResult = (text)=>{
-  const q = document.getElementById('q');
-  if(q){ q.value = text; q.dispatchEvent(new Event('input', {bubbles:true})); }
-  toast('سمعت: ' + text);
-};
+window.__onVoiceResult = (text)=>{ window.handleVoiceText(text); };
 const micBtn = document.getElementById('micBtn');
 if(micBtn) micBtn.onclick = ()=> window.startVoiceSearch();
 

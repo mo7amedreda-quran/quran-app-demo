@@ -1,5 +1,5 @@
 /* service worker — network-first للـHTML والبيانات، cache-first للأصول الثابتة */
-const VERSION = 'quran-sw-v2';
+const VERSION = 'quran-sw-v3';
 const CORE = [
   './', './index.html', './styles.css', './app.js', './js/quran-static.js',
   './manifest.webmanifest', './manifest.json',
