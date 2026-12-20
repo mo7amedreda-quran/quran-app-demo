@@ -452,6 +452,11 @@ window.shareAyah = (sn,an)=>{ const t=ayahText(sn,an); if(!t) return; const txt=
 
 /* ---------- search ---------- */
 const INTENT_WORDS = ['شغل','شغللي','اسمع','اسماعي','تلاوه','تلاوة','بصوت','صوت','الشيخ','سوره','سورة','ايه','آية','اية','حديث','احاديث','أحاديث','اقرا','اقرأ','هات','هاتلي','عايز','عاوز','وريني','دورلي','ابحث','بحث','انا','أنا','ممكن','لو','سمحت','ياريت','محتاج','محتاجة','نفسي','عايزني','عاوزني','بدي','اريد','أريد','قالي','قولي','فين','ايه رايك'];
+const FEELINGS = {
+  'حزين':['الحزن'], 'زعلان':['الحزن'], 'ضايق':['الحزن'], 'مضايق':['الحزن'], 'مكتئب':['الحزن'], 'وجع':['الحزن'],
+  'خايف':['الطمأنينة','الطمأنينه'], 'قلقان':['الطمأنينة','الطمأنينه'], 'محتار':['الطمأنينة','الطمأنينه'],
+  'تعبان':['الصبر'], 'مضغوط':['الصبر'], 'مطمن':['الطمأنينة','الطمأنينه'], 'طمانينة':['الطمأنينة','الطمأنينه'], 'سكينة':['الطمأنينة','الطمأنينه']
+};
 const EMOTIONS = {
   'حزين':['الحزن'], 'زعلان':['الحزن'], 'ضايق':['الحزن'], 'مضايق':['الحزن'], 'مكتئب':['الحزن'], 'وجع':['الحزن'],
   'خايف':['الطمأنينة','الطمأنينه'], 'قلقان':['الطمأنينة','الطمأنينه'], 'محتار':['الطمأنينة','الطمأنينه'],
@@ -560,9 +565,11 @@ async function viewSearch(q){
       if(a) res.quran.push({surah_id:a.surah_id, ayah:a.ayah, surah_name_ar:a.surah_name_ar, text:(a.display_text||a.text)});
     };
     if(p.ayah_ref) await addAyah(p.ayah_ref);
-    const emo = Object.keys(EMOTIONS).filter(k=>nq.includes(k));
-    const emoTopics = [...new Set(emo.flatMap(k=>EMOTIONS[k]))];
-    const emotional = emo.length > 0;
+    const toks = nq.split(' ');
+    const emo = Object.keys(FEELINGS).filter(k=> toks.some(t=> t===k || t==='ال'+k));
+    const hintKeys = Object.keys(EMOTIONS).filter(k=> toks.some(t=> t===k || t==='ال'+k));
+    const emoTopics = [...new Set([...emo.flatMap(k=>FEELINGS[k]), ...hintKeys.flatMap(k=>EMOTIONS[k])])];
+    const emotional = emo.length > 0 && toks.length > 1;
     for(const t of [...p.topics, ...emoTopics]) for(const ref of (cfg.topics[t]||[])) await addAyah(ref);
 
     if(!playOnly && scope!=='hadith' && words.length){
